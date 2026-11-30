@@ -78,13 +78,24 @@
     return dyn.entities.find(e => e.r === r && e.c === c && isEntitySolid(dyn, lit, e)) || null;
   }
 
-  function computeLighting(staticMap, dyn, includeVisuals = false, disabledMirrorId = null) {
+  function computeLighting(staticMap, dyn, includeVisuals = false, lightOpts = null) {
+    let disabledMirrorId = null, transparentMirrorId = null, disabledSpotId = null, spotAsLampId = null;
+    if (typeof lightOpts === "number") {
+      disabledMirrorId = lightOpts;
+    } else if (lightOpts && typeof lightOpts === "object") {
+      if (lightOpts.disabledMirrorId !== undefined) disabledMirrorId = lightOpts.disabledMirrorId;
+      if (lightOpts.transparentMirrorId !== undefined) transparentMirrorId = lightOpts.transparentMirrorId;
+      if (lightOpts.disabledSpotId !== undefined) disabledSpotId = lightOpts.disabledSpotId;
+      if (lightOpts.spotAsLampId !== undefined) spotAsLampId = lightOpts.spotAsLampId;
+    }
     const { rows, cols, walls, suns, treeWalls } = staticMap;
     const lit = Array.from({ length: rows }, () => Array(cols).fill(false));
     const beams = includeVisuals ? [] : null;
     const hitMirrors = includeVisuals ? new Set() : null;
     const blockers = includeVisuals ? [] : null;
     const effectiveMirrorHits = includeVisuals ? new Map() : null;
+    const mirrorFaceHits = includeVisuals ? new Map() : null;
+    const mirrorChainHits = includeVisuals ? new Set() : null;
 
     function trace(sr, sc, dr, dc, depth) {
       if (depth > 14) return;
@@ -116,6 +127,9 @@
             blocked = true; blockKind = "F"; break;
           }
           if (e.kind === "\\" || e.kind === "/") {
+            if (transparentMirrorId !== null && e.id === transparentMirrorId) {
+              continue;
+            }
             if (disabledMirrorId !== null && e.id === disabledMirrorId) {
               blocked = true; blockKind = "B"; break;
             }
@@ -138,6 +152,9 @@
             if (nr1 >= 0 && nr1 < rows && nc1 >= 0 && nc1 < cols && !walls[nr1][nc1] && !suns.some(s => s.r === nr1 && s.c === nc1)) {
               if (!effectiveMirrorHits.has(mirror.id)) effectiveMirrorHits.set(mirror.id, new Set());
               effectiveMirrorHits.get(mirror.id).add(`${r},${c}->${ndr},${ndc}`);
+              if (!mirrorFaceHits.has(mirror.id)) mirrorFaceHits.set(mirror.id, new Set());
+              mirrorFaceHits.get(mirror.id).add(`${dr},${dc}->${ndr},${ndc}`);
+              if (depth >= 1) mirrorChainHits.add(mirror.id);
             }
           }
           trace(r, c, ndr, ndc, depth + 1);
@@ -168,13 +185,18 @@
         lit[e.r][e.c] = true;
         for (let d = 0; d < 4; d++) trace(e.r, e.c, DIRS4[d].dr, DIRS4[d].dc, 0);
       } else if (SPOT_DIRS[e.kind]) {
+        if (disabledSpotId !== null && e.id === disabledSpotId) continue;
         lit[e.r][e.c] = true;
-        const [sdr, sdc] = SPOT_DIRS[e.kind];
-        trace(e.r, e.c, sdr, sdc, 0);
+        if (spotAsLampId !== null && e.id === spotAsLampId) {
+          for (let d = 0; d < 4; d++) trace(e.r, e.c, DIRS4[d].dr, DIRS4[d].dc, 0);
+        } else {
+          const [sdr, sdc] = SPOT_DIRS[e.kind];
+          trace(e.r, e.c, sdr, sdc, 0);
+        }
       }
     }
 
-    return { lit, beams, hitMirrors, blockers, effectiveMirrorHits };
+    return { lit, beams, hitMirrors, blockers, effectiveMirrorHits, mirrorFaceHits, mirrorChainHits };
   }
 
   function isCellBlocked(staticMap, dyn, lit, r, c) {
@@ -186,7 +208,7 @@
     return false;
   }
 
-  function stepState(staticMap, dyn, lit, dr, dc, dir, disabledMirrorId = null) {
+  function stepState(staticMap, dyn, lit, dr, dc, dir, lightOpts = null) {
     if (!dyn.player) return null;
     const nr = dyn.player.r + dr, nc = dyn.player.c + dc;
     if (isCellBlocked(staticMap, dyn, lit, nr, nc)) return null;
@@ -205,7 +227,7 @@
       target.r = nr + dr; target.c = nc + dc;
     }
 
-    const nextLight = computeLighting(staticMap, nextDyn, false, disabledMirrorId);
+    const nextLight = computeLighting(staticMap, nextDyn, false, lightOpts);
     return {
       dyn: nextDyn,
       lit: nextLight.lit,
@@ -300,6 +322,256 @@
   function findNextBestMove(staticMap, dyn) {
     const r = findNextBestMoveEx(staticMap, dyn);
     return r.move;
+  }
+
+  const DIR_TO_CODE = { up: "U", down: "D", left: "L", right: "R" };
+  const CODE_TO_DIR = { U: DIRS4[0], D: DIRS4[1], L: DIRS4[2], R: DIRS4[3] };
+  const KIND_LABEL = {
+    B: "木箱", C: "雪箱", F: "暖珀箱", L: "提灯",
+    "\\": "折光镜 \\", "/": "折光镜 /",
+    "^": "单向射灯", "v": "单向射灯", "<": "单向射灯", ">": "单向射灯"
+  };
+
+  function encodePathString(path) {
+    if (!Array.isArray(path) || !path.length) return "";
+    let out = "";
+    for (let i = 0; i < path.length; i++) {
+      const c = DIR_TO_CODE[path[i].dir];
+      if (c) out += c;
+    }
+    return out;
+  }
+
+  function decodePathString(pathStr) {
+    if (typeof pathStr !== "string" || !pathStr.length) return [];
+    const arr = [];
+    for (let i = 0; i < pathStr.length; i++) {
+      const mv = CODE_TO_DIR[pathStr[i]];
+      if (mv) arr.push(mv);
+    }
+    return arr;
+  }
+
+  function matchPrecomputedSuffix(staticMap, initDyn, curDyn, optimalPathStr) {
+    if (!optimalPathStr || !initDyn || !curDyn) return null;
+    const moves = decodePathString(optimalPathStr);
+    if (!moves.length) return null;
+
+    const targetKey = encodeState(curDyn);
+    let d = cloneDyn(initDyn);
+    let lit = computeLighting(staticMap, d, false).lit;
+    let bestIdx = encodeState(d) === targetKey ? 0 : -1;
+
+    for (let i = 0; i < moves.length; i++) {
+      const r = stepState(staticMap, d, lit, moves[i].dr, moves[i].dc, moves[i].dir);
+      if (!r) return null;
+      d = r.dyn;
+      lit = r.lit;
+      if (encodeState(d) === targetKey) bestIdx = i + 1;
+    }
+    if (!isWon(staticMap, d, lit)) return null;
+    if (bestIdx < 0 || bestIdx >= moves.length) return null;
+    return moves.slice(bestIdx);
+  }
+
+  function snapshotReactiveSolidBits(staticMap, dyn, lit) {
+    const bits = [];
+    for (let i = 0; i < staticMap.iceWalls.length; i++) {
+      const w = staticMap.iceWalls[i];
+      bits.push(!lit[w.r][w.c] && !isTerrainSuppressed(dyn, lit, w.r, w.c) ? 1 : 0);
+    }
+    for (let i = 0; i < staticMap.treeWalls.length; i++) {
+      const w = staticMap.treeWalls[i];
+      bits.push(lit[w.r][w.c] && !isTerrainSuppressed(dyn, lit, w.r, w.c) ? 1 : 0);
+    }
+    for (let i = 0; i < dyn.entities.length; i++) {
+      const e = dyn.entities[i];
+      if (e.kind === "C" || e.kind === "F") bits.push(isEntitySolid(dyn, lit, e) ? 1 : 0);
+    }
+    return bits;
+  }
+
+  function extractMacroHintFromPath(staticMap, curDyn, path) {
+    let d = cloneDyn(curDyn);
+    let lit = computeLighting(staticMap, d, false).lit;
+    let prevBits = snapshotReactiveSolidBits(staticMap, d, lit);
+
+    const walkCoords = [{ r: d.player.r, c: d.player.c }];
+    let actionIndex = -1;
+    let actionType = "walk";
+    let actionMove = path[0];
+    let targetCell = { r: d.player.r + path[0].dr, c: d.player.c + path[0].dc };
+    let targetKind = null;
+    let pushCount = 0;
+    let demoEndIdx = Math.min(path.length - 1, 14);
+
+    for (let i = 0; i < path.length; i++) {
+      const mv = path[i];
+      const preP = { r: d.player.r, c: d.player.c };
+      const r = stepState(staticMap, d, lit, mv.dr, mv.dc, mv.dir);
+      if (!r) break;
+
+      const nextBits = snapshotReactiveSolidBits(staticMap, r.dyn, r.lit);
+      let flipped = false;
+      for (let b = 0; b < nextBits.length; b++) {
+        if (nextBits[b] !== prevBits[b]) { flipped = true; break; }
+      }
+      const wonNow = isWon(staticMap, r.dyn, r.lit);
+
+      if (actionIndex < 0) {
+        if (r.pushed) {
+          actionIndex = i;
+          actionType = "push";
+          actionMove = mv;
+          targetCell = { r: preP.r + mv.dr, c: preP.c + mv.dc };
+          targetKind = r.pushedKind;
+        } else if (wonNow) {
+          actionIndex = i;
+          actionType = "win";
+          actionMove = mv;
+          targetCell = { r: r.dyn.player.r, c: r.dyn.player.c };
+        } else if (flipped) {
+          actionIndex = i;
+          actionType = "shadow";
+          actionMove = mv;
+          targetCell = { r: r.dyn.player.r, c: r.dyn.player.c };
+        } else {
+          walkCoords.push({ r: r.dyn.player.r, c: r.dyn.player.c });
+        }
+      }
+
+      if (r.pushed || wonNow) {
+        pushCount++;
+        if (pushCount === 2 || wonNow) {
+          demoEndIdx = i;
+          if (actionIndex >= 0) break;
+        }
+      }
+
+      d = r.dyn;
+      lit = r.lit;
+      prevBits = nextBits;
+    }
+
+    if (actionIndex < 0) actionIndex = 0;
+    const demoSteps = path.slice(0, Math.min(path.length, Math.max(actionIndex + 1, Math.min(demoEndIdx + 1, 18))));
+    const kindName = targetKind ? (KIND_LABEL[targetKind] || targetKind) : "";
+
+    return {
+      status: "ok",
+      remainingSteps: path.length,
+      nextMove: path[0],
+      walkCoords,
+      walkSteps: path.slice(0, actionIndex),
+      actionIndex,
+      actionType,
+      actionMove,
+      targetCell,
+      targetKind,
+      targetName: kindName,
+      demoSteps
+    };
+  }
+
+  function findSmartHint(staticMap, initDyn, curDyn, optimalPathStr = "", maxStates = 45000, maxMs = 320) {
+    const initLit = computeLighting(staticMap, curDyn, false).lit;
+    if (isWon(staticMap, curDyn, initLit)) return { status: "won", remainingSteps: 0 };
+
+    const prePath = matchPrecomputedSuffix(staticMap, initDyn, curDyn, optimalPathStr);
+    if (prePath && prePath.length > 0) {
+      const info = extractMacroHintFromPath(staticMap, curDyn, prePath);
+      info.fromPrecomputed = true;
+      return info;
+    }
+
+    const res = solveFromState(staticMap, curDyn, maxStates, maxMs);
+    if (res.solved && res.path.length > 0) {
+      const info = extractMacroHintFromPath(staticMap, curDyn, res.path);
+      info.fromPrecomputed = false;
+      return info;
+    }
+    if (res.timedOut) {
+      return { status: "timeout", hasPrecomputed: Boolean(optimalPathStr) };
+    }
+    return { status: "deadlock" };
+  }
+
+  // 在历史记录中定位「最后一个仍然可解的下标」，用于一键退回活态
+  function findLastSolvableHistoryIndex(staticMap, initDyn, history, optimalPathStr = "") {
+    if (!Array.isArray(history) || !history.length) return -1;
+    const isSolvableAt = idx => {
+      const snap = history[idx];
+      if (!snap || !snap.dyn) return false;
+      if (matchPrecomputedSuffix(staticMap, initDyn, snap.dyn, optimalPathStr)) return true;
+      const r = solveFromState(staticMap, snap.dyn, 16000, 70);
+      return Boolean(r.solved || r.timedOut);
+    };
+    // 先查最近 4 步（绝大多数误操作就在最近几步内）
+    const startRecent = Math.max(0, history.length - 4);
+    for (let i = history.length - 1; i >= startRecent; i--) {
+      if (isSolvableAt(i)) return i;
+    }
+    // 更早的历史用二分查找（状态可解性通常随步数单调由可解变为死锁）
+    let lo = 0, hi = startRecent - 1, ans = 0;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1;
+      if (isSolvableAt(mid)) { ans = mid; lo = mid + 1; }
+      else { hi = mid - 1; }
+    }
+    return ans;
+  }
+
+  // 提取理论最优解的前 2 个关键开局动作（供已通关玩家冲蓝星时点拨）
+  function getOptimalOpeningInfo(staticMap, initDyn, optimalPathStr = "") {
+    let moves = decodePathString(optimalPathStr);
+    if (!moves.length) {
+      const res = solveFromState(staticMap, initDyn, 55000, 360);
+      if (!res.solved || !res.path.length) return null;
+      moves = res.path;
+    }
+    let d = cloneDyn(initDyn);
+    let lit = computeLighting(staticMap, d, false).lit;
+    let prevBits = snapshotReactiveSolidBits(staticMap, d, lit);
+    const keyActs = [];
+    let lastPushedId = null;
+
+    for (let i = 0; i < moves.length && keyActs.length < 2; i++) {
+      const mv = moves[i];
+      const preP = { r: d.player.r, c: d.player.c };
+      const r = stepState(staticMap, d, lit, mv.dr, mv.dc, mv.dir);
+      if (!r) break;
+      const nextBits = snapshotReactiveSolidBits(staticMap, r.dyn, r.lit);
+      let flipped = false;
+      for (let b = 0; b < nextBits.length; b++) {
+        if (nextBits[b] !== prevBits[b]) { flipped = true; break; }
+      }
+      if (r.pushed && r.pushedId !== lastPushedId) {
+        keyActs.push({
+          type: "push",
+          kind: r.pushedKind,
+          name: KIND_LABEL[r.pushedKind] || r.pushedKind,
+          sym: mv.sym,
+          cell: { r: preP.r + mv.dr, c: preP.c + mv.dc }
+        });
+        lastPushedId = r.pushedId;
+      } else if (!r.pushed && flipped && keyActs.length === 0) {
+        keyActs.push({
+          type: "shadow",
+          name: "自身入光遮影",
+          sym: mv.sym,
+          cell: { r: r.dyn.player.r, c: r.dyn.player.c }
+        });
+      }
+      d = r.dyn;
+      lit = r.lit;
+      prevBits = nextBits;
+    }
+    if (!keyActs.length) return null;
+    const fmt = a => a.type === "push" ? `动「${a.name}」向 ${a.sym}` : `先${a.name}（${a.sym}）`;
+    const summary = keyActs.length >= 2
+      ? `极简开局：先${fmt(keyActs[0])}，再${fmt(keyActs[1])}`
+      : `极简开局：${fmt(keyActs[0])}`;
+    return { totalOptimalSteps: moves.length, actions: keyActs, summary };
   }
 
   function evaluateClear(steps, opt) {
@@ -889,6 +1161,9 @@
 
     let mirrorAsObstacleCount = 0;
     let mirrorDualRefractCount = 0;
+    let mirrorSeesawCount = 0;
+    let mirrorDualFaceCount = 0;
+    let mirrorChainCount = 0;
     initDyn.entities.forEach(e => {
       if (e.kind !== "\\" && e.kind !== "/") return;
 
@@ -905,6 +1180,9 @@
       if (cfStillWins && !isWon(staticMap, cfDyn, cfLit)) cfStillWins = false;
 
       const trueSpots = new Set();
+      const trueFaces = new Set();
+      let hasSeesaw = false;
+      let hasChain = false;
       for (let t = 0; t < timeline.length; t++) {
         const st = timeline[t];
         const hitSet = st.lightObj && st.lightObj.effectiveMirrorHits ? st.lightObj.effectiveMirrorHits.get(e.id) : null;
@@ -919,16 +1197,161 @@
             break;
           }
         }
-        if (affectedReactive) hitSet.forEach(sp => trueSpots.add(sp));
+        if (affectedReactive) {
+          hitSet.forEach(sp => trueSpots.add(sp));
+          const faceSet = st.lightObj.mirrorFaceHits ? st.lightObj.mirrorFaceHits.get(e.id) : null;
+          if (faceSet) faceSet.forEach(fc => trueFaces.add(fc));
+          if (st.lightObj.mirrorChainHits && st.lightObj.mirrorChainHits.has(e.id)) {
+            hasChain = true;
+          }
+          // 断旧开新（跷跷板）反事实检测：镜子在位时，是否同时既截断原直光使某元件变暗，又折出新光使另一元件变亮
+          if (!hasSeesaw) {
+            const litTrans = computeLighting(staticMap, st.dyn, false, { transparentMirrorId: e.id }).lit;
+            let litNew = false, cutOld = false;
+            for (let ci = 0; ci < rCells.length; ci++) {
+              const [rr, cc] = rCells[ci];
+              if (st.lit[rr][cc] && !litTrans[rr][cc]) litNew = true;
+              if (!st.lit[rr][cc] && litTrans[rr][cc]) cutOld = true;
+            }
+            if (litNew && cutOld) hasSeesaw = true;
+          }
+        }
       }
 
       if (cfStillWins || trueSpots.size === 0) {
         mirrorAsObstacleCount++;
         warnings.push("不优雅：折光镜退化为障碍物（关闭折光后原路线仍可通关，或折光未作用于任何冰/珀元件）");
-      } else if (trueSpots.size >= 2 && escortCycles < 2) {
-        mirrorDualRefractCount++;
-        addRole(e.id, "refract2");
-        pushEvent("M_REUSE", "镜子双位折光");
+      } else if (escortCycles < 2) {
+        if (trueSpots.size >= 2) {
+          mirrorDualRefractCount++;
+          addRole(e.id, "refract2");
+          pushEvent("M_REUSE", "镜子双位折光");
+        }
+        if (hasSeesaw) {
+          mirrorSeesawCount++;
+          addRole(e.id, "seesaw");
+          pushEvent("M_SEESAW", "断旧开新");
+        }
+        if (trueFaces.size >= 2) {
+          mirrorDualFaceCount++;
+          addRole(e.id, "dual_face");
+          pushEvent("M_DUALFACE", "一镜双面");
+        }
+        if (hasChain) {
+          mirrorChainCount++;
+          addRole(e.id, "chain");
+          pushEvent("M_CHAIN", "潜望连折");
+        }
+      }
+    });
+
+    // ★ 严格审计 1.5（单向射灯反事实光学剥离 + 替换四向提灯 + 逆推遮光检测）：
+    //   1) 熄灭射灯（退化为普通实心挡光障碍物），验证原解是否仍可通关、且射灯光线是否真正作用于冰/珀元件
+    //   2) 把射灯替换为四向提灯 L，验证原最优解是否被破坏（证明用到了「正面发光、三面成影」的真·孤照特性）
+    //   3) 逆推遮光检测：玩家是否从射灯发光面一侧踏入灯口遮断光线并反向推动射灯，且遮光/逆推改变了光敏元件状态
+    let spotCount = 0;
+    let spotAsObstacleCount = 0;
+    let trueSpotlightCount = 0;
+    let spotDualRoleCount = 0;
+    let spotReverseShadowCount = 0;
+    initDyn.entities.forEach(e => {
+      if (!SPOT_DIRS[e.kind]) return;
+      spotCount++;
+      const [sdr, sdc] = SPOT_DIRS[e.kind];
+
+      // A) 反事实重放：熄灭该射灯光源（保留其阻挡与可推实体）
+      const offOpt = { disabledSpotId: e.id };
+      let cfOffDyn = cloneDyn(initDyn);
+      let cfOffLit = computeLighting(staticMap, cfOffDyn, false, offOpt).lit;
+      let cfOffStillWins = true;
+      for (let s = 0; s < path.length; s++) {
+        const mv = path[s];
+        const rStep = stepState(staticMap, cfOffDyn, cfOffLit, mv.dr, mv.dc, mv.dir, offOpt);
+        if (!rStep) { cfOffStillWins = false; break; }
+        cfOffDyn = rStep.dyn;
+        cfOffLit = rStep.lit;
+      }
+      if (cfOffStillWins && !isWon(staticMap, cfOffDyn, cfOffLit)) cfOffStillWins = false;
+
+      // 检查整个时间线上，该射灯发出的光是否至少改变过一次光敏元件(I/V/C/F)的明暗状态
+      let affectedReactive = false;
+      for (let t = 0; t < timeline.length; t++) {
+        const st = timeline[t];
+        const litWithout = computeLighting(staticMap, st.dyn, false, offOpt).lit;
+        const rCells = reactiveCellsOf(st.dyn);
+        for (let ci = 0; ci < rCells.length; ci++) {
+          const [rr, cc] = rCells[ci];
+          if (st.lit[rr][cc] !== litWithout[rr][cc]) {
+            affectedReactive = true;
+            break;
+          }
+        }
+        if (affectedReactive) break;
+      }
+
+      if (cfOffStillWins || !affectedReactive) {
+        spotAsObstacleCount++;
+        warnings.push("不优雅：单向射灯退化为障碍物（熄灭射灯后原路线仍可通关，或射灯光线未作用于任何冰/珀元件）");
+      } else {
+        addRole(e.id, "spot_lit");
+        if (entityRoles.has(e.id) && entityRoles.get(e.id).has("optical")) {
+          spotDualRoleCount++;
+          pushEvent("SP_SHIELD", "光盾一体");
+        }
+
+        // B) 反事实重放：把该射灯替换为四向提灯 L，检验原最优路线是否因三面漏光而失效
+        const lampOpt = { spotAsLampId: e.id };
+        let cfLampDyn = cloneDyn(initDyn);
+        let cfLampLit = computeLighting(staticMap, cfLampDyn, false, lampOpt).lit;
+        let cfLampStillWins = true;
+        for (let s = 0; s < path.length; s++) {
+          const mv = path[s];
+          const rStep = stepState(staticMap, cfLampDyn, cfLampLit, mv.dr, mv.dc, mv.dir, lampOpt);
+          if (!rStep) { cfLampStillWins = false; break; }
+          cfLampDyn = rStep.dyn;
+          cfLampLit = rStep.lit;
+        }
+        if (cfLampStillWins && !isWon(staticMap, cfLampDyn, cfLampLit)) cfLampStillWins = false;
+
+        if (!cfLampStillWins) {
+          trueSpotlightCount++;
+          addRole(e.id, "true_spot");
+          pushEvent("SP_TRUE", "真·孤照");
+        }
+
+        // C) 逆推遮光检测：玩家站在射灯发光口一侧反向推动射灯，且此前踏入灯口或推动瞬间触发了真实遮光相变
+        let hasReverseShadow = false;
+        for (let s = 0; s < path.length; s++) {
+          const mv = path[s];
+          if (mv.dr !== -sdr || mv.dc !== -sdc) continue;
+          const prevSt = timeline[s];
+          const nextSt = timeline[s + 1];
+          const spPrev = prevSt.dyn.entities.find(en => en.id === e.id);
+          const spNext = nextSt.dyn.entities.find(en => en.id === e.id);
+          if (!spPrev || !spNext) continue;
+          if (spNext.r === spPrev.r - sdr && spNext.c === spPrev.c - sdc) {
+            // 玩家正在逆光推动该射灯：检验踏入灯口(前一步)或逆推这一步是否造成光敏元件明暗变化
+            const checkStepDiff = (stA, stB) => {
+              const rCells = reactiveCellsOf(stB.dyn);
+              for (let ci = 0; ci < rCells.length; ci++) {
+                const [rr, cc] = rCells[ci];
+                if (stA.lit[rr][cc] !== stB.lit[rr][cc]) return true;
+              }
+              return false;
+            };
+            const enteredMouthFlipped = s > 0 && checkStepDiff(timeline[s - 1], prevSt);
+            const pushFlipped = checkStepDiff(prevSt, nextSt);
+            if (enteredMouthFlipped || pushFlipped) {
+              hasReverseShadow = true;
+              break;
+            }
+          }
+        }
+        if (hasReverseShadow && escortCycles < 2) {
+          spotReverseShadowCount++;
+          addRole(e.id, "spot_reverse");
+          pushEvent("SP_REV", "逆推遮光");
+        }
       }
     });
 
@@ -1071,7 +1494,13 @@
       Math.round(
         Math.min(14, multiRoleCount * 7) +
         amberCleverPts +
-        mirrorDualRefractCount * 11 +
+        mirrorDualRefractCount * 10 +
+        mirrorSeesawCount * 12 +
+        mirrorDualFaceCount * 12 +
+        mirrorChainCount * 11 +
+        trueSpotlightCount * 10 +
+        spotDualRoleCount * 6 +
+        spotReverseShadowCount * 10 +
         interleavedReuses * 7 +
         effectivePingPong * 6 +
         Math.min(8, bodyShadowFlips * 4) +
@@ -1097,7 +1526,7 @@
 
     const noFlipPenalty = (totalReactiveCount > 0 && phaseFlips === 0 && suppressionCount === 0 && ghostPassCount === 0 && amberGatePasses === 0) ? 30 : 0;
     const escortPenalty = escortCycles >= 2 ? Math.min(42, (escortCycles - 1) * 18) : 0;
-    const penalty = mirrorAsObstacleCount * 45 + unusedItemCount * 25 + unusedReactiveWallCount * 20 + noFlipPenalty + escortPenalty + (externalWarnings ? externalWarnings.length * 25 : 0);
+    const penalty = mirrorAsObstacleCount * 45 + spotAsObstacleCount * 45 + unusedItemCount * 25 + unusedReactiveWallCount * 20 + noFlipPenalty + escortPenalty + (externalWarnings ? externalWarnings.length * 25 : 0);
     const score = Math.max(0, Math.min(100, ahaScore + cleverScore + depthScore + purityScore - penalty));
 
     let grade = "C", label = "C 级教学";
@@ -1116,7 +1545,14 @@
     if (amberShadowFlips > 0) highlights.push({ text: `🛡️ 以珀挡光 ×${amberShadowFlips}`, cls: "gold" });
     if (amberHandoffCount > 0) highlights.push({ text: `🔀 跨光接力`, cls: "jade" });
     if (amberGatePasses > 0) highlights.push({ text: `🚪 影开珀门`, cls: "gold" });
+    if (mirrorSeesawCount > 0) highlights.push({ text: `⚖️ 断旧开新 ×${mirrorSeesawCount}`, cls: "gold" });
+    if (mirrorDualFaceCount > 0) highlights.push({ text: `💎 一镜双面 ×${mirrorDualFaceCount}`, cls: "gold" });
+    if (mirrorChainCount > 0) highlights.push({ text: `🔭 潜望连折`, cls: "gold" });
     if (mirrorDualRefractCount > 0) highlights.push({ text: `🪞 双位折光 ×${mirrorDualRefractCount}`, cls: "gold" });
+    if (trueSpotlightCount > 0) highlights.push({ text: `🔦 真·孤照`, cls: "gold" });
+    if (spotReverseShadowCount > 0) highlights.push({ text: `⚡ 逆推遮光`, cls: "gold" });
+    if (spotDualRoleCount > 0) highlights.push({ text: `🛡️ 光盾一体`, cls: "gold" });
+    if (spotAsObstacleCount > 0) highlights.push({ text: `🪨 射灯当障碍物`, cls: "danger" });
     if (handsFreeVictory) highlights.push({ text: `✋ 空手点睛`, cls: "jade" });
     if (woodShadowFlips > 0) highlights.push({ text: `☂️ 借物遮阳`, cls: "jade" });
     if (multiFlipSteps > 0) highlights.push({ text: `💥 连锁相变`, cls: "gold" });
@@ -1139,7 +1575,7 @@
       ghostPassCount, amberShadowFlips, amberHandoffCount, amberGatePasses, escortCycles,
       greedyStatus, greedyPushes, maxProgressDip, detourPushCount, intentionalSleepCount, remoteWakeWin, multiRoleCount,
       suppressionCount, suppressionRequired, noSupSteps, noSupTimedOut, goalUnseats, swapCount, handsFreeVictory, floorCount, wasteFloors, innerWallCount, redundantWallLayers,
-      mirrorAsObstacleCount, mirrorDualRefractCount, unusedItemCount, unusedReactiveWallCount,
+      mirrorAsObstacleCount, mirrorDualRefractCount, mirrorSeesawCount, mirrorDualFaceCount, mirrorChainCount, spotCount, spotAsObstacleCount, trueSpotlightCount, spotDualRoleCount, spotReverseShadowCount, unusedItemCount, unusedReactiveWallCount,
       maxWalkStreak, trapDensity: Math.round(trapDensity),
       ahaScore, cleverScore, compactScore, depthScore, purityScore,
       score, grade, label, highlights, mechanicSig, mechanicFlow, activeCells
@@ -1241,6 +1677,7 @@
           const metrics = evaluateElegance(staticMap, dynState, path, visited.size, extWarnings, evalOpts);
           const allWarnings = [...extWarnings];
           if (metrics.mirrorAsObstacleCount > 0) allWarnings.push("折光镜退化为障碍物（关闭折光后仍可通关，或折光未作用于冰/珀元件）");
+          if (metrics.spotAsObstacleCount > 0) allWarnings.push("单向射灯退化为障碍物（熄灭射灯后仍可通关，或射灯光线未作用于冰/珀元件）");
           if (metrics.escortCycles >= 2) allWarnings.push(`存在机械跟随光束挪箱（伴随护送 ×${metrics.escortCycles}）`);
           if (metrics.unusedItemCount > 0) allWarnings.push(`存在 ${metrics.unusedItemCount} 个未参与解题的闲置道具`);
           if (metrics.unusedReactiveWallCount > 0) allWarnings.push(`存在 ${metrics.unusedReactiveWallCount} 块装饰性冰/珀墙（全程未变相）`);
@@ -1272,7 +1709,7 @@
     SPOT_DIRS, TARGET_BOXES, DYNAMIC_KINDS, DIRS4,
     parseMap, cloneDyn, isEntitySuppressed, isEntitySolid, isTerrainSuppressed,
     solidEntityAt, computeLighting, isCellBlocked, stepState, countLockedGoals, isWon, encodeState,
-    solveFromState, getOptimalSteps, checkDeadlock, findNextBestMoveEx, findNextBestMove, evaluateClear,
+    solveFromState, getOptimalSteps, checkDeadlock, findNextBestMoveEx, findNextBestMove, encodePathString, decodePathString, matchPrecomputedSuffix, findSmartHint, findLastSolvableHistoryIndex, getOptimalOpeningInfo, evaluateClear,
     simulateGreedyPlayer, solveWithoutSuppression, evaluateElegance, solveBFS
   };
 });

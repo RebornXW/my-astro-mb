@@ -369,6 +369,37 @@
       font-size: 11px;
     }
 
+    .step-badge.over-opt {
+      color: #C27B1A;
+    }
+
+    body.theme-night .step-badge.over-opt {
+      color: #F4C462;
+    }
+
+    .ghost-preview-pill {
+      position: absolute;
+      top: max(68px, calc(env(safe-area-inset-top) + 54px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 64;
+      background: linear-gradient(135deg, rgba(44, 56, 78, 0.92), rgba(32, 42, 62, 0.92));
+      color: #E8F6FF;
+      border: 1px solid rgba(118, 202, 250, 0.55);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: 0 8px 22px rgba(24, 34, 54, 0.25);
+      display: none;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ghost-preview-pill.show { display: inline-flex; }
+
     .hint-toast {
       position: absolute;
       top: max(68px, calc(env(safe-area-inset-top) + 54px));
@@ -437,8 +468,40 @@
     }
 
     .hint-pop-title { display: inline-flex; align-items: center; gap: 6px; }
-    .hint-pop-text { font-size: 12.5px; color: var(--ink-soft); line-height: 1.5; }
-    .hint-pop-actions { display: flex; gap: 8px; }
+    .hint-status-box {
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      background: rgba(140, 144, 156, 0.08);
+      color: var(--ink-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .hint-status-box.deadlock {
+      background: rgba(217, 91, 82, 0.12);
+      border-color: rgba(217, 91, 82, 0.42);
+      color: var(--danger);
+    }
+    .hint-status-box.ok {
+      background: rgba(71, 161, 123, 0.12);
+      border-color: rgba(71, 161, 123, 0.36);
+      color: #2B7A5A;
+    }
+    body.theme-night .hint-status-box.ok { color: #8DE0BC; }
+    .hint-status-box.over {
+      background: rgba(229, 164, 53, 0.14);
+      border-color: rgba(229, 164, 53, 0.42);
+      color: #9C6210;
+    }
+    body.theme-night .hint-status-box.over { color: #FFD98A; }
+
+    .hint-pop-text { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
+    .hint-pop-actions { display: flex; flex-direction: column; gap: 7px; }
+    .hint-pop-row { display: flex; gap: 7px; }
 
     .mini-pill-btn {
       flex: 1;
@@ -447,16 +510,35 @@
       color: var(--ink);
       font-size: 11.5px;
       font-weight: 700;
-      padding: 7px 10px;
-      border-radius: 10px;
+      padding: 8px 10px;
+      border-radius: 11px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 5px;
+      transition: transform 0.12s ease, filter 0.12s ease;
     }
-
-    .mini-pill-btn.secondary { background: transparent; }
+    .mini-pill-btn:active { transform: scale(0.97); }
+    .mini-pill-btn.secondary { background: rgba(140, 144, 156, 0.09); }
+    .mini-pill-btn.plat-btn {
+      background: linear-gradient(135deg, rgba(108, 184, 246, 0.22), rgba(229, 164, 53, 0.16));
+      border-color: rgba(94, 178, 242, 0.48);
+    }
+    .mini-pill-btn.danger-btn {
+      background: rgba(217, 91, 82, 0.14);
+      border-color: rgba(217, 91, 82, 0.45);
+      color: var(--danger);
+      padding: 6px 10px;
+    }
+    .hint-cost-tag {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(44, 48, 58, 0.12);
+    }
+    body.theme-night .hint-cost-tag { background: rgba(255, 255, 255, 0.14); }
 
     .hud-bottom {
       position: absolute;
@@ -856,7 +938,15 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 2px;
       padding: 2px 0 0;
+    }
+
+    .dial-gap-hint {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: 0.3px;
     }
 
     .dial-svg-wrap {
@@ -1491,7 +1581,7 @@
     /* 外观换肤 */
     .skin-tabs {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       background: rgba(140, 144, 156, 0.14);
       padding: 3px;
@@ -1548,11 +1638,38 @@
     }
 
     .hero-preview-cvs {
-      width: 56px;
-      height: 56px;
-      border-radius: 12px;
-      background: rgba(140, 144, 156, 0.1);
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      background: rgba(140, 144, 156, 0.10);
     }
+
+    .beam-preview-cvs {
+      width: 100%;
+      height: 52px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      display: block;
+    }
+
+    .skin-desc {
+      font-size: 10px;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    .dyn-tag {
+      display: inline-block;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: rgba(94, 184, 244, 0.20);
+      color: #2170A3;
+      margin-left: 3px;
+      vertical-align: middle;
+    }
+    body.theme-night .dyn-tag { color: #9EDBFF; }
 
     .skin-name { font-size: 12.5px; font-weight: 800; }
 
@@ -1670,22 +1787,36 @@
 
       <!-- 浮动消息气泡 -->
       <div class="hint-toast" id="hintToast"></div>
+      <div class="ghost-preview-pill" id="ghostPreviewPill" title="点击立即退出推演预览">
+        <span>👻 推演预览中 · 点击退出</span>
+      </div>
 
-      <!-- 提示浮窗 -->
+      <!-- 三层智能提示浮窗 -->
       <div class="hint-popover" id="hintPopover">
         <div class="hint-pop-head">
           <span class="hint-pop-title">
             <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>
-            本关思路
+            光影智囊
           </span>
           <button class="close-btn" id="btnCloseHint" aria-label="关闭">✕</button>
         </div>
+        <div class="hint-status-box" id="hintStatusBox">
+          <div id="hintStatusText">正在检测当前局势...</div>
+          <button class="mini-pill-btn danger-btn" id="btnRewindSafe" style="display:none;">↩ 免费退回最后可解步</button>
+        </div>
         <div class="hint-pop-text" id="hintPopText"></div>
         <div class="hint-pop-actions">
-          <button class="mini-pill-btn" id="btnBfsStep">
-            <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
-            指引一步
-          </button>
+          <div class="hint-pop-row">
+            <button class="mini-pill-btn" id="btnMacroHint">
+              <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
+              关键一推
+              <span class="hint-cost-tag">-1</span>
+            </button>
+            <button class="mini-pill-btn plat-btn" id="btnDeepHint">
+              <span id="btnDeepHintLabel">推演两步</span>
+              <span class="hint-cost-tag">-2</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -1793,25 +1924,30 @@
         </div>
       </div>
 
-      <!-- 外观换肤弹窗 -->
+      <!-- 外观换肤弹窗（场景主题 + 动态角色 + 光束特效 + 里程碑进度） -->
       <div class="overlay" id="themesOverlay" role="dialog" aria-modal="true">
         <div class="modal-card">
           <div class="modal-head">
-            <h3>外观</h3>
+            <h3>外观藏品</h3>
             <button class="close-btn" id="btnCloseThemes" aria-label="关闭">✕</button>
           </div>
           <div class="skin-tabs">
             <button class="skin-tab-btn active" id="skinTabEnv">
               <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 16l5-5 4 4 3-3 6 5"/></svg>
-              场景主题
+              场景
             </button>
             <button class="skin-tab-btn" id="skinTabHero">
               <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-              角色皮肤
+              角色
+            </button>
+            <button class="skin-tab-btn" id="skinTabBeam">
+              <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
+              光束
             </button>
           </div>
           <div class="skin-grid" id="envSkinGrid"></div>
           <div class="skin-grid" id="heroSkinGrid" style="display:none;"></div>
+          <div class="skin-grid" id="beamSkinGrid" style="display:none;"></div>
         </div>
       </div>
     </div>
@@ -1837,7 +1973,7 @@
          ===================================================================== */
       const THEMES = [
         {
-          id: "morning", name: "晴雪晨光", reqText: "默认解锁", reqCleared: 0, reqPlat: 0, isDark: false,
+          id: "morning", name: "晴雪晨光", desc: "默认暖白庭院", reqText: "默认解锁", reqCleared: 0, reqPlat: 0, isDark: false,
           swatch: "linear-gradient(135deg, #E6EBF1 0%, #F4EFE6 55%, #E7D4B0 100%)",
           pageBg: "linear-gradient(155deg, #E6EBF1 0%, #F4EFE6 52%, #EAE3D7 100%)",
           islandShadow: "rgba(44, 52, 68, 0.18)", islandSide: "#CFC8BC", islandMid: "#D8D1C5", islandTop: "#E7E1D6",
@@ -1846,7 +1982,7 @@
           seamColor: "rgba(156, 146, 132, 1)", shadowRgb: "42, 48, 62", beamOuterRgb: "255, 212, 104", beamCoreRgb: "255, 250, 224"
         },
         {
-          id: "celadon", name: "静谧青院", reqText: "通关 4 关", reqCleared: 4, reqPlat: 0, isDark: false,
+          id: "celadon", name: "静谧青院", desc: "青瓷静雅风", reqText: "24 颗金星", reqCleared: 24, reqPlat: 0, isDark: false,
           swatch: "linear-gradient(135deg, #D5E2E6 0%, #E9EFF0 55%, #8CA4AD 100%)",
           pageBg: "linear-gradient(155deg, #DCE5E8 0%, #E9EFF0 55%, #DDE5E3 100%)",
           islandShadow: "rgba(32, 48, 56, 0.20)", islandSide: "#B8C5C8", islandMid: "#C3D0D3", islandTop: "#D5E0E2",
@@ -1855,7 +1991,7 @@
           seamColor: "rgba(46, 62, 68, 1)", shadowRgb: "28, 42, 50", beamOuterRgb: "255, 214, 108", beamCoreRgb: "255, 252, 232"
         },
         {
-          id: "warmwood", name: "暖木午后", reqText: "通关 8 关", reqCleared: 8, reqPlat: 0, isDark: false,
+          id: "warmwood", name: "暖木午后", desc: "胡桃木书房", reqText: "48 颗金星", reqCleared: 48, reqPlat: 0, isDark: false,
           swatch: "linear-gradient(135deg, #F0E6D5 0%, #F6EFE3 55%, #8F6744 100%)",
           pageBg: "linear-gradient(155deg, #EFE5D5 0%, #F6EFE3 52%, #E8DAC6 100%)",
           islandShadow: "rgba(72, 52, 34, 0.18)", islandSide: "#C8B59C", islandMid: "#D3C2AA", islandTop: "#E6D8C3",
@@ -1864,7 +2000,7 @@
           seamColor: "rgba(72, 46, 26, 1)", shadowRgb: "64, 44, 28", beamOuterRgb: "255, 206, 88", beamCoreRgb: "255, 248, 220"
         },
         {
-          id: "night", name: "暮色微光", reqText: "3 枚极简解", reqCleared: 0, reqPlat: 3, isDark: true,
+          id: "night", name: "暮色微光", desc: "深蓝暗夜 · 30蓝星礼", reqText: "30 颗蓝星", reqCleared: 0, reqPlat: 30, isDark: true,
           swatch: "linear-gradient(135deg, #101520 0%, #1E283D 60%, #E5A435 100%)",
           pageBg: "linear-gradient(155deg, #101520 0%, #171E2E 52%, #111622 100%)",
           islandShadow: "rgba(0, 0, 0, 0.55)", islandSide: "#121722", islandMid: "#171E2C", islandTop: "#20293C",
@@ -1875,11 +2011,29 @@
       ];
 
       const HERO_SKINS = [
-        { id: "traveler", name: "瓷白旅人", reqText: "默认解锁", reqCleared: 0, reqPlat: 0 },
-        { id: "celadon", name: "影青玉", reqText: "通关 3 关", reqCleared: 3, reqPlat: 0 },
-        { id: "glacier", name: "霜晶琉璃", reqText: "通关 6 关", reqCleared: 6, reqPlat: 0 },
-        { id: "star", name: "星夜使者", reqText: "1 枚极简解", reqCleared: 0, reqPlat: 1 }
+        { id: "traveler", name: "瓷白旅人", desc: "素瓷旅者", reqText: "默认解锁", reqCleared: 0, reqPlat: 0, isDynamic: false },
+        { id: "amber", name: "鎏金琥珀", desc: "蜜蜡琉璃 · 悬浮金箔", reqText: "12 颗蓝星", reqCleared: 0, reqPlat: 12, isDynamic: true },
+        { id: "glacier", name: "霜晶琉璃", desc: "琉璃扫光 · 冰晶拖尾", reqText: "30 颗蓝星", reqCleared: 0, reqPlat: 30, isDynamic: true },
+        { id: "star", name: "星夜使者", desc: "极简黑金 · 鎏金微芒", reqText: "60 颗蓝星", reqCleared: 0, reqPlat: 60, isDynamic: true }
       ];
+
+      const BEAM_SKINS = [
+        { id: "gold", name: "暖日金光", desc: "经典柔羽日光", reqText: "默认解锁", reqCleared: 0, reqPlat: 0, isDynamic: false },
+        { id: "aurora", name: "极光银蓝", desc: "清冷银蓝 · 静谧月光", reqText: "30 颗蓝星", reqCleared: 0, reqPlat: 30, isDynamic: false },
+        { id: "prism", name: "日冕金箔", desc: "暖金光束 · 金箔浮尘", reqText: "60 颗蓝星", reqCleared: 0, reqPlat: 60, isDynamic: true }
+      ];
+
+      const REWARD_MILESTONES = {
+        gold: [
+          { count: 24, name: "静谧青院" },
+          { count: 48, name: "暖木午后" }
+        ],
+        blue: [
+          { count: 12, name: "动态角色「鎏金琥珀」" },
+          { count: 30, name: "霜夜典藏（暮色微光 + 霜晶琉璃 + 极光银蓝）" },
+          { count: 60, name: "终极典藏（星夜使者 + 日冕金箔光束）" }
+        ]
+      };
 
       const UI_SVGS = {
         snow: `<svg class="ui-ico sm" style="color:#3B9AD4;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="3" x2="12" y2="21"/><line x1="4.2" y1="7.5" x2="19.8" y2="16.5"/><line x1="19.8" y1="7.5" x2="4.2" y2="16.5"/></svg>`,
@@ -2961,79 +3115,145 @@
           ctx.restore();
         }
 
-        function drawBeams(ctx, bx, by, ts, beams, elapsed = 0) {
+        let beamStripCanvas = null;
+        let beamStripCtx = null;
+
+        function ensureBeamStrip(sw, sh, dpr) {
+          if (!beamStripCanvas) {
+            beamStripCanvas = document.createElement("canvas");
+            beamStripCtx = beamStripCanvas.getContext("2d");
+          }
+          const pw = Math.max(16, Math.ceil(sw * dpr));
+          const ph = Math.max(16, Math.ceil(sh * dpr));
+          if (beamStripCanvas.width < pw) beamStripCanvas.width = Math.max(pw, 512);
+          if (beamStripCanvas.height < ph) beamStripCanvas.height = Math.max(ph, 96);
+          return beamStripCtx;
+        }
+
+        function evalBeamProfile(stops, distTiles) {
+          if (!stops || !stops.length) return 1;
+          if (distTiles <= stops[0][0]) return stops[0][1];
+          for (let i = 1; i < stops.length; i++) {
+            const [p0, a0] = stops[i - 1];
+            const [p1, a1] = stops[i];
+            if (distTiles <= p1) {
+              const span = p1 - p0;
+              if (span <= 1e-5) return a1;
+              const f = (distTiles - p0) / span;
+              return a0 + (a1 - a0) * f;
+            }
+          }
+          return stops[stops.length - 1][1];
+        }
+
+        function drawBeams(ctx, bx, by, ts, beams, elapsed = 0, beamId = "gold") {
           if (!beams || !beams.length) return;
           const isDark = CFG.isDark;
           const breath = 1 + Math.sin(elapsed * 1.45) * 0.075;
-          const baseOuterA = (isDark ? 0.36 : 0.32) * breath;
-          const baseCoreA = (isDark ? 0.56 : 0.42) * breath;
+          const outerA = (isDark ? 0.36 : 0.32) * breath;
+          const coreA = (isDark ? 0.56 : 0.42) * breath;
           const halfOuter = ts * (isDark ? 0.29 : 0.26);
           const halfCore = ts * 0.072;
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+          let outerRgb = CFG.beamOuterRgb;
+          let coreRgb = CFG.beamCoreRgb;
+          if (beamId === "aurora") {
+            outerRgb = isDark ? "126, 204, 246" : "132, 198, 235";
+            coreRgb = "244, 251, 255";
+          }
 
           ctx.save();
           if (isDark) ctx.globalCompositeOperation = "lighter";
 
-          // L1 · 连续柔羽呼吸光带（支持平滑透光强度与无硬切柔羽尾端）
-          beams.forEach(b => {
-            const inten = typeof b.intensity === "number" ? b.intensity : 1;
-            if (inten <= 0.02) return;
+          beams.forEach((b, bIdx) => {
             const x1 = bx + (b.c1 + 0.5) * ts, y1 = by + (b.r1 + 0.5) * ts;
             const x2 = bx + (b.c2 + 0.5) * ts, y2 = by + (b.r2 + 0.5) * ts;
             const dx = x2 - x1, dy = y2 - y1;
             const len = Math.hypot(dx, dy);
             if (len < 1) return;
+            const lenTiles = len / ts;
             const ang = Math.atan2(dy, dx);
-            const outerA = baseOuterA * inten;
-            const coreA = baseCoreA * inten;
+
+            let stops = b.stops;
+            if (!stops || stops.length < 2) {
+              const baseI = typeof b.intensity === "number" ? b.intensity : 1;
+              if (b.endType === "edge") {
+                stops = [[0, baseI], [Math.max(0, lenTiles - 0.44), baseI], [lenTiles, 0]];
+              } else if (b.endType === "blocker") {
+                stops = [[0, baseI], [Math.max(0, lenTiles - 0.32), baseI], [lenTiles, 0]];
+              } else {
+                stops = [[0, baseI], [lenTiles, baseI]];
+              }
+            }
+
+            const sw = Math.ceil(len) + 2;
+            const sh = Math.ceil(halfOuter * 2) + 4;
+            const cy = sh / 2;
+            const sctx = ensureBeamStrip(sw, sh, dpr);
+
+            sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            sctx.globalCompositeOperation = "source-over";
+            sctx.clearRect(0, 0, sw, sh);
+
+            const og = sctx.createLinearGradient(0, cy - halfOuter, 0, cy + halfOuter);
+            og.addColorStop(0, `rgba(${outerRgb}, 0)`);
+            og.addColorStop(0.28, `rgba(${outerRgb}, ${outerA * 0.58})`);
+            og.addColorStop(0.5, `rgba(${outerRgb}, ${outerA})`);
+            og.addColorStop(0.72, `rgba(${outerRgb}, ${outerA * 0.58})`);
+            og.addColorStop(1, `rgba(${outerRgb}, 0)`);
+
+            const cg = sctx.createLinearGradient(0, cy - halfCore, 0, cy + halfCore);
+            cg.addColorStop(0, `rgba(${coreRgb}, 0)`);
+            cg.addColorStop(0.5, `rgba(${coreRgb}, ${coreA})`);
+            cg.addColorStop(1, `rgba(${coreRgb}, 0)`);
+
+            sctx.fillStyle = og;
+            sctx.fillRect(0, cy - halfOuter, len, halfOuter * 2);
+            sctx.fillStyle = cg;
+            sctx.fillRect(0, cy - halfCore, len, halfCore * 2);
+
+            // 单次纵向 destination-in 柔和遮罩：零接缝、零重影、零格子中间硬切割
+            sctx.globalCompositeOperation = "destination-in";
+            const mg = sctx.createLinearGradient(0, 0, len, 0);
+            let lastU = 0;
+            for (let si = 0; si < stops.length; si++) {
+              const rawU = lenTiles > 1e-4 ? stops[si][0] / lenTiles : 0;
+              const u = Math.max(lastU, Math.min(1, rawU));
+              lastU = u;
+              const a = Math.max(0, Math.min(1, stops[si][1]));
+              mg.addColorStop(u, `rgba(255, 255, 255, ${a.toFixed(3)})`);
+            }
+            if (lastU < 1) {
+              const endA = Math.max(0, Math.min(1, stops[stops.length - 1][1]));
+              mg.addColorStop(1, `rgba(255, 255, 255, ${endA.toFixed(3)})`);
+            }
+            sctx.fillStyle = mg;
+            sctx.fillRect(0, 0, len, sh);
+            sctx.globalCompositeOperation = "source-over";
 
             ctx.save();
             ctx.translate(x1, y1);
             ctx.rotate(ang);
+            ctx.drawImage(beamStripCanvas, 0, 0, sw * dpr, sh * dpr, 0, -cy, sw, sh);
 
-            const og = ctx.createLinearGradient(0, -halfOuter, 0, halfOuter);
-            og.addColorStop(0, `rgba(${CFG.beamOuterRgb}, 0)`);
-            og.addColorStop(0.28, `rgba(${CFG.beamOuterRgb}, ${outerA * 0.58})`);
-            og.addColorStop(0.5, `rgba(${CFG.beamOuterRgb}, ${outerA})`);
-            og.addColorStop(0.72, `rgba(${CFG.beamOuterRgb}, ${outerA * 0.58})`);
-            og.addColorStop(1, `rgba(${CFG.beamOuterRgb}, 0)`);
-
-            const cg = ctx.createLinearGradient(0, -halfCore, 0, halfCore);
-            cg.addColorStop(0, `rgba(${CFG.beamCoreRgb}, 0)`);
-            cg.addColorStop(0.5, `rgba(${CFG.beamCoreRgb}, ${coreA})`);
-            cg.addColorStop(1, `rgba(${CFG.beamCoreRgb}, 0)`);
-
-            const needsFeather = b.endType === "blocker" || b.endType === "edge";
-            if (!needsFeather) {
-              ctx.fillStyle = og;
-              ctx.fillRect(0, -halfOuter, len, halfOuter * 2);
-              ctx.fillStyle = cg;
-              ctx.fillRect(0, -halfCore, len, halfCore * 2);
-            } else {
-              // 主体直抵柔和收口前缘，尾端用 6 段顺滑衰减代替硬切矩形（零 destination-out 穿帮）
-              const tipLen = Math.min(len, ts * (b.endType === "edge" ? 0.44 : 0.28));
-              const bodyEnd = b.endType === "edge"
-                ? Math.max(0, len - tipLen)
-                : Math.max(0, len - tipLen * 0.52);
-
-              if (bodyEnd > 0.5) {
-                ctx.fillStyle = og;
-                ctx.fillRect(0, -halfOuter, bodyEnd, halfOuter * 2);
-                ctx.fillStyle = cg;
-                ctx.fillRect(0, -halfCore, bodyEnd, halfCore * 2);
+            // 日冕金箔：暖金光束内缓慢飘动的细碎金箔光尘（随光束衰减自然隐去）
+            if (beamId === "prism" && len > ts * 0.45) {
+              const moteCnt = Math.min(7, Math.max(2, Math.floor(len / (ts * 0.78))));
+              for (let m = 0; m < moteCnt; m++) {
+                const prog = (elapsed * 0.22 + m / moteCnt + bIdx * 0.19) % 1;
+                const mx = prog * len;
+                const localI = evalBeamProfile(stops, mx / ts);
+                if (localI <= 0.08) continue;
+                const my = Math.sin(elapsed * 1.9 + m * 2.4 + bIdx) * halfOuter * 0.42;
+                const ma = Math.sin(prog * Math.PI) * (isDark ? 0.76 : 0.64) * localI;
+                ctx.fillStyle = `rgba(255, 246, 198, ${ma})`;
+                ctx.beginPath();
+                ctx.arc(mx, my, Math.max(1.2, ts * 0.023), 0, Math.PI * 2);
+                ctx.fill();
               }
-              const steps = 6;
-              const sliceW = tipLen / steps;
-              for (let s = 0; s < steps; s++) {
-                const a = Math.pow(1 - (s + 0.5) / steps, 1.45);
-                const sx = bodyEnd + s * sliceW;
-                ctx.globalAlpha = a;
-                ctx.fillStyle = og;
-                ctx.fillRect(sx, -halfOuter, sliceW + 0.6, halfOuter * 2);
-                ctx.fillStyle = cg;
-                ctx.fillRect(sx, -halfCore, sliceW + 0.6, halfCore * 2);
-              }
-              ctx.globalAlpha = 1;
             }
+
             ctx.restore();
           });
 
@@ -3134,37 +3354,16 @@
           const rOut = ts * 0.28;
           let eyeColor = "#262932";
 
-          if (heroId === "celadon") {
-            // 影青玉：宋代影青瓷外圈 + 细鎏金丝线 + 深翠玉核 + 象牙白双目
-            const glazeG = ctx.createRadialGradient(-rOut * 0.25, -rOut * 0.25, rOut * 0.08, 0, 0, rOut * 1.18);
-            glazeG.addColorStop(0, "#ECF7F3");
-            glazeG.addColorStop(0.65, "#C8E0D9");
-            glazeG.addColorStop(1, "#A4C6BE");
-            ctx.beginPath(); ctx.arc(0, 0, rOut, 0, Math.PI * 2);
-            ctx.fillStyle = glazeG; ctx.fill();
-            ctx.strokeStyle = "#7EA49C"; ctx.lineWidth = 1.45; ctx.stroke();
+          if (heroId === "glacier") {
+            // 30蓝星动态皮肤 · 霜晶琉璃：通透琉璃珠 + 周期斜扫镜面流光 + 柔和冷晕
+            const aura = ctx.createRadialGradient(0, 0, rOut * 0.5, 0, 0, rOut * 1.48);
+            aura.addColorStop(0, "rgba(136, 224, 255, 0.28)");
+            aura.addColorStop(1, "rgba(136, 224, 255, 0)");
+            ctx.fillStyle = aura;
+            ctx.beginPath(); ctx.arc(0, 0, rOut * 1.48, 0, Math.PI * 2); ctx.fill();
 
-            const rCore = ts * 0.205;
-            const jadeG = ctx.createRadialGradient(-rCore * 0.26, -rCore * 0.26, rCore * 0.06, 0, 0, rCore * 1.2);
-            jadeG.addColorStop(0, "#6CA89E");
-            jadeG.addColorStop(0.55, "#407A72");
-            jadeG.addColorStop(1, "#2A5854");
-            ctx.beginPath(); ctx.arc(0, 0, rCore, 0, Math.PI * 2);
-            ctx.fillStyle = jadeG; ctx.fill();
-            ctx.strokeStyle = "rgba(232, 208, 148, 0.74)"; ctx.lineWidth = 1.2; ctx.stroke();
-
-            // 极克制玉面弧形釉光
-            ctx.beginPath();
-            ctx.arc(0, 0, rCore * 0.76, Math.PI * 1.14, Math.PI * 1.47);
-            ctx.strokeStyle = "rgba(235, 252, 248, 0.45)";
-            ctx.lineWidth = Math.max(1.2, ts * 0.022);
-            ctx.lineCap = "round";
-            ctx.stroke();
-            eyeColor = "#F4FCF8";
-          } else if (heroId === "glacier") {
-            // 霜晶琉璃：R1 同源通透冰川琉璃珠 + 底部焦散光 + 顶部月牙反光 + 冰海深蓝双目
             const iceG = ctx.createRadialGradient(-rOut * 0.24, -rOut * 0.26, rOut * 0.06, 0, 0, rOut * 1.2);
-            iceG.addColorStop(0, "#E6F9FF");
+            iceG.addColorStop(0, "#ECFAFF");
             iceG.addColorStop(0.45, "#8ED7F8");
             iceG.addColorStop(0.84, "#4AA6DC");
             iceG.addColorStop(1, "#3286C0");
@@ -3174,40 +3373,188 @@
             ctx.save();
             ctx.beginPath(); ctx.arc(0, 0, rOut, 0, Math.PI * 2); ctx.clip();
             const caustic = ctx.createRadialGradient(rOut * 0.24, rOut * 0.44, 1, rOut * 0.22, rOut * 0.40, rOut * 0.82);
-            caustic.addColorStop(0, "rgba(226, 252, 255, 0.68)");
-            caustic.addColorStop(0.5, "rgba(162, 234, 255, 0.22)");
+            caustic.addColorStop(0, "rgba(226, 252, 255, 0.72)");
+            caustic.addColorStop(0.5, "rgba(162, 234, 255, 0.24)");
             caustic.addColorStop(1, "rgba(162, 234, 255, 0)");
             ctx.fillStyle = caustic;
             ctx.fillRect(-rOut, -rOut, rOut * 2, rOut * 2);
 
             const rDome = ts * 0.185;
             const domeG = ctx.createRadialGradient(-rDome * 0.22, -rDome * 0.28, 1, 0, 0, rDome * 1.18);
-            domeG.addColorStop(0, "rgba(255, 255, 255, 0.92)");
+            domeG.addColorStop(0, "rgba(255, 255, 255, 0.94)");
             domeG.addColorStop(0.62, "rgba(226, 247, 255, 0.76)");
             domeG.addColorStop(1, "rgba(168, 224, 250, 0.45)");
             ctx.beginPath(); ctx.arc(0, 0, rDome, 0, Math.PI * 2);
             ctx.fillStyle = domeG; ctx.fill();
+
+            // 周期斜扫镜面光带
+            const sweepPhase = (elapsed * 0.42) % 1;
+            if (sweepPhase < 0.45) {
+              const sp = sweepPhase / 0.45;
+              const sx0 = -rOut * 1.8 + sp * rOut * 3.6;
+              ctx.save();
+              ctx.rotate(-0.62);
+              const shG = ctx.createLinearGradient(sx0 - rOut * 0.35, 0, sx0 + rOut * 0.35, 0);
+              shG.addColorStop(0, "rgba(255,255,255,0)");
+              shG.addColorStop(0.5, "rgba(255,255,255,0.68)");
+              shG.addColorStop(1, "rgba(255,255,255,0)");
+              ctx.fillStyle = shG;
+              ctx.fillRect(sx0 - rOut * 0.35, -rOut * 1.5, rOut * 0.7, rOut * 3);
+              ctx.restore();
+            }
             ctx.restore();
 
             ctx.beginPath(); ctx.arc(0, 0, rOut, 0, Math.PI * 2);
             ctx.strokeStyle = "rgba(238, 251, 255, 0.92)"; ctx.lineWidth = 1.5; ctx.stroke();
             ctx.beginPath(); ctx.arc(0, 0, rOut + 0.5, 0, Math.PI * 2);
-            ctx.strokeStyle = "rgba(72, 158, 212, 0.65)"; ctx.lineWidth = 0.85; ctx.stroke();
+            ctx.strokeStyle = "rgba(72, 158, 212, 0.68)"; ctx.lineWidth = 0.85; ctx.stroke();
 
             ctx.beginPath();
             ctx.arc(0, 0, rOut * 0.76, Math.PI * 1.14, Math.PI * 1.52);
-            ctx.strokeStyle = "rgba(255, 255, 255, 0.86)";
+            ctx.strokeStyle = "rgba(255, 255, 255, 0.88)";
             ctx.lineWidth = Math.max(1.4, ts * 0.026);
             ctx.lineCap = "round";
             ctx.stroke();
             eyeColor = "#184060";
           } else if (heroId === "star") {
+            // 60蓝星终极皮肤 · 星夜使者：回归最初极简黑金美学 + 金边淡淡呼吸流光
+            const rimPulse = 0.5 + 0.5 * Math.sin(elapsed * 2.1);
+
+            // 金边外侧极克制的淡淡暖金光晕
+            const rimHalo = ctx.createRadialGradient(0, 0, rOut * 0.88, 0, 0, rOut * 1.46);
+            rimHalo.addColorStop(0, `rgba(244, 200, 92, ${0.26 + 0.12 * rimPulse})`);
+            rimHalo.addColorStop(0.55, `rgba(240, 192, 80, ${0.09 + 0.05 * rimPulse})`);
+            rimHalo.addColorStop(1, "rgba(240, 192, 80, 0)");
+            ctx.fillStyle = rimHalo;
+            ctx.beginPath(); ctx.arc(0, 0, rOut * 1.46, 0, Math.PI * 2); ctx.fill();
+
+            // 最初的极简深空黑金球体
+            const nightG = ctx.createRadialGradient(-rOut * 0.25, -rOut * 0.25, 1, 0, 0, rOut * 1.15);
+            nightG.addColorStop(0, "#3D4E76");
+            nightG.addColorStop(0.65, "#232F4C");
+            nightG.addColorStop(1, "#161E34");
             ctx.beginPath(); ctx.arc(0, 0, rOut, 0, Math.PI * 2);
-            ctx.fillStyle = "#2E3A58"; ctx.fill();
-            ctx.strokeStyle = "#F0C050"; ctx.lineWidth = 1.6; ctx.stroke();
+            ctx.fillStyle = nightG; ctx.fill();
+
             ctx.beginPath(); ctx.arc(0, 0, ts * 0.19, 0, Math.PI * 2);
-            ctx.fillStyle = "#1E273D"; ctx.fill();
-            eyeColor = "#FFE48A";
+            ctx.fillStyle = "#192238"; ctx.fill();
+
+            // 鎏金描边（带淡淡呼吸光晕）
+            ctx.save();
+            ctx.shadowColor = `rgba(245, 202, 92, ${0.52 + 0.24 * rimPulse})`;
+            ctx.shadowBlur = 4.5 + 3.5 * rimPulse;
+            ctx.beginPath(); ctx.arc(0, 0, rOut, 0, Math.PI * 2);
+            ctx.strokeStyle = "#F0C050";
+            ctx.lineWidth = 1.65;
+            ctx.stroke();
+
+            // 沿金边缓慢滑过的淡淡亮金弧光（克制高级，不喧宾夺主）
+            const glintA = elapsed * 0.95;
+            const glintSpan = 0.72;
+            const gx1 = Math.cos(glintA - glintSpan) * rOut, gy1 = Math.sin(glintA - glintSpan) * rOut;
+            const gx2 = Math.cos(glintA + glintSpan) * rOut, gy2 = Math.sin(glintA + glintSpan) * rOut;
+            const rimG = ctx.createLinearGradient(gx1, gy1, gx2, gy2);
+            rimG.addColorStop(0, "rgba(255, 246, 204, 0)");
+            rimG.addColorStop(0.5, `rgba(255, 248, 214, ${0.78 + 0.18 * rimPulse})`);
+            rimG.addColorStop(1, "rgba(255, 246, 204, 0)");
+            ctx.beginPath();
+            ctx.arc(0, 0, rOut, glintA - glintSpan, glintA + glintSpan);
+            ctx.strokeStyle = rimG;
+            ctx.lineWidth = 2.05;
+            ctx.lineCap = "round";
+            ctx.stroke();
+            ctx.restore();
+
+            eyeColor = "#FFE694";
+          } else if (heroId === "amber") {
+            // 12蓝星动态皮肤 · 鎏金琥珀：同源霜晶琉璃宝石工艺 · 温润蜜蜡琉璃珠 + 底部暖杏焦散 + 悬浮金箔微粒 + 周期暖金扫光
+            const aura = ctx.createRadialGradient(0, 0, rOut * 0.5, 0, 0, rOut * 1.52);
+            aura.addColorStop(0, `rgba(248, 194, 72, ${0.28 + 0.07 * Math.sin(elapsed * 2.4)})`);
+            aura.addColorStop(1, "rgba(248, 194, 72, 0)");
+            ctx.fillStyle = aura;
+            ctx.beginPath(); ctx.arc(0, 0, rOut * 1.52, 0, Math.PI * 2); ctx.fill();
+
+            const ambG = ctx.createRadialGradient(-rOut * 0.24, -rOut * 0.26, rOut * 0.06, 0, 0, rOut * 1.2);
+            ambG.addColorStop(0, "#FFF7D2");
+            ambG.addColorStop(0.44, "#F5BE4A");
+            ambG.addColorStop(0.84, "#CE7A14");
+            ambG.addColorStop(1, "#9B4E08");
+            ctx.beginPath(); ctx.arc(0, 0, rOut, 0, Math.PI * 2);
+            ctx.fillStyle = ambG; ctx.fill();
+
+            ctx.save();
+            ctx.beginPath(); ctx.arc(0, 0, rOut, 0, Math.PI * 2); ctx.clip();
+
+            // 底部阳光穿透琥珀的亮金焦散聚光
+            const caustic = ctx.createRadialGradient(rOut * 0.22, rOut * 0.44, 1, rOut * 0.20, rOut * 0.40, rOut * 0.84);
+            caustic.addColorStop(0, "rgba(255, 248, 202, 0.78)");
+            caustic.addColorStop(0.5, "rgba(255, 214, 112, 0.28)");
+            caustic.addColorStop(1, "rgba(255, 214, 112, 0)");
+            ctx.fillStyle = caustic;
+            ctx.fillRect(-rOut, -rOut, rOut * 2, rOut * 2);
+
+            // 琥珀内部缓缓浮动的细碎鎏金箔（天然琥珀包裹体质感）
+            [
+              [-0.36, -0.18, 0.0, 0.026],
+              [0.32, 0.22, 2.1, 0.022],
+              [-0.14, 0.38, 4.2, 0.019]
+            ].forEach(([bx0, by0, ph, sr]) => {
+              const fx = (bx0 + Math.sin(elapsed * 0.9 + ph) * 0.08) * rOut;
+              const fy = (by0 + Math.cos(elapsed * 0.75 + ph) * 0.08) * rOut;
+              const fa = 0.42 + 0.48 * (0.5 + 0.5 * Math.sin(elapsed * 2.2 + ph));
+              const rr = Math.max(1.2, ts * sr);
+              ctx.save();
+              ctx.translate(fx, fy);
+              ctx.rotate(elapsed * 0.5 + ph);
+              ctx.fillStyle = `rgba(255, 250, 216, ${fa})`;
+              ctx.beginPath();
+              ctx.moveTo(0, -rr * 1.2);
+              ctx.lineTo(rr * 0.85, 0);
+              ctx.lineTo(0, rr * 1.2);
+              ctx.lineTo(-rr * 0.85, 0);
+              ctx.closePath();
+              ctx.fill();
+              ctx.restore();
+            });
+
+            // 穹顶柔白通透内光
+            const rDome = ts * 0.185;
+            const domeG = ctx.createRadialGradient(-rDome * 0.22, -rDome * 0.28, 1, 0, 0, rDome * 1.18);
+            domeG.addColorStop(0, "rgba(255, 254, 242, 0.88)");
+            domeG.addColorStop(0.62, "rgba(255, 240, 192, 0.62)");
+            domeG.addColorStop(1, "rgba(246, 198, 96, 0.26)");
+            ctx.beginPath(); ctx.arc(0, 0, rDome, 0, Math.PI * 2);
+            ctx.fillStyle = domeG; ctx.fill();
+
+            // 周期斜扫暖白镜面流光
+            const sweepPhase = (elapsed * 0.42 + 0.35) % 1;
+            if (sweepPhase < 0.45) {
+              const sp = sweepPhase / 0.45;
+              const sx0 = -rOut * 1.8 + sp * rOut * 3.6;
+              ctx.save();
+              ctx.rotate(-0.62);
+              const shG = ctx.createLinearGradient(sx0 - rOut * 0.35, 0, sx0 + rOut * 0.35, 0);
+              shG.addColorStop(0, "rgba(255, 253, 236, 0)");
+              shG.addColorStop(0.5, "rgba(255, 253, 236, 0.66)");
+              shG.addColorStop(1, "rgba(255, 253, 236, 0)");
+              ctx.fillStyle = shG;
+              ctx.fillRect(sx0 - rOut * 0.35, -rOut * 1.5, rOut * 0.7, rOut * 3);
+              ctx.restore();
+            }
+            ctx.restore();
+
+            ctx.beginPath(); ctx.arc(0, 0, rOut, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(255, 248, 218, 0.92)"; ctx.lineWidth = 1.5; ctx.stroke();
+            ctx.beginPath(); ctx.arc(0, 0, rOut + 0.5, 0, Math.PI * 2);
+            ctx.strokeStyle = "rgba(196, 118, 22, 0.62)"; ctx.lineWidth = 0.85; ctx.stroke();
+
+            ctx.beginPath();
+            ctx.arc(0, 0, rOut * 0.76, Math.PI * 1.14, Math.PI * 1.52);
+            ctx.strokeStyle = "rgba(255, 254, 244, 0.88)";
+            ctx.lineWidth = Math.max(1.4, ts * 0.026);
+            ctx.lineCap = "round";
+            ctx.stroke();
+            eyeColor = "#5A2E06";
           } else {
             ctx.beginPath(); ctx.arc(0, 0, rOut, 0, Math.PI * 2);
             ctx.fillStyle = "#FCFBF8"; ctx.fill();
@@ -3249,6 +3596,48 @@
             ctx.lineTo(dx - arm * 0.65, arm * 0.78);
             ctx.stroke();
           });
+          ctx.restore();
+        }
+
+        function drawMacroHint(ctx, bx, by, ts, hint, elapsed) {
+          if (!hint) return;
+          ctx.save();
+          // 1) 步行虚线引导路径
+          if (hint.walkCoords && hint.walkCoords.length >= 2) {
+            ctx.strokeStyle = "rgba(229, 164, 53, 0.72)";
+            ctx.lineWidth = Math.max(2.4, ts * 0.055);
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.setLineDash([ts * 0.12, ts * 0.12]);
+            ctx.lineDashOffset = -elapsed * ts * 0.55;
+            ctx.beginPath();
+            hint.walkCoords.forEach((pt, idx) => {
+              const px = bx + (pt.c + 0.5) * ts, py = by + (pt.r + 0.5) * ts;
+              if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+            });
+            ctx.stroke();
+            ctx.setLineDash([]);
+          }
+
+          // 2) 目标物体/目标格脉冲高亮环 + 推向箭头
+          if (hint.targetCell) {
+            const tx = bx + hint.targetCell.c * ts, ty = by + hint.targetCell.r * ts;
+            const pulse = 0.5 + 0.5 * Math.sin(elapsed * 4.5);
+            const pad = ts * (0.08 - pulse * 0.025);
+            ctx.strokeStyle = hint.actionType === "push"
+              ? `rgba(229, 164, 53, ${0.72 + pulse * 0.25})`
+              : `rgba(92, 186, 240, ${0.72 + pulse * 0.25})`;
+            ctx.lineWidth = 2.6;
+            ctx.shadowColor = hint.actionType === "push" ? "rgba(229, 164, 53, 0.65)" : "rgba(92, 186, 240, 0.65)";
+            ctx.shadowBlur = 10;
+            roundRect(ctx, tx + pad, ty + pad, ts - pad * 2, ts - pad * 2, ts * 0.16);
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+
+            if (hint.actionMove) {
+              drawGuideArrow(ctx, tx, ty, ts, hint.actionMove.dr, hint.actionMove.dc, elapsed);
+            }
+          }
           ctx.restore();
         }
 
@@ -3312,7 +3701,7 @@
           drawIceWall, drawAmberWall,
           drawWoodBox, drawIceBox, drawAmberBox, drawSunTower, drawLantern, drawSpotlight, drawMirror,
           drawBeams, drawOcclusionShadows, drawLitRims, drawHero,
-          drawGuideArrow, drawGoalRipple, drawWalkTarget, drawTouchFeedback
+          drawGuideArrow, drawMacroHint, drawGoalRipple, drawWalkTarget, drawTouchFeedback
         };
       })();
 
@@ -3322,10 +3711,11 @@
       const STORAGE_KEY = "lumenbox_v1_progress";
       const progress = {
         records: {},
-        hintsLeft: 3,
+        hintsLeft: 5,
         lastIdx: 0,
         themeId: "morning",
-        heroId: "traveler"
+        heroId: "traveler",
+        beamId: "gold"
       };
 
       function getChapterSlots(cNum) {
@@ -3361,9 +3751,12 @@
               if (typeof p.lastIdx === "number") progress.lastIdx = p.lastIdx;
               if (typeof p.themeId === "string" && THEMES.some(t => t.id === p.themeId)) progress.themeId = p.themeId;
               if (typeof p.heroId === "string") {
-                const legacyHeroMap = { bamboo: "celadon", snow: "glacier" };
+                const legacyHeroMap = { bamboo: "traveler", celadon: "traveler", snow: "glacier", dual: "amber" };
                 const mappedHero = legacyHeroMap[p.heroId] || p.heroId;
                 if (HERO_SKINS.some(h => h.id === mappedHero)) progress.heroId = mappedHero;
+              }
+              if (typeof p.beamId === "string" && BEAM_SKINS.some(b => b.id === p.beamId)) {
+                progress.beamId = p.beamId;
               }
             }
           }
@@ -3440,8 +3833,10 @@
         inCover: true,
         levelIdx: 0,
         staticMap: null,
+        initDyn: null,
         dyn: null,
         light: null,
+        ghost: { active: false, saved: null, queue: [], timer: 0 },
         history: [],
         steps: 0,
         won: false,
@@ -3459,6 +3854,7 @@
         ripples: [],
         clearStarTimers: [],
         hintArrow: null,
+        macroHint: null,
         walkQueue: [],
         walkTarget: null,
         walkTimer: 0,
@@ -3540,6 +3936,72 @@
         }
       }
 
+      function spawnHeroTrailParticles(r, c, heroId) {
+        if (heroId === "traveler") return;
+        const cnt = 3;
+        for (let i = 0; i < cnt; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 0.0005 + Math.random() * 0.0009;
+          let color = "#A8E6FF", shape = "diamond", life = 480;
+          if (heroId === "star") {
+            color = i % 2 === 0 ? "#FFE694" : "#FFF4CC";
+            shape = "star";
+            life = 520;
+          } else if (heroId === "amber") {
+            color = i % 2 === 0 ? "#FFE594" : "#F5B842";
+            shape = "diamond";
+            life = 500;
+          }
+          game.particles.push({
+            r: r + 0.5 + (Math.random() - 0.5) * 0.24,
+            c: c + 0.5 + (Math.random() - 0.5) * 0.24,
+            vr: Math.sin(ang) * spd + (shape === "diamond" ? 0.00035 : -0.00018),
+            vc: Math.cos(ang) * spd,
+            rot: Math.random() * Math.PI,
+            vrot: (Math.random() - 0.5) * 0.007,
+            color, shape,
+            size: 2.2 + Math.random() * 1.6,
+            life, maxLife: life
+          });
+        }
+      }
+
+      function stopGhostPreview(restore = true) {
+        if (!game.ghost.active) return;
+        const saved = game.ghost.saved;
+        game.ghost.active = false;
+        game.ghost.saved = null;
+        game.ghost.queue = [];
+        game.ghost.timer = 0;
+        const pill = document.getElementById("ghostPreviewPill");
+        if (pill) pill.classList.remove("show");
+        if (restore && saved) {
+          game.dyn = saved.dyn;
+          game.light = GameEngine.computeLighting(game.staticMap, game.dyn, true);
+          game.pVis = { vr: game.dyn.player.r, vc: game.dyn.player.c, hop: 0, bumpDr: 0, bumpDc: 0, bumpT: 0, pushSquash: 0, pushDr: 0, pushDc: 0 };
+          game.eVis.clear();
+          game.dyn.entities.forEach(e => game.eVis.set(e.id, {
+            vr: e.r, vc: e.c, hover: 0,
+            phase: GameEngine.isEntitySolid(game.dyn, game.light.lit, e) ? 1 : 0
+          }));
+          updateHUD();
+        }
+      }
+
+      function startGhostPreview(demoSteps) {
+        if (!demoSteps || !demoSteps.length || game.inCover || game.won) return;
+        stopGhostPreview(true);
+        cancelAutoWalk();
+        closeHintPopover();
+        game.ghost.saved = { dyn: GameEngine.cloneDyn(game.dyn) };
+        game.ghost.queue = demoSteps.slice();
+        game.ghost.timer = 160;
+        game.ghost.active = true;
+        game.macroHint = null;
+        const pill = document.getElementById("ghostPreviewPill");
+        if (pill) pill.classList.add("show");
+      }
+
       function resizeCanvas() {
         const rect = appStage.getBoundingClientRect();
         const w = Math.max(260, rect.width), h = Math.max(320, rect.height);
@@ -3591,6 +4053,7 @@
 
       function enterCover() {
         game.inCover = true;
+        stopGhostPreview(false);
         stopAllControlHolds();
         cancelAutoWalk();
         clearTimeout(game.deadlockTimer);
@@ -3630,8 +4093,10 @@
         cancelAutoWalk();
 
         const lvl = LEVELS[safeIdx];
+        stopGhostPreview(false);
         const parsed = GameEngine.parseMap(lvl.map);
         game.staticMap = parsed.staticMap;
+        game.initDyn = GameEngine.cloneDyn(parsed.dynState);
         game.dyn = parsed.dynState;
         game.light = GameEngine.computeLighting(game.staticMap, game.dyn, true);
         game.history = [];
@@ -3640,6 +4105,7 @@
         game.deadlock = false;
         game.boardIntro = 0;
         game.hintArrow = null;
+        game.macroHint = null;
         game.particles = [];
         game.ripples = [];
 
@@ -3672,6 +4138,7 @@
 
       function restartLevelWithUndo() {
         if (game.inCover) return;
+        stopGhostPreview(true);
         stopAllControlHolds();
         closeHintPopover();
         if (game.won) {
@@ -3702,6 +4169,7 @@
         game.won = false;
         game.deadlock = false;
         game.hintArrow = null;
+        game.macroHint = null;
         game.particles = [];
         game.ripples = [];
         game.boardIntro = 0.25;
@@ -3756,6 +4224,7 @@
       }
 
       function move(dr, dc, dir, fromAutoWalk = false) {
+        if (game.ghost.active) { stopGhostPreview(true); return false; }
         if (game.inCover || game.won || hasOpenModal()) return false;
         if (!fromAutoWalk) {
           cancelAutoWalk();
@@ -3764,6 +4233,7 @@
         audio.ensure();
         game.dyn.player.dir = dir;
         game.hintArrow = null;
+        game.macroHint = null;
 
         if (fromAutoWalk) {
           const nr = game.dyn.player.r + dr, nc = game.dyn.player.c + dc;
@@ -3803,6 +4273,7 @@
           game.pVis.hop = 1;
           audio.step();
         }
+        spawnHeroTrailParticles(game.dyn.player.r, game.dyn.player.c, progress.heroId);
         game.steps++;
 
         let melted = false, frozen = false;
@@ -3864,6 +4335,7 @@
       }
 
       function undo() {
+        if (game.ghost.active) { stopGhostPreview(true); return false; }
         if (game.inCover || !game.history.length || game.won || hasOpenModal()) return false;
         closeHintPopover();
         cancelAutoWalk();
@@ -3875,6 +4347,7 @@
         game.light = GameEngine.computeLighting(game.staticMap, game.dyn, true);
         game.deadlock = false;
         game.hintArrow = null;
+        game.macroHint = null;
         audio.undo();
         updateHUD();
         scheduleDeadlockCheck();
@@ -3924,14 +4397,20 @@
         const lvl = LEVELS[game.levelIdx];
         const opt = GameEngine.getOptimalSteps(lvl);
         const evalRes = GameEngine.evaluateClear(game.steps, opt);
+        const beforeTotals = getProgressTotals();
         const old = progress.records[lvl.id];
         const isNewBest = !old || game.steps < old.bestSteps;
         const bestSteps = isNewBest ? game.steps : old.bestSteps;
 
         const isFirstClear = !old || !(old.cleared || old.bestSteps > 0);
-        if (isFirstClear && progress.hintsLeft < 5) {
-          progress.hintsLeft = Math.min(5, progress.hintsLeft + 1);
+        const isFirstPlat = Boolean(evalRes.platinum && !(old && old.platinum));
+        let hintGain = 0;
+        if (isFirstClear) hintGain += 1;
+        if (isFirstPlat) hintGain += 1;
+        if (hintGain > 0 && progress.hintsLeft < 20) {
+          progress.hintsLeft = Math.min(20, progress.hintsLeft + hintGain);
         }
+
         progress.records[lvl.id] = {
           bestSteps,
           cleared: true,
@@ -3939,6 +4418,19 @@
         };
         saveProgress();
         updateCoverStats();
+        const afterTotals = getProgressTotals();
+
+        const newlyUnlocked = [];
+        REWARD_MILESTONES.blue.forEach(ms => {
+          if (beforeTotals.plat < ms.count && afterTotals.plat >= ms.count) {
+            newlyUnlocked.push(`蓝星 ${ms.count} 礼：${ms.name}`);
+          }
+        });
+        REWARD_MILESTONES.gold.forEach(ms => {
+          if (beforeTotals.clearedMain < ms.count && afterTotals.clearedMain >= ms.count) {
+            newlyUnlocked.push(`金星 ${ms.count} 礼：场景「${ms.name}」`);
+          }
+        });
 
         const chapSlots = lvl.chapter !== 99 ? getChapterSlots(lvl.chapter) : [];
         const isChapDone = chapSlots.length > 0 && chapSlots.every(s => {
@@ -3950,8 +4442,11 @@
           game.ripples.push({ r: g.r, c: g.c, life: 740, maxLife: 740, isVictory: true, isPlatinum: evalRes.platinum });
           spawnPhaseParticles(g.r, g.c, evalRes.platinum ? "#9CE0FF" : "#FFE48A", "ray");
         });
-        if (evalRes.platinum) audio.winPlatinum();
-        else audio.win();
+        if (evalRes.platinum) {
+          audio.winPlatinum();
+        } else {
+          audio.win();
+        }
 
         const openTimer = setTimeout(() => {
           showClearModal({
@@ -3960,10 +4455,12 @@
             bestText: isNewBest && old ? `${bestSteps} 新纪录` : String(bestSteps),
             opt,
             platinum: evalRes.platinum,
+            newlyUnlocked,
+            hintGain,
             chapTitle: isChapDone && CHAPTER_META[lvl.chapter] ? `${CHAPTER_META[lvl.chapter].title} · 十二时辰圆满` : "",
             isPreview: false
           });
-        }, 380);
+        }, evalRes.platinum ? 460 : 380);
         game.clearStarTimers.push(openTimer);
       }
 
@@ -3994,29 +4491,36 @@
 
         const optPill = document.getElementById("clearOptPill");
         const rewardTip = document.getElementById("clearRewardTip");
-        const { plat } = getProgressTotals();
+        const { clearedMain, plat } = getProgressTotals();
+        const nextBlueMs = REWARD_MILESTONES.blue.find(ms => plat < ms.count);
+        const nextGoldMs = REWARD_MILESTONES.gold.find(ms => clearedMain < ms.count);
+
         if (opts.platinum) {
           optPill.className = "opt-hint-pill achieved";
-          optPill.textContent = `✦ 达成 ${opts.opt} 步极简最优解 · 冰珀双生晶`;
-          if (opts.isPreview) {
-            rewardTip.innerHTML = `🧪 满星结算效果预览 · <b>十二时辰星环合拢</b>`;
-            rewardTip.classList.add("show");
-          } else if (plat === 1) {
-            rewardTip.innerHTML = `已解锁限定角色皮肤 <b>「星夜使者」</b>`;
-            rewardTip.classList.add("show");
-          } else if (plat === 3) {
-            rewardTip.innerHTML = `已解锁隐藏暗夜场景 <b>「暮色微光」</b>`;
-            rewardTip.classList.add("show");
-          } else if (plat < 3) {
-            rewardTip.innerHTML = `累计 <b>${plat}/3</b> 枚冰珀双生晶 · 再获 ${3 - plat} 枚解锁「暮色微光」`;
-            rewardTip.classList.add("show");
-          } else {
-            rewardTip.innerHTML = `已累计收集 <b>${plat}</b> 枚冰珀双生晶`;
-            rewardTip.classList.add("show");
-          }
+          optPill.textContent = `✦ 达成 ${opts.opt} 步极简最优解 · 摘得蓝星`;
+        } else if (opts.opt) {
+          const diff = Math.max(1, opts.steps - opts.opt);
+          optPill.className = "opt-hint-pill";
+          optPill.textContent = `✦ 距离极简解仅差 ${diff} 步（最优 ${opts.opt} 步 · 可重刷冲蓝星）`;
         } else {
           optPill.className = "opt-hint-pill";
-          optPill.textContent = opts.opt ? `✦ 存在 ${opts.opt} 步极简解（可重刷摘取冰珀双生晶）` : "已通关";
+          optPill.textContent = "已通关";
+        }
+
+        if (opts.newlyUnlocked && opts.newlyUnlocked.length > 0) {
+          rewardTip.innerHTML = `🎉 已解锁 <b>${opts.newlyUnlocked.join(" · ")}</b>`;
+          rewardTip.classList.add("show");
+        } else if (opts.platinum) {
+          if (nextBlueMs) {
+            rewardTip.innerHTML = `蓝星 <b>${plat}/${nextBlueMs.count}</b> · 再获 ${nextBlueMs.count - plat} 颗解锁 ${nextBlueMs.name}`;
+          } else {
+            rewardTip.innerHTML = `✦ 已集齐全部 <b>60 蓝星</b> 典藏动效（当前 ${plat}/72）`;
+          }
+          rewardTip.classList.add("show");
+        } else if (nextGoldMs) {
+          rewardTip.innerHTML = `金星 <b>${clearedMain}/${nextGoldMs.count}</b> · 再通 ${nextGoldMs.count - clearedMain} 关解锁「${nextGoldMs.name}」`;
+          rewardTip.classList.add("show");
+        } else {
           rewardTip.classList.remove("show");
         }
 
@@ -4083,13 +4587,28 @@
       }
 
       const touchCtrl = TouchInputController.create({
-        canAccept: () => !game.inCover && !game.won && !hasOpenModal(),
+        canAccept: () => !game.inCover && !game.won && !game.ghost.active && !hasOpenModal(),
         onDirection: (dr, dc, dir) => { move(dr, dc, dir); },
         onTap: (x, y) => {
           if (!game.staticMap || !game.dyn.player) return;
           const c = Math.floor((x - game.bx) / game.ts);
           const r = Math.floor((y - game.by) / game.ts);
           if (r < 0 || r >= game.staticMap.rows || c < 0 || c >= game.staticMap.cols) return;
+
+          // 如果点击了「关键一推」高亮的目标格，直接自动寻路走过去执行该关键动作！
+          if (game.macroHint && game.macroHint.targetCell && game.macroHint.targetCell.r === r && game.macroHint.targetCell.c === c) {
+            const mh = game.macroHint;
+            if (mh.walkSteps && mh.walkSteps.length > 0) {
+              audio.ensure();
+              game.walkQueue = mh.walkSteps.slice();
+              game.walkTarget = { r: mh.walkCoords[mh.walkCoords.length - 1].r, c: mh.walkCoords[mh.walkCoords.length - 1].c };
+              game.walkTimer = 112;
+              return;
+            } else if (mh.actionMove) {
+              move(mh.actionMove.dr, mh.actionMove.dc, mh.actionMove.dir);
+              return;
+            }
+          }
 
           const dr = r - game.dyn.player.r, dc = c - game.dyn.player.c;
           if (Math.abs(dr) + Math.abs(dc) === 1 && GameEngine.solidEntityAt(game.dyn, game.light.lit, r, c)) {
@@ -4109,133 +4628,240 @@
       });
 
       /* =====================================================================
-         9. 连续视觉光线追踪与主渲染循环（60fps）
+         9. 严格正交无缝光路与主渲染循环（60fps）
          ===================================================================== */
-      function computeVisualLight(staticMap, dyn, pVis, eVis, amberPhase) {
+      function smoothstep01(edge0, edge1, x) {
+        const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+        return t * t * (3 - 2 * t);
+      }
+
+      function computeOrthoVisualLight(staticMap, dyn, pVis, eVis, amberPhase) {
         const { rows, cols, walls, suns, treeWalls } = staticMap;
         const beams = [];
         const hitMirrors = new Set();
         const blockers = [];
 
-        const isVisWallAt = (r, c) => r < 0 || r >= rows || c < 0 || c >= cols || walls[r][c] || suns.some(s => s.r === r && s.c === c);
+        const isStaticWallAt = (r, c) =>
+          r < 0 || r >= rows || c < 0 || c >= cols || walls[r][c] || suns.some(s => s.r === r && s.c === c);
 
-        const getCellBlockers = (r, c, sourceR, sourceC, dr, dc) => {
-          const list = [];
-          const pr = pVis.vr, pc = pVis.vc;
-          if (Math.abs(pr - r) < 0.85 && Math.abs(pc - c) < 0.85) {
-            const along = (pr - sourceR) * dr + (pc - sourceC) * dc;
-            const perp = Math.abs((pr - r) * dc - (pc - c) * dr);
-            if (along > 0.25) {
-              const alpha = Math.max(0, Math.min(1, (0.72 - perp) / 0.42));
-              if (alpha > 0.03) list.push({ vr: pr, vc: pc, along, alpha, kind: "P", stopOffset: 0.24 });
+        // 收集所有可能阻挡/反射光线的动态物体与暖珀墙（严格按射线投影计算，绝不偏斜）
+        function gatherRayEvents(sr, sc, dr, dc, maxSteps) {
+          const events = [];
+          const isVert = dr !== 0;
+
+          // 1) 静态墙体（支持提灯/射灯/镜子横向滑过墙角时的平滑淡入淡出）
+          const perpPos = isVert ? sc : sr;
+          const pLo = Math.floor(perpPos);
+          const pHi = Math.ceil(perpPos);
+          const fracHi = perpPos - pLo;
+          const wLo = pLo === pHi ? 1 : (1 - smoothstep01(0.16, 0.84, fracHi));
+          const wHi = pLo === pHi ? 0 : smoothstep01(0.16, 0.84, fracHi);
+
+          let hardStopDist = maxSteps;
+          let hitBorder = true;
+
+          for (let k = 1; k <= maxSteps; k++) {
+            const rr = isVert ? (Math.round(sr) + dr * k) : pLo;
+            const cc = isVert ? pLo : (Math.round(sc) + dc * k);
+            const rr2 = isVert ? rr : pHi;
+            const cc2 = isVert ? pHi : cc;
+
+            const oob1 = rr < 0 || rr >= rows || cc < 0 || cc >= cols;
+            const oob2 = pLo === pHi ? oob1 : (rr2 < 0 || rr2 >= rows || cc2 < 0 || cc2 >= cols);
+            if (oob1 && oob2) {
+              hardStopDist = Math.max(0.05, (isVert ? (rr - sr) * dr : (cc - sc) * dc) - 0.5);
+              hitBorder = true;
+              break;
+            }
+
+            const blk1 = isStaticWallAt(rr, cc);
+            const blk2 = pLo === pHi ? blk1 : isStaticWallAt(rr2, cc2);
+            const wallOcc = (blk1 ? wLo : 0) + (blk2 ? wHi : 0);
+
+            if (wallOcc >= 0.995) {
+              // 实墙：光束直抵墙面并藏入墙体 0.06 格，绝无缝隙
+              const wallDist = (isVert ? (rr - sr) * dr : (cc - sc) * dc) - 0.44;
+              hardStopDist = Math.max(0.05, wallDist);
+              hitBorder = false;
+              break;
+            } else if (wallOcc > 0.02) {
+              const wallEdge = (isVert ? (rr - sr) * dr : (cc - sc) * dc) - 0.5;
+              events.push({
+                along: wallEdge + 0.14,
+                d0: Math.max(0.02, wallEdge - 0.10),
+                d1: Math.max(0.06, wallEdge + 0.24),
+                occ: wallOcc,
+                isWallCorner: true
+              });
             }
           }
 
+          // 2) 主角 P（严格投影到射线轴上，绝不拉歪光束）
+          if (pVis) {
+            const along = (pVis.vr - sr) * dr + (pVis.vc - sc) * dc;
+            const perp = Math.abs((pVis.vr - sr) * dc - (pVis.vc - sc) * dr);
+            if (along > 0.25 && along < hardStopDist + 0.35 && perp < 0.78) {
+              const occ = smoothstep01(0.76, 0.14, perp);
+              if (occ > 0.02) {
+                events.push({
+                  along,
+                  d0: Math.max(0.05, along - 0.29),
+                  d1: Math.max(0.10, along + 0.04),
+                  occ,
+                  kind: "P",
+                  vr: pVis.vr,
+                  vc: pVis.vc
+                });
+              }
+            }
+          }
+
+          // 3) 动态实体（木箱/提灯/射灯/暖珀箱/折光镜）
           for (let i = 0; i < dyn.entities.length; i++) {
             const e = dyn.entities[i];
             if (e.kind === "C") continue;
+            if (e.kind === "F" && GameEngine.isEntitySuppressed(dyn, e)) continue;
             const vis = eVis.get(e.id);
             const er = vis ? vis.vr : e.r;
             const ec = vis ? vis.vc : e.c;
-            if (Math.abs(er - r) >= 0.85 || Math.abs(ec - c) >= 0.85) continue;
-            if (e.kind === "F" && GameEngine.isEntitySuppressed(dyn, e)) continue;
-
-            const along = (er - sourceR) * dr + (ec - sourceC) * dc;
-            if (along <= 0.25) continue;
-            const perp = Math.abs((er - r) * dc - (ec - c) * dr);
+            const along = (er - sr) * dr + (ec - sc) * dc;
+            if (along <= 0.25 || along >= hardStopDist + 0.35) continue;
+            const perp = Math.abs((er - sr) * dc - (ec - sc) * dr);
+            if (perp >= 0.78) continue;
 
             if (e.kind === "\\" || e.kind === "/") {
-              const alpha = Math.max(0, Math.min(1, (0.68 - perp) / 0.40));
-              if (alpha > 0.03) {
-                list.push({
-                  vr: er, vc: ec, along, alpha, kind: e.kind, stopOffset: 0,
-                  isMirror: true, mirrorId: e.id, mirrorKind: e.kind
+              const occ = smoothstep01(0.74, 0.14, perp);
+              if (occ > 0.02) {
+                const halfFade = 0.06 + 0.20 * (1 - occ);
+                events.push({
+                  along,
+                  d0: Math.max(0.05, along - halfFade),
+                  d1: Math.max(0.10, along + halfFade),
+                  occ,
+                  isMirror: true,
+                  mirrorId: e.id,
+                  mirrorKind: e.kind,
+                  vr: er,
+                  vc: ec
                 });
               }
             } else {
               const phaseA = e.kind === "F" ? (vis ? vis.phase : 1) : 1;
-              const geomA = Math.max(0, Math.min(1, (0.76 - perp) / 0.44));
-              const alpha = phaseA * geomA;
-              if (alpha > 0.03) {
-                const stopOff = (e.kind === "L" || GameEngine.SPOT_DIRS[e.kind]) ? 0.28 : 0.34;
-                list.push({ vr: er, vc: ec, along, alpha, kind: e.kind, stopOffset: stopOff });
-              }
-            }
-          }
-
-          const twIdx = treeWalls.findIndex(w => w.r === r && w.c === c);
-          if (twIdx >= 0) {
-            const along = (r - sourceR) * dr + (c - sourceC) * dc;
-            const phaseA = amberPhase ? (amberPhase[twIdx] ?? 1) : 1;
-            if (along > 0.25 && phaseA > 0.03) {
-              list.push({ vr: r, vc: c, along, alpha: phaseA, kind: "V", stopOffset: 0.38 });
-            }
-          }
-
-          list.sort((a, b) => a.along - b.along);
-          return list;
-        };
-
-        function traceVis(sr, sc, dr, dc, depth, intensity) {
-          if (depth > 14 || intensity <= 0.02) return;
-          let r = Math.round(sr) + dr;
-          let c = Math.round(sc) + dc;
-          let curR = sr, curC = sc;
-          let rem = intensity;
-
-          while (r >= 0 && r < rows && c >= 0 && c < cols) {
-            if (isVisWallAt(r, c)) {
-              const endR = r - dr * 0.44;
-              const endC = c - dc * 0.44;
-              if ((endR - curR) * dr + (endC - curC) * dc > 0.02) {
-                beams.push({ r1: curR, c1: curC, r2: endR, c2: endC, endType: "wall", intensity: rem });
-              }
-              return;
-            }
-
-            const cellObs = getCellBlockers(r, c, sr, sc, dr, dc);
-            for (let i = 0; i < cellObs.length; i++) {
-              const ob = cellObs[i];
-              const hitR = ob.vr - dr * ob.stopOffset;
-              const hitC = ob.vc - dc * ob.stopOffset;
-              const passA = rem * ob.alpha;
-              if (passA <= 0.02) continue;
-
-              if ((hitR - curR) * dr + (hitC - curC) * dc > 0.01) {
-                beams.push({
-                  r1: curR, c1: curC, r2: hitR, c2: hitC,
-                  endType: ob.isMirror ? "mirror" : "blocker",
-                  intensity: passA
+              const occ = phaseA * smoothstep01(0.76, 0.14, perp);
+              if (occ > 0.02) {
+                const isRound = e.kind === "L" || Boolean(GameEngine.SPOT_DIRS[e.kind]);
+                events.push({
+                  along,
+                  d0: Math.max(0.05, along - (isRound ? 0.30 : 0.35)),
+                  d1: Math.max(0.10, along + 0.03),
+                  occ,
+                  kind: e.kind,
+                  vr: er,
+                  vc: ec
                 });
               }
-
-              if (ob.isMirror) {
-                hitMirrors.add(ob.mirrorId);
-                const ndr = ob.mirrorKind === "\\" ? dc : -dc;
-                const ndc = ob.mirrorKind === "\\" ? dr : -dr;
-                traceVis(ob.vr, ob.vc, ndr, ndc, depth + 1, passA);
-              } else {
-                blockers.push({ r, c, vr: ob.vr, vc: ob.vc, dr, dc, kind: ob.kind, alpha: passA });
-              }
-
-              rem *= (1 - ob.alpha);
-              if (rem <= 0.02) return;
             }
-
-            r += dr;
-            c += dc;
           }
 
-          const edgeR = r - dr * 0.5;
-          const edgeC = c - dc * 0.5;
-          if ((edgeR - curR) * dr + (edgeC - curC) * dc > 0.02) {
-            beams.push({ r1: curR, c1: curC, r2: edgeR, c2: edgeC, endType: "edge", intensity: rem });
+          // 4) 暖珀墙 V
+          for (let i = 0; i < treeWalls.length; i++) {
+            const w = treeWalls[i];
+            const phaseA = amberPhase ? (amberPhase[i] ?? 1) : 1;
+            if (phaseA <= 0.02) continue;
+            const along = (w.r - sr) * dr + (w.c - sc) * dc;
+            if (along <= 0.25 || along >= hardStopDist + 0.35) continue;
+            const perp = Math.abs((w.r - sr) * dc - (w.c - sc) * dr);
+            if (perp >= 0.78) continue;
+            const occ = phaseA * smoothstep01(0.76, 0.14, perp);
+            if (occ > 0.02) {
+              events.push({
+                along,
+                d0: Math.max(0.05, along - 0.40),
+                d1: Math.max(0.10, along + 0.02),
+                occ,
+                kind: "V",
+                vr: w.r,
+                vc: w.c
+              });
+            }
+          }
+
+          events.sort((a, b) => a.along - b.along);
+          return { events, hardStopDist, hitBorder };
+        }
+
+        function traceRay(sr, sc, dr, dc, depth, initIntensity) {
+          if (depth > 14 || initIntensity <= 0.02) return;
+          const maxSteps = Math.max(rows, cols) + 1;
+          const { events, hardStopDist, hitBorder } = gatherRayEvents(sr, sc, dr, dc, maxSteps);
+          if (hardStopDist <= 0.06) return;
+
+          let rem = initIntensity;
+          const stops = [[0, rem]];
+          let lastStopD = 0;
+          let finalDist = hardStopDist;
+          let endedEarly = false;
+
+          for (let i = 0; i < events.length; i++) {
+            const ev = events[i];
+            if (ev.d0 >= hardStopDist) break;
+
+            const d0 = Math.max(lastStopD, Math.min(hardStopDist, ev.d0));
+            const d1 = Math.min(hardStopDist, Math.max(d0 + 0.02, ev.d1));
+            lastStopD = d1;
+            const hitA = rem * ev.occ;
+            const nextRem = rem * (1 - ev.occ);
+
+            if (ev.isMirror) {
+              if (hitA > 0.03) {
+                hitMirrors.add(ev.mirrorId);
+                const ndr = ev.mirrorKind === "\\" ? dc : -dc;
+                const ndc = ev.mirrorKind === "\\" ? dr : -dr;
+                traceRay(ev.vr, ev.vc, ndr, ndc, depth + 1, hitA);
+              }
+            } else if (!ev.isWallCorner && hitA > 0.03) {
+              blockers.push({
+                r: Math.round(ev.vr), c: Math.round(ev.vc),
+                vr: ev.vr, vc: ev.vc,
+                dr, dc, kind: ev.kind, alpha: hitA
+              });
+            }
+
+            stops.push([d0, rem]);
+            stops.push([d1, nextRem]);
+            rem = nextRem;
+
+            if (rem <= 0.015) {
+              finalDist = d1;
+              endedEarly = true;
+              break;
+            }
+          }
+
+          if (!endedEarly) {
+            if (hitBorder) {
+              const fe = Math.max(0, finalDist - 0.44);
+              stops.push([fe, rem]);
+              stops.push([finalDist, 0]);
+            } else {
+              stops.push([finalDist, rem]);
+            }
+          }
+
+          if (finalDist > 0.08) {
+            beams.push({
+              r1: sr, c1: sc,
+              r2: sr + dr * finalDist,
+              c2: sc + dc * finalDist,
+              endType: endedEarly ? "blocker" : (hitBorder ? "edge" : "wall"),
+              stops
+            });
           }
         }
 
         for (let i = 0; i < suns.length; i++) {
           const s = suns[i];
-          for (let d = 0; d < 4; d++) traceVis(s.r, s.c, GameEngine.DIRS4[d].dr, GameEngine.DIRS4[d].dc, 0, 1);
+          for (let d = 0; d < 4; d++) traceRay(s.r, s.c, GameEngine.DIRS4[d].dr, GameEngine.DIRS4[d].dc, 0, 1);
         }
         for (let i = 0; i < dyn.entities.length; i++) {
           const e = dyn.entities[i];
@@ -4243,10 +4869,10 @@
           const er = vis ? vis.vr : e.r;
           const ec = vis ? vis.vc : e.c;
           if (e.kind === "L") {
-            for (let d = 0; d < 4; d++) traceVis(er, ec, GameEngine.DIRS4[d].dr, GameEngine.DIRS4[d].dc, 0, 1);
+            for (let d = 0; d < 4; d++) traceRay(er, ec, GameEngine.DIRS4[d].dr, GameEngine.DIRS4[d].dc, 0, 1);
           } else if (GameEngine.SPOT_DIRS[e.kind]) {
             const [sdr, sdc] = GameEngine.SPOT_DIRS[e.kind];
-            traceVis(er, ec, sdr, sdc, 0, 1);
+            traceRay(er, ec, sdr, sdc, 0, 1);
           }
         }
 
@@ -4306,6 +4932,29 @@
               }
             }
           }
+        } else if (game.ghost.active) {
+          game.ghost.timer += dt;
+          if (game.ghost.timer >= 290) {
+            game.ghost.timer = 0;
+            if (game.ghost.queue.length === 0) {
+              stopGhostPreview(true);
+              showToast("推演结束 · 轮到你来实操", 1600);
+            } else {
+              const gmv = game.ghost.queue.shift();
+              const gres = GameEngine.stepState(game.staticMap, game.dyn, game.light.lit, gmv.dr, gmv.dc, gmv.dir);
+              if (gres) {
+                game.dyn = gres.dyn;
+                game.light = GameEngine.computeLighting(game.staticMap, game.dyn, true);
+                if (gres.pushed) {
+                  game.pVis.pushSquash = 1; game.pVis.pushDr = gmv.dr; game.pVis.pushDc = gmv.dc;
+                } else {
+                  game.pVis.hop = 1;
+                }
+              } else {
+                stopGhostPreview(true);
+              }
+            }
+          }
         } else if (game.walkQueue.length > 0 && !game.won) {
           game.walkTimer += dt;
           if (game.walkTimer >= 112) {
@@ -4356,8 +5005,10 @@
           game.amberPhase[idx] += ((solid ? 1 : 0) - game.amberPhase[idx]) * phaseLerp;
         });
 
-        const visLight = computeVisualLight(game.staticMap, game.dyn, game.pVis, game.eVis, game.amberPhase);
+        const visLight = computeOrthoVisualLight(game.staticMap, game.dyn, game.pVis, game.eVis, game.amberPhase);
         const { beams, hitMirrors, blockers } = visLight;
+
+
 
         if (game.boardIntro < 1) game.boardIntro = Math.min(1, game.boardIntro + dt * 0.0056);
         const introEase = 1 - Math.pow(1 - game.boardIntro, 3);
@@ -4455,7 +5106,7 @@
           Assets2D.drawDormantBoxPad(ctx, bx + vis.vc * ts, by + vis.vr * ts, ts, e.kind, isSup, elapsed, e.id, underRoundTool, 1 - vis.phase);
         });
 
-        Assets2D.drawBeams(ctx, bx, by, ts, beams, elapsed);
+        Assets2D.drawBeams(ctx, bx, by, ts, beams, elapsed, progress.beamId);
         Assets2D.drawOcclusionShadows(ctx, bx, by, ts, blockers);
 
         for (let r = 0; r < rows; r++) {
@@ -4518,12 +5169,15 @@
         }
 
         const bumpMag = Math.sin(game.pVis.bumpT * Math.PI) * ts * 0.11;
+        ctx.save();
+        if (game.ghost.active) ctx.globalAlpha = 0.72;
         Assets2D.drawHero(
           ctx, bx + game.pVis.vc * ts, by + game.pVis.vr * ts, ts,
           game.dyn.player.dir, game.pVis.hop, progress.heroId,
           game.pVis.bumpDc * bumpMag, game.pVis.bumpDr * bumpMag,
           elapsed, game.pVis.pushSquash, game.pVis.pushDr, game.pVis.pushDc
         );
+        ctx.restore();
 
         Assets2D.drawLitRims(ctx, bx, by, ts, blockers);
 
@@ -4537,13 +5191,40 @@
           ctx.save();
           ctx.globalAlpha = alpha;
           ctx.fillStyle = p.color;
-          ctx.beginPath();
-          ctx.arc(bx + p.c * ts, by + p.r * ts, p.size * (0.5 + 0.5 * alpha), 0, Math.PI * 2);
-          ctx.fill();
+          const px0 = bx + p.c * ts, py0 = by + p.r * ts;
+          const pr = p.size * (0.5 + 0.5 * alpha);
+          if (p.shape === "diamond") {
+            ctx.translate(px0, py0);
+            ctx.rotate(p.rot || 0);
+            ctx.beginPath();
+            ctx.moveTo(0, -pr * 1.45);
+            ctx.lineTo(pr * 0.9, 0);
+            ctx.lineTo(0, pr * 1.45);
+            ctx.lineTo(-pr * 0.9, 0);
+            ctx.closePath();
+            ctx.fill();
+          } else if (p.shape === "star") {
+            ctx.translate(px0, py0);
+            ctx.rotate(p.rot || 0);
+            const rS = pr * 1.55;
+            ctx.beginPath();
+            ctx.moveTo(0, -rS);
+            ctx.quadraticCurveTo(0, 0, rS, 0);
+            ctx.quadraticCurveTo(0, 0, 0, rS);
+            ctx.quadraticCurveTo(0, 0, -rS, 0);
+            ctx.quadraticCurveTo(0, 0, 0, -rS);
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(px0, py0, pr, 0, Math.PI * 2);
+            ctx.fill();
+          }
           ctx.restore();
         }
 
-        if (game.hintArrow && now < game.hintArrow.expireAt) {
+        if (game.macroHint && now < game.macroHint.expireAt) {
+          Assets2D.drawMacroHint(ctx, bx, by, ts, game.macroHint, elapsed);
+        } else if (game.hintArrow && now < game.hintArrow.expireAt) {
           Assets2D.drawGuideArrow(ctx, bx + game.dyn.player.c * ts, by + game.dyn.player.r * ts, ts, game.hintArrow.dr, game.hintArrow.dc, elapsed);
         }
 
@@ -4551,6 +5232,11 @@
 
         if (!game.inCover && !game.won && touchCtrl.state.active) {
           Assets2D.drawTouchFeedback(ctx, touchCtrl.state);
+        }
+
+        // 外观弹窗打开时，实时驱动角色动态皮肤 & 光束特效预览画布
+        if (document.getElementById("themesOverlay").classList.contains("open")) {
+          renderLiveSkinPreviews(elapsed);
         }
       }
 
@@ -4568,12 +5254,14 @@
             : "";
         }
         const stepEl = document.getElementById("stepBadge");
-        if (rec) {
-          const opt = GameEngine.getOptimalSteps(lvl);
-          stepEl.innerHTML = opt ? `${game.steps} <span class="opt-sub">/ 最优 ${opt}</span>` : `${game.steps} 步`;
+        const opt = GameEngine.getOptimalSteps(lvl);
+        const isChasingPlat = Boolean(rec && !rec.platinum && opt);
+        if (rec && opt) {
+          stepEl.innerHTML = `${game.steps} <span class="opt-sub">/ 最优 ${opt}</span>`;
         } else {
           stepEl.textContent = `${game.steps} 步`;
         }
+        stepEl.classList.toggle("over-opt", Boolean(isChasingPlat && game.steps > opt));
         document.getElementById("hintBadge").textContent = progress.hintsLeft;
         const undoBtn = document.getElementById("btnUndo");
         undoBtn.disabled = game.history.length === 0 || game.won;
@@ -4780,6 +5468,7 @@
             <div class="dial-svg-wrap ${chapterUI.filterGaps ? "gap-active" : ""}" id="dialFocusTrigger" title="${gapCnt > 0 ? "轻触星环聚焦未极简关卡" : "十二时辰星环"}">
               ${buildSundialSVG(slots, isDark)}
             </div>
+            ${gapCnt > 0 ? `<div class="dial-gap-hint">${chapterUI.filterGaps ? `已聚焦 ${gapCnt} 处待极简 · 再点取消` : `轻触星环 · 定位 ${gapCnt} 处待极简`}</div>` : ""}
           </div>
 
           <div class="chap-meta-bar">
@@ -4787,10 +5476,8 @@
               <span class="chap-count-chip">${UI_SVGS.goldMini}<b>${clrCnt}</b>/${slots.length}</span>
               <span class="chap-count-chip">${UI_SVGS.platMini}<b>${platCnt}</b>/${slots.length}</span>
             </div>
-            <div class="chap-reward-mini ${rewardUnlocked ? "unlocked" : ""}">
-              <span class="reward-dot" style="background:${meta.rewardSwatch};"></span>
-              <span class="reward-mini-label">${meta.rewardName}</span>
-              ${rewardUnlocked ? "<span>✦</span>" : ""}
+            <div class="chap-reward-mini ${isPerfected ? "unlocked" : ""}">
+              <span class="reward-mini-label">${isPerfected ? "本卷星环圆满 ✦" : `距星环圆满还差 ${slots.length - platCnt} ✦`}</span>
             </div>
           </div>
         `;
@@ -4857,9 +5544,44 @@
         });
       }
 
+      const previewCanvasRegistry = { heroes: [], beams: [] };
+
+      function renderLiveSkinPreviews(t) {
+        for (let i = 0; i < previewCanvasRegistry.heroes.length; i++) {
+          const item = previewCanvasRegistry.heroes[i];
+          const pCtx = item.ctx;
+          pCtx.clearRect(0, 0, 120, 120);
+          Assets2D.drawHero(pCtx, 16, 16, 88, "right", 0, item.id, 0, 0, t, 0, 0, 0);
+        }
+
+        for (let i = 0; i < previewCanvasRegistry.beams.length; i++) {
+          const item = previewCanvasRegistry.beams[i];
+          const bCtx = item.ctx;
+          const w = 220, h = 88, tsPrev = 56;
+          bCtx.clearRect(0, 0, w, h);
+          bCtx.fillStyle = Assets2D.CFG.isDark ? "#1B2335" : "#ECE6DC";
+          bCtx.fillRect(0, 0, w, h);
+          // 精确垂直居中 y = h/2 = 44，水平对称居中 x = 16 .. 204（左右双端柔羽）
+          const rCenter = (h * 0.5) / tsPrev - 0.5;
+          const cStart = 16 / tsPrev - 0.5;
+          const cEnd = (w - 16) / tsPrev - 0.5;
+          const spanT = cEnd - cStart;
+          const demoBeams = [
+            {
+              r1: rCenter, c1: cStart,
+              r2: rCenter, c2: cEnd,
+              endType: "edge",
+              stops: [[0, 0], [0.42, 1], [spanT - 0.42, 1], [spanT, 0]]
+            }
+          ];
+          Assets2D.drawBeams(bCtx, 0, 0, tsPrev, demoBeams, t, item.id);
+        }
+      }
+
       function renderThemesModal() {
         const { clearedMain, plat } = getProgressTotals();
         const forceUnlockSkins = DEV_FLAGS.unlockAllSkins || URL_TEST_UNLOCK;
+
         const envGrid = document.getElementById("envSkinGrid");
         envGrid.innerHTML = "";
         THEMES.forEach(th => {
@@ -4869,6 +5591,7 @@
           card.innerHTML = `
             <div class="theme-swatch" style="background:${th.swatch};"></div>
             <div class="skin-name">${th.name}</div>
+            <div class="skin-desc">${th.desc || ""}</div>
             <div class="skin-req">${unlocked ? (progress.themeId === th.id ? "使用中" : "点击启用") : UI_SVGS.lock + " " + th.reqText}</div>
           `;
           card.addEventListener("click", () => {
@@ -4881,6 +5604,7 @@
           envGrid.appendChild(card);
         });
 
+        previewCanvasRegistry.heroes = [];
         const heroGrid = document.getElementById("heroSkinGrid");
         heroGrid.innerHTML = "";
         HERO_SKINS.forEach(hs => {
@@ -4888,13 +5612,13 @@
           const card = document.createElement("div");
           card.className = "skin-card" + (progress.heroId === hs.id ? " active" : "") + (!unlocked ? " locked" : "");
           card.innerHTML = `
-            <canvas class="hero-preview-cvs" width="112" height="112"></canvas>
-            <div class="skin-name">${hs.name}</div>
+            <canvas class="hero-preview-cvs" width="120" height="120"></canvas>
+            <div class="skin-name">${hs.name}${hs.isDynamic ? '<span class="dyn-tag">动效</span>' : ""}</div>
+            <div class="skin-desc">${hs.desc || ""}</div>
             <div class="skin-req">${unlocked ? (progress.heroId === hs.id ? "使用中" : "点击启用") : UI_SVGS.lock + " " + hs.reqText}</div>
           `;
           const pCtx = card.querySelector("canvas").getContext("2d");
-          pCtx.clearRect(0, 0, 112, 112);
-          Assets2D.drawHero(pCtx, 12, 12, 88, "right", 0, hs.id);
+          previewCanvasRegistry.heroes.push({ id: hs.id, ctx: pCtx });
           card.addEventListener("click", () => {
             if (!unlocked) { showToast(`需 ${hs.reqText} 解锁`); return; }
             progress.heroId = hs.id;
@@ -4903,6 +5627,32 @@
           });
           heroGrid.appendChild(card);
         });
+
+        previewCanvasRegistry.beams = [];
+        const beamGrid = document.getElementById("beamSkinGrid");
+        beamGrid.innerHTML = "";
+        BEAM_SKINS.forEach(bs => {
+          const unlocked = forceUnlockSkins || (clearedMain >= bs.reqCleared && plat >= bs.reqPlat);
+          const card = document.createElement("div");
+          card.className = "skin-card" + (progress.beamId === bs.id ? " active" : "") + (!unlocked ? " locked" : "");
+          card.innerHTML = `
+            <canvas class="beam-preview-cvs" width="220" height="88"></canvas>
+            <div class="skin-name">${bs.name}${bs.isDynamic ? '<span class="dyn-tag">动效</span>' : ""}</div>
+            <div class="skin-desc">${bs.desc || ""}</div>
+            <div class="skin-req">${unlocked ? (progress.beamId === bs.id ? "使用中" : "点击启用") : UI_SVGS.lock + " " + bs.reqText}</div>
+          `;
+          const bCtx = card.querySelector("canvas").getContext("2d");
+          previewCanvasRegistry.beams.push({ id: bs.id, ctx: bCtx });
+          card.addEventListener("click", () => {
+            if (!unlocked) { showToast(`需 ${bs.reqText} 解锁`); return; }
+            progress.beamId = bs.id;
+            saveProgress();
+            renderThemesModal();
+          });
+          beamGrid.appendChild(card);
+        });
+
+        renderLiveSkinPreviews(elapsed);
       }
 
       /* =====================================================================
@@ -4943,18 +5693,16 @@
         ov.addEventListener("click", e => { if (e.target === ov) ov.classList.remove("open"); });
       });
 
-      document.getElementById("skinTabEnv").addEventListener("click", () => {
-        document.getElementById("skinTabEnv").classList.add("active");
-        document.getElementById("skinTabHero").classList.remove("active");
-        document.getElementById("envSkinGrid").style.display = "grid";
-        document.getElementById("heroSkinGrid").style.display = "none";
-      });
-      document.getElementById("skinTabHero").addEventListener("click", () => {
-        document.getElementById("skinTabHero").classList.add("active");
-        document.getElementById("skinTabEnv").classList.remove("active");
-        document.getElementById("heroSkinGrid").style.display = "grid";
-        document.getElementById("envSkinGrid").style.display = "none";
-      });
+      function switchSkinTab(which) {
+        const tabs = { env: ["skinTabEnv", "envSkinGrid"], hero: ["skinTabHero", "heroSkinGrid"], beam: ["skinTabBeam", "beamSkinGrid"] };
+        Object.keys(tabs).forEach(k => {
+          document.getElementById(tabs[k][0]).classList.toggle("active", k === which);
+          document.getElementById(tabs[k][1]).style.display = k === which ? "grid" : "none";
+        });
+      }
+      document.getElementById("skinTabEnv").addEventListener("click", () => switchSkinTab("env"));
+      document.getElementById("skinTabHero").addEventListener("click", () => switchSkinTab("hero"));
+      document.getElementById("skinTabBeam").addEventListener("click", () => switchSkinTab("beam"));
 
       document.getElementById("btnClearReplay").addEventListener("click", () => {
         loadLevel(game.levelIdx);
@@ -5005,31 +5753,183 @@
         resizeCanvas();
       });
 
+      let cachedHintDiagnosis = null;
+
+      function refreshHintPopover() {
+        const lvl = LEVELS[game.levelIdx];
+        const rec = progress.records[lvl.id];
+        const opt = GameEngine.getOptimalSteps(lvl);
+        const statusBox = document.getElementById("hintStatusBox");
+        const statusText = document.getElementById("hintStatusText");
+        const rewindBtn = document.getElementById("btnRewindSafe");
+        const popText = document.getElementById("hintPopText");
+        const deepLabel = document.getElementById("btnDeepHintLabel");
+
+        const rawHint = (lvl.hint || "").trim();
+        const isAutoFlow = rawHint.startsWith("参考思路：");
+        popText.textContent = (!rawHint || isAutoFlow)
+          ? "观察光路遮挡与冷暖相变时机，或使用下方智能提示定位关键一推。"
+          : rawHint;
+
+        const chasingPlat = Boolean(rec && !rec.platinum);
+        deepLabel.textContent = chasingPlat ? "极简开局" : "推演两步";
+
+        // 第一层免费局势体检（优先 0ms 匹配预存路径，否则轻量 BFS）
+        const diag = GameEngine.findSmartHint(game.staticMap, game.initDyn, game.dyn, lvl.optimalPath || "", 26000, 140);
+        cachedHintDiagnosis = diag;
+        rewindBtn.style.display = "none";
+
+        if (diag.status === "deadlock") {
+          game.deadlock = true;
+          updateHUD();
+          statusBox.className = "hint-status-box deadlock";
+          statusText.textContent = "当前局面已无解（误入死角），可一键退回最近可解局面。";
+          if (game.history.length > 0) rewindBtn.style.display = "inline-flex";
+        } else if (diag.status === "ok") {
+          game.deadlock = false;
+          updateHUD();
+          if (opt && rec && !rec.platinum) {
+            const minTotal = game.steps + diag.remainingSteps;
+            if (minTotal <= opt) {
+              statusBox.className = "hint-status-box ok";
+              statusText.textContent = `状态良好 · 当前路线仍可达成 ${opt} 步极简蓝星！`;
+            } else {
+              statusBox.className = "hint-status-box over";
+              statusText.textContent = `当前路线最少需 ${minTotal} 步（超最优 ${minTotal - opt} 步），冲蓝星建议先重置。`;
+            }
+          } else {
+            statusBox.className = "hint-status-box ok";
+            statusText.textContent = `局势可解 · 距通关还剩约 ${diag.remainingSteps} 步。`;
+          }
+        } else {
+          statusBox.className = "hint-status-box";
+          statusText.textContent = "当前局势分支较多，可点下方「关键一推」或重置后获取开局指引。";
+        }
+      }
+
+      document.getElementById("ghostPreviewPill").addEventListener("click", () => {
+        stopGhostPreview(true);
+        showToast("已退出推演预览", 1200);
+      });
+
       document.getElementById("btnHint").addEventListener("click", () => {
+        if (game.ghost.active) stopGhostPreview(true);
         const pop = document.getElementById("hintPopover");
-        document.getElementById("hintPopText").textContent = LEVELS[game.levelIdx].hint || "观察光路与占格压制关系。";
-        pop.classList.toggle("open");
+        const willOpen = !pop.classList.contains("open");
+        if (willOpen) refreshHintPopover();
+        pop.classList.toggle("open", willOpen);
       });
       document.getElementById("btnCloseHint").addEventListener("click", () => document.getElementById("hintPopover").classList.remove("open"));
-      document.getElementById("btnBfsStep").addEventListener("click", () => {
-        if (progress.hintsLeft <= 0) { showToast("指引次数已用完，通关新关卡可自动补给"); return; }
-        const res = GameEngine.findNextBestMoveEx(game.staticMap, game.dyn);
+
+      // 第一层免费操作：一键退回最近可解局面
+      document.getElementById("btnRewindSafe").addEventListener("click", () => {
+        const lvl = LEVELS[game.levelIdx];
+        const safeIdx = GameEngine.findLastSolvableHistoryIndex(game.staticMap, game.initDyn, game.history, lvl.optimalPath || "");
+        if (safeIdx < 0 || !game.history[safeIdx]) {
+          restartLevelWithUndo();
+          return;
+        }
+        const snap = game.history[safeIdx];
+        const rewoundSteps = Math.max(1, game.history.length - safeIdx);
+        game.history = game.history.slice(0, safeIdx);
+        game.dyn = GameEngine.cloneDyn(snap.dyn);
+        game.steps = snap.steps;
+        game.light = GameEngine.computeLighting(game.staticMap, game.dyn, true);
+        game.deadlock = false;
+        game.macroHint = null;
+        game.hintArrow = null;
+        audio.ensure();
+        audio.undo();
+        updateHUD();
+        closeHintPopover();
+        showToast(`已退回 ${rewoundSteps} 步至最近可解状态`, 2000);
+      });
+
+      // 第二层（-1 智囊）：关键一推（自动跳过纯步行，高亮下一战术推箱/遮影动作）
+      document.getElementById("btnMacroHint").addEventListener("click", () => {
+        if (progress.hintsLeft < 1) { showToast("提示次数不足 · 通关或摘蓝星均可自动补给"); return; }
+        const lvl = LEVELS[game.levelIdx];
+        const res = (cachedHintDiagnosis && cachedHintDiagnosis.status === "ok")
+          ? cachedHintDiagnosis
+          : GameEngine.findSmartHint(game.staticMap, game.initDyn, game.dyn, lvl.optimalPath || "", 45000, 320);
+
         if (res.status === "deadlock") {
-          game.deadlock = true; updateHUD();
-          document.getElementById("hintPopover").classList.remove("open");
-          showToast("当前已走入死角，建议先点悔棋退回");
+          refreshHintPopover();
+          showToast("当前已无解，请先点上方免费退回可解步");
           return;
         }
-        if (res.status === "timeout" || !res.move) {
-          document.getElementById("hintPopover").classList.remove("open");
-          showToast("当前局面较复杂，建议结合思路提示或悔棋微调", 2400);
+        if (res.status !== "ok") {
+          closeHintPopover();
+          showToast("当前偏离主线较远，点「重置」后可秒出极简指引（本次不扣次数）", 2600);
           return;
         }
-        const mv = res.move;
-        progress.hintsLeft--; saveProgress(); updateHUD();
-        game.hintArrow = { dr: mv.dr, dc: mv.dc, expireAt: performance.now() + 3400 };
-        document.getElementById("hintPopover").classList.remove("open");
-        showToast(`建议方向：${mv.sym}`);
+        progress.hintsLeft = Math.max(0, progress.hintsLeft - 1);
+        saveProgress();
+        updateHUD();
+        game.macroHint = {
+          walkCoords: res.walkCoords,
+          walkSteps: res.walkSteps,
+          actionType: res.actionType,
+          actionMove: res.actionMove,
+          targetCell: res.targetCell,
+          targetName: res.targetName,
+          expireAt: performance.now() + 7500
+        };
+        closeHintPopover();
+        if (res.actionType === "push") {
+          showToast(`关键一推：推「${res.targetName}」向 ${res.actionMove.sym}（点高亮格可自动走过去）`, 2800);
+        } else if (res.actionType === "shadow") {
+          showToast(`关键一步：走入高亮格以身遮影（${res.actionMove.sym}）`, 2600);
+        } else {
+          showToast(`关键一步：走向高亮格即可空手通关（${res.actionMove.sym}）`, 2600);
+        }
+      });
+
+      // 第三层（-2 智囊）：未通关时「推演两步」幽灵预览 / 已通关追蓝星时「极简开局点拨」
+      document.getElementById("btnDeepHint").addEventListener("click", () => {
+        if (progress.hintsLeft < 2) { showToast("需 2 点提示次数 · 通关或摘蓝星均可补给"); return; }
+        const lvl = LEVELS[game.levelIdx];
+        const rec = progress.records[lvl.id];
+        const chasingPlat = Boolean(rec && !rec.platinum);
+
+        if (chasingPlat) {
+          const openInfo = GameEngine.getOptimalOpeningInfo(game.staticMap, game.initDyn, lvl.optimalPath || "");
+          if (!openInfo) {
+            showToast("暂未获取到开局信息（本次不扣次数）");
+            return;
+          }
+          progress.hintsLeft = Math.max(0, progress.hintsLeft - 2);
+          saveProgress();
+          updateHUD();
+          closeHintPopover();
+          if (game.steps === 0 && lvl.optimalPath) {
+            const firstH = GameEngine.findSmartHint(game.staticMap, game.initDyn, game.dyn, lvl.optimalPath, 10000, 80);
+            if (firstH.status === "ok") {
+              game.macroHint = Object.assign({}, firstH, { expireAt: performance.now() + 8500 });
+            }
+          }
+          showToast(openInfo.summary, 4200);
+          return;
+        }
+
+        const res = (cachedHintDiagnosis && cachedHintDiagnosis.status === "ok")
+          ? cachedHintDiagnosis
+          : GameEngine.findSmartHint(game.staticMap, game.initDyn, game.dyn, lvl.optimalPath || "", 45000, 320);
+
+        if (res.status === "deadlock") {
+          refreshHintPopover();
+          showToast("当前已无解，请先点上方免费退回可解步");
+          return;
+        }
+        if (res.status !== "ok" || !res.demoSteps || !res.demoSteps.length) {
+          closeHintPopover();
+          showToast("当前偏离主线较远，点「重置」后再使用推演（本次不扣次数）", 2600);
+          return;
+        }
+        progress.hintsLeft = Math.max(0, progress.hintsLeft - 2);
+        saveProgress();
+        updateHUD();
+        startGhostPreview(res.demoSteps);
       });
 
       document.getElementById("btnShareScore").addEventListener("click", () => {
@@ -5088,6 +5988,7 @@
       // 画布触控与鼠标指针接入 TouchInputController
       canvas.addEventListener("pointerdown", e => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (game.ghost.active) { stopGhostPreview(true); return; }
         closeHintPopover();
         const rect = canvas.getBoundingClientRect();
         try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
@@ -5106,6 +6007,7 @@
       window.addEventListener("keydown", e => {
         if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
         if (e.key === "Escape") {
+          if (game.ghost.active) stopGhostPreview(true);
           ["chaptersOverlay", "themesOverlay"].forEach(id => document.getElementById(id).classList.remove("open"));
           closeHintPopover();
           return;

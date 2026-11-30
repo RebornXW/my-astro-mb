@@ -1286,10 +1286,15 @@
               <div class="field">
                 <label for="pcgRoomArch">房间骨架（规整分区 · 告别全空房间或杂乱碎墙）</label>
                 <select class="input" id="pcgRoomArch">
-                  <option value="auto" selected>🎲 智能骨架（隔断/凹廊/立柱混合 · 推荐）</option>
+                  <option value="auto" selected>🎲 智能光学骨架（自动混合 · 推荐）</option>
+                  <option value="pinhole">🪟 采光孔隔墙（控光区+作业区分离 · 卷五/六强推）</option>
+                  <option value="cross_track">➕ 十字轨道锁（窄轨锁死灯/镜轴向 · 极稳卷五/六）</option>
+                  <option value="blind_alcove">🔭 L型潜望暗室（死角盲区逼出必用折光 · 卷六）</option>
+                  <option value="courtyard">🏛️ 回字中庭（中心石柱环廊 · 顺推/逆推切换）</option>
+                  <option value="twin_bay">⚖️ 阶梯冷暖槽（斜对角双湾 · 镜子断旧开新）</option>
                   <option value="partition">🚪 双室隔断门（隔墙+门洞，适合冰/珀墙与挡光）</option>
-                  <option value="alcove">📐 凹廊与拐角（窄光廊+大厅，适合穿身绕背/折光）</option>
-                  <option value="pillars">🏛️ 疏朗立柱（1~2 根石柱，开阔留白）</option>
+                  <option value="alcove">📐 凹廊与拐角（窄光廊+大厅，适合穿身绕背）</option>
+                  <option value="pillars">🪨 疏朗立柱（1~2 根石柱，开阔留白）</option>
                   <option value="empty">⬜ 纯空旷无内墙（纯靠光束与箱子互卡）</option>
                 </select>
               </div>
@@ -1333,6 +1338,7 @@
             <div class="pcg-checks">
               <label><input type="checkbox" id="pcgNoEscort" checked /> 🚫 禁跟随挪箱</label>
               <label><input type="checkbox" id="pcgRequireMirror" checked /> 🪞 禁透镜当障碍物</label>
+              <label><input type="checkbox" id="pcgRequireSpot" checked /> 🔦 禁射灯当障碍物</label>
               <label><input type="checkbox" id="pcgUniqueMech" checked /> 🧬 套路去重</label>
             </div>
 
@@ -1440,16 +1446,37 @@
           {
             id: "ch5_guzhao",
             label: "🎯 卷五·孤照",
-            rows: 6, cols: 7, minSteps: 8, maxSteps: 22, arch: "auto",
+            rows: 6, cols: 7, minSteps: 8, maxSteps: 22, arch: "courtyard",
             counts: { S: 1, L: 0, M: 0, SP: 1, B: 0, C: 1, F: 1, I: 0, V: 0, X: 2 },
-            rules: {}
+            rules: { true_spot: "require" }
+          },
+          {
+            id: "ch5_reverse",
+            label: "⚡ 卷五·逆推",
+            rows: 6, cols: 7, minSteps: 9, maxSteps: 24, arch: "cross_track",
+            counts: { S: 0, L: 0, M: 0, SP: 1, B: 0, C: 1, F: 1, I: 0, V: 1, X: 2 },
+            rules: { true_spot: "require", spot_reverse: "require" }
+          },
+          {
+            id: "ch6_seesaw",
+            label: "⚖️ 卷六·跷跷板",
+            rows: 6, cols: 7, minSteps: 9, maxSteps: 24, arch: "twin_bay",
+            counts: { S: 1, L: 0, M: 1, SP: 0, B: 0, C: 1, F: 1, I: 1, V: 0, X: 2 },
+            rules: { mirror_seesaw: "require" }
+          },
+          {
+            id: "ch6_periscope",
+            label: "🔭 卷六·潜望",
+            rows: 6, cols: 8, minSteps: 10, maxSteps: 26, arch: "blind_alcove",
+            counts: { S: 1, L: 0, M: 2, SP: 0, B: 0, C: 1, F: 1, I: 1, V: 0, X: 2 },
+            rules: { mirror_chain: "require" }
           },
           {
             id: "ch6_chengming",
             label: "✨ 卷六·澄明",
-            rows: 6, cols: 8, minSteps: 10, maxSteps: 26, arch: "auto",
+            rows: 6, cols: 8, minSteps: 10, maxSteps: 28, arch: "pinhole",
             counts: { S: 1, L: 0, M: 1, SP: 1, B: 0, C: 1, F: 1, I: 1, V: 0, X: 2 },
-            rules: { greedy_trap: "require" }
+            rules: { true_spot: "require" }
           }
         ];
 
@@ -1522,16 +1549,108 @@
           return false;
         }
 
-        // 规整建筑房间骨架：既视觉干净留白，又能造出真正的门洞、凹廊与遮光通道
+        // 规整光学建筑骨架：既视觉干净留白，又能从几何上天然约束射灯与折光镜路线
         function buildArchitecturalGrid(rows, cols, archMode) {
           const style = archMode === "auto"
-            ? pick(["partition", "alcove", "alcove", "pillars", "partition"])
+            ? pick(["pinhole", "cross_track", "blind_alcove", "courtyard", "twin_bay", "partition", "alcove"])
             : archMode;
           const grid = Array.from({ length: rows }, (_, r) =>
             Array.from({ length: cols }, (_, c) =>
               (r === 0 || c === 0 || r === rows - 1 || c === cols - 1) ? "#" : "."
             )
           );
+
+          if (style === "pinhole") {
+            // 采光孔隔墙：横向/纵向隔墙留 2 处错位缺口（1 个通道 + 1 个光学采光孔）
+            const horizontal = rows >= 6 && (cols <= 7 || Math.random() < 0.65);
+            if (horizontal) {
+              const pr = Math.max(2, Math.min(rows - 3, Math.floor(rows / 2) + (Math.random() < 0.5 ? -1 : 0)));
+              const cDoor = 1 + randInt(Math.max(1, cols - 2));
+              let cHole = 1 + randInt(Math.max(1, cols - 2));
+              if (Math.abs(cHole - cDoor) < 2) cHole = cDoor <= Math.floor(cols / 2) ? cols - 2 : 1;
+              for (let c = 1; c < cols - 1; c++) {
+                if (c !== cDoor && c !== cHole) grid[pr][c] = "#";
+              }
+            } else {
+              const pc = Math.max(2, Math.min(cols - 3, Math.floor(cols / 2)));
+              const rDoor = 1 + randInt(Math.max(1, rows - 2));
+              let rHole = 1 + randInt(Math.max(1, rows - 2));
+              if (Math.abs(rHole - rDoor) < 2) rHole = rDoor <= Math.floor(rows / 2) ? rows - 2 : 1;
+              for (let r = 1; r < rows - 1; r++) {
+                if (r !== rDoor && r !== rHole) grid[r][pc] = "#";
+              }
+            }
+            return isConnected(grid) ? grid : buildArchitecturalGrid(rows, cols, "pillars");
+          }
+
+          if (style === "cross_track") {
+            // 十字轨道锁：两块整洁石台压出一条 1 格窄光轨 + 宽阔垂直交汇作业区
+            const trackRow = Math.random() < 0.5 ? 2 : Math.max(2, rows - 3);
+            const gapCol = Math.max(2, Math.min(cols - 3, Math.floor(cols / 2) + randInt(3) - 1));
+            const wallRow = trackRow === 2 ? 1 : rows - 2;
+            for (let c = 1; c < cols - 1; c++) {
+              if (c !== gapCol && Math.abs(c - gapCol) > 0 && (c === 1 || c === cols - 2 || Math.random() < 0.55)) {
+                grid[wallRow][c] = "#";
+              }
+            }
+            // 对侧加 1~2 块短墙形成轨道口
+            const oppR = trackRow === 2 ? Math.min(rows - 2, trackRow + 1) : Math.max(1, trackRow - 1);
+            if (oppR !== wallRow) {
+              const sideC = gapCol <= Math.floor(cols / 2) ? cols - 2 : 1;
+              grid[oppR][sideC] = "#";
+              if (!isConnected(grid)) grid[oppR][sideC] = ".";
+            }
+            return isConnected(grid) ? grid : buildArchitecturalGrid(rows, cols, "pillars");
+          }
+
+          if (style === "blind_alcove") {
+            // L型潜望暗室：中段伸出 L 形隔挡，形成直光难以直接射入的拐角暗室（逼出必用折光/潜望）
+            const leftSide = Math.random() < 0.5;
+            const topSide = Math.random() < 0.5;
+            const wallC = leftSide ? Math.max(2, Math.floor(cols / 2) - 1) : Math.min(cols - 3, Math.floor(cols / 2) + 1);
+            const rStart = topSide ? 2 : 1;
+            const rEnd = topSide ? rows - 2 : rows - 3;
+            for (let r = rStart; r <= rEnd; r++) {
+              if (r !== (topSide ? rows - 2 : 1)) grid[r][wallC] = "#";
+            }
+            // 横向再探出 1 格做拐耳，形成真正的盲区弯折
+            const earR = topSide ? 2 : rows - 3;
+            const earC = leftSide ? wallC + 1 : wallC - 1;
+            if (earC > 1 && earC < cols - 2 && Math.random() < 0.7) {
+              grid[earR][earC] = "#";
+              if (!isConnected(grid)) grid[earR][earC] = ".";
+            }
+            return isConnected(grid) ? grid : buildArchitecturalGrid(rows, cols, "alcove");
+          }
+
+          if (style === "courtyard") {
+            // 回字中庭：中心 1x2 或 2x1 实心石柱，四周留完整环形光廊（适合射灯绕柱与顺推/逆推）
+            const midR = Math.floor(rows / 2);
+            const midC = Math.floor(cols / 2);
+            const wide = cols >= 7;
+            if (wide && Math.random() < 0.65) {
+              grid[midR][midC - 1] = "#";
+              grid[midR][midC] = "#";
+              if (rows >= 7 && Math.random() < 0.5) grid[midR - 1][midC] = "#";
+            } else {
+              grid[midR][midC] = "#";
+              if (midR - 1 > 1) grid[midR - 1][midC] = "#";
+            }
+            return isConnected(grid) ? grid : buildArchitecturalGrid(rows, cols, "pillars");
+          }
+
+          if (style === "twin_bay") {
+            // 阶梯冷暖槽：左上 + 右下（或右上 + 左下）斜对角两块凸墙，切出正交冷暖双凹湾
+            const flip = Math.random() < 0.5;
+            const bw = Math.max(1, Math.min(2, cols - 5));
+            for (let dc = 0; dc < bw; dc++) {
+              const c1 = flip ? (cols - 2 - dc) : (1 + dc);
+              const c2 = flip ? (1 + dc) : (cols - 2 - dc);
+              grid[1][c1] = "#";
+              grid[rows - 2][c2] = "#";
+            }
+            return isConnected(grid) ? grid : buildArchitecturalGrid(rows, cols, "alcove");
+          }
 
           if (style === "empty") return grid;
 
@@ -1687,31 +1806,92 @@
             return p;
           };
 
-          // 1) 暖珀墙 V 优先放“有太阳照到的门洞”或光线上；寒冰墙 I 优先放门洞
-          const litDoors = doorways.filter(p => sunRaySet.has(keyOf(p)));
+          // 0) 优先布置射灯 SP（尤其无太阳时，把射灯主光道并入主光池，让镜子与暖珀能天然对齐射灯！）
+          const spotRayCells = [];
+          const spotRaySet = new Set();
+          const dirList = [["^", -1, 0], ["v", 1, 0], ["<", 0, -1], [">", 0, 1]];
+          for (let i = 0; i < (cts.SP || 0); i++) {
+            // 尽量不贴死角，优先挑前后至少有 2 格射程的位置
+            const spPool = allFloors.filter(([r, c]) => {
+              if (used.has(`${r},${c}`)) return false;
+              return dirList.some(([, dr, dc]) =>
+                r + dr > 0 && r + dr < rows - 1 && c + dc > 0 && c + dc < cols - 1 && grid[r + dr][c + dc] === "." &&
+                r + dr * 2 > 0 && r + dr * 2 < rows - 1 && c + dc * 2 > 0 && c + dc * 2 < cols - 1 && grid[r + dr * 2][c + dc * 2] === "."
+              );
+            });
+            const pos = takeFrom(spPool) || takeFrom(allFloors);
+            if (!pos) return null;
+            const scoredDirs = [];
+            dirList.forEach(([sym, dr, dc]) => {
+              let reach = 0, rr = pos[0] + dr, cc = pos[1] + dc;
+              while (rr > 0 && rr < rows - 1 && cc > 0 && cc < cols - 1 && grid[rr][cc] !== "#") {
+                reach++; rr += dr; cc += dc;
+              }
+              if (reach >= 1) {
+                for (let w = 0; w < Math.min(4, reach); w++) scoredDirs.push([sym, dr, dc]);
+              }
+            });
+            const [sym, dr, dc] = scoredDirs.length ? pick(scoredDirs) : pick(dirList);
+            grid[pos[0]][pos[1]] = sym;
+            let rr = pos[0] + dr, cc = pos[1] + dc;
+            while (rr > 0 && rr < rows - 1 && cc > 0 && cc < cols - 1 && grid[rr][cc] !== "#") {
+              const k = `${rr},${cc}`;
+              if (!spotRaySet.has(k)) { spotRaySet.add(k); spotRayCells.push([rr, cc]); }
+              rr += dr; cc += dc;
+            }
+          }
+
+          const primaryRayCells = sunRayCells.concat(spotRayCells);
+          const primaryRaySet = new Set([...sunRaySet, ...spotRaySet]);
+
+          // 1) 折光镜优先对齐主光路（多镜时第 2 块镜子优先落在第 1 块镜子的折射行列上，天然形成潜望连折！）
+          const mirrorReach = [];
+          const mirrorReachSet = new Set();
+          for (let i = 0; i < (cts.M || 0); i++) {
+            let pos = null;
+            if (i === 0) {
+              pos = (primaryRayCells.length && Math.random() < 0.85 ? takeFrom(primaryRayCells) : null) || takeFrom(allFloors);
+            } else {
+              // 第 2 块镜子优先落在首镜折光延伸线上（非主光直达区），形成真正的双镜潜望！
+              const chainPool = mirrorReach.filter(p => !primaryRaySet.has(keyOf(p)));
+              pos = (chainPool.length && Math.random() < 0.78 ? takeFrom(chainPool) : null)
+                 || (mirrorReach.length && Math.random() < 0.7 ? takeFrom(mirrorReach) : null)
+                 || takeFrom(allFloors);
+            }
+            if (!pos) return null;
+            grid[pos[0]][pos[1]] = pick(["\\", "/"]);
+            for (let r = 1; r < rows - 1; r++) {
+              if (grid[r][pos[1]] === "." && !mirrorReachSet.has(`${r},${pos[1]}`)) {
+                mirrorReachSet.add(`${r},${pos[1]}`); mirrorReach.push([r, pos[1]]);
+              }
+            }
+            for (let c = 1; c < cols - 1; c++) {
+              if (grid[pos[0]][c] === "." && !mirrorReachSet.has(`${pos[0]},${c}`)) {
+                mirrorReachSet.add(`${pos[0]},${c}`); mirrorReach.push([pos[0], c]);
+              }
+            }
+          }
+
+          // 2) 暖珀墙 V 优先放“主光或折光可达的门洞”；寒冰墙 I 在潜望暗室里优先放直光打不到的盲区门洞
+          const litPool = primaryRayCells.concat(mirrorReach);
+          const blindReach = mirrorReach.filter(p => !primaryRaySet.has(keyOf(p)));
+          const litDoors = doorways.filter(p => primaryRaySet.has(keyOf(p)) || mirrorReachSet.has(keyOf(p)));
+          const blindDoors = doorways.filter(p => !primaryRaySet.has(keyOf(p)));
+
           for (let i = 0; i < (cts.V || 0); i++) {
-            const pos = takeFrom(litDoors) || takeFrom(doorways) || takeFrom(sunRayCells) || takeFrom(allFloors);
+            const pos = takeFrom(litDoors) || takeFrom(doorways) || takeFrom(litPool) || takeFrom(allFloors);
             if (!pos) return null;
             grid[pos[0]][pos[1]] = "V";
           }
           for (let i = 0; i < (cts.I || 0); i++) {
-            const pos = takeFrom(doorways) || takeFrom(allFloors);
+            const preferBlind = (cts.M || 0) > 0 && Math.random() < 0.72;
+            const pos = (preferBlind ? (takeFrom(blindDoors) || takeFrom(blindReach)) : null)
+              || takeFrom(doorways) || takeFrom(allFloors);
             if (!pos) return null;
             grid[pos[0]][pos[1]] = "I";
           }
 
-          // 2) 折光镜优先对齐太阳光路，并记录镜子能折射到的行列
-          const mirrorReach = [];
-          for (let i = 0; i < (cts.M || 0); i++) {
-            const pos = (sunRayCells.length && Math.random() < 0.78 ? takeFrom(sunRayCells) : null) || takeFrom(allFloors);
-            if (!pos) return null;
-            grid[pos[0]][pos[1]] = pick(["\\", "/"]);
-            for (let r = 1; r < rows - 1; r++) if (grid[r][pos[1]] === ".") mirrorReach.push([r, pos[1]]);
-            for (let c = 1; c < cols - 1; c++) if (grid[pos[0]][c] === ".") mirrorReach.push([pos[0], c]);
-          }
-
-          // 3) 暖珀箱 F 优先落在光路上，且至少为每个 F 留一个可照亮的终点 X
-          const litPool = sunRayCells.concat(mirrorReach);
+          // 3) 暖珀箱 F 优先落在光路（或折光盲区）上，且至少为每个 F 留一个可照亮的终点 X
           const fCnt = cts.F || 0;
           for (let i = 0; i < fCnt; i++) {
             const pos = (litPool.length && Math.random() < 0.85 ? takeFrom(litPool) : null) || takeFrom(allFloors);
@@ -1720,23 +1900,23 @@
           }
 
           for (let xi = 0; xi < (cts.X || 0); xi++) {
+            const needBlindX = (cts.M || 0) > 0 && xi === 0 && blindReach.length > 0 && Math.random() < 0.6;
             const needLitX = xi < fCnt && litPool.length > 0 && Math.random() < 0.90;
-            const pos = (needLitX ? takeFrom(litPool) : null) || takeFrom(allFloors);
+            const pos = (needBlindX ? takeFrom(blindReach) : null) || (needLitX ? takeFrom(litPool) : null) || takeFrom(allFloors);
             if (!pos) return null;
             grid[pos[0]][pos[1]] = "X";
           }
 
-          // 4) 放置其余道具（提灯/射灯/木箱/雪箱）与主角
+          // 4) 放置其余道具（提灯/木箱/雪箱）与主角
           const restItems = [];
           const pushN = (n, fn) => { for (let i = 0; i < (n || 0); i++) restItems.push(fn()); };
           pushN(cts.L, () => "L");
-          pushN(cts.SP, () => pick(["^", "v", "<", ">"]));
           pushN(cts.B, () => "B");
           pushN(cts.C, () => "C");
 
           for (let i = 0; i < restItems.length; i++) {
             const ch = restItems[i];
-            const pos = (ch === "C" && litPool.length && Math.random() < 0.4 ? takeFrom(litPool) : null) || takeFrom(allFloors);
+            const pos = (ch === "C" && litPool.length && Math.random() < 0.45 ? takeFrom(litPool) : null) || takeFrom(allFloors);
             if (!pos) return null;
             grid[pos[0]][pos[1]] = ch;
           }
@@ -1933,7 +2113,13 @@
               && testRes.steps >= curSolve.steps
               && testRes.cheeseWarnings.length <= curSolve.cheeseWarnings.length
               && rankGreedy(testRes.metrics.greedyStatus) >= rankGreedy(curSolve.metrics.greedyStatus)
-              && (!curSolve.metrics.suppressionRequired || testRes.metrics.suppressionRequired);
+              && (!curSolve.metrics.suppressionRequired || testRes.metrics.suppressionRequired)
+              && ((curSolve.metrics.spotAsObstacleCount || 0) >= (testRes.metrics.spotAsObstacleCount || 0))
+              && ((curSolve.metrics.mirrorAsObstacleCount || 0) >= (testRes.metrics.mirrorAsObstacleCount || 0))
+              && ((testRes.metrics.trueSpotlightCount || 0) >= (curSolve.metrics.trueSpotlightCount || 0))
+              && ((testRes.metrics.spotReverseShadowCount || 0) >= (curSolve.metrics.spotReverseShadowCount || 0))
+              && ((testRes.metrics.mirrorSeesawCount || 0) >= (curSolve.metrics.mirrorSeesawCount || 0))
+              && ((testRes.metrics.mirrorChainCount || 0) >= (curSolve.metrics.mirrorChainCount || 0));
 
             if (keepRemoval) {
               curSolve = testRes;
@@ -3395,6 +3581,7 @@
           title: app.title,
           hint: app.hint,
           optimalSteps: app.lastSolve && app.lastSolve.status === "solved" ? app.lastSolve.steps : null,
+          optimalPath: app.lastSolve && app.lastSolve.status === "solved" ? GameEngine.encodePathString(app.lastSolve.path) : null,
           eleganceScore: app.lastSolve && app.lastSolve.metrics ? app.lastSolve.metrics.score : null,
           map: getGridStrings()
         };
@@ -3548,6 +3735,30 @@
             }
           }
 
+          let spotAuditHtml = "";
+          if ((m.spotCount || 0) > 0) {
+            if ((m.spotAsObstacleCount || 0) > 0) {
+              spotAuditHtml = `<div class="sup-audit-bar optional">🪨 射灯退化为障碍物：熄灭射灯后原路线仍可通关，或光线未作用于冰/珀元件</div>`;
+            } else if ((m.trueSpotlightCount || 0) > 0) {
+              const extras = [];
+              if ((m.spotReverseShadowCount || 0) > 0) extras.push("⚡逆推遮光");
+              if ((m.spotDualRoleCount || 0) > 0) extras.push("🛡️光盾一体");
+              const extraTxt = extras.length ? ` · 兼备 ${extras.join(" + ")}` : "";
+              spotAuditHtml = `<div class="sup-audit-bar required">🔦 真·孤照成立：换成四向提灯会破坏原解（单向背影不可替代${extraTxt}）</div>`;
+            } else if ((m.spotReverseShadowCount || 0) > 0) {
+              spotAuditHtml = `<div class="sup-audit-bar required">⚡ 逆推遮光成立：通过逆光推灯瞬间遮断光线改变冰/珀状态</div>`;
+            } else {
+              spotAuditHtml = `<div class="sup-audit-bar unknown">💡 射灯光线有效，但换成四向提灯原解仍成立（未用到单向遮阴特性）</div>`;
+            }
+          }
+          const mTricks = [];
+          if ((m.mirrorSeesawCount || 0) > 0) mTricks.push("⚖️ 断旧开新（截直光同时折新光）");
+          if ((m.mirrorDualFaceCount || 0) > 0) mTricks.push("💎 一镜双面（反射多向入射光）");
+          if ((m.mirrorChainCount || 0) > 0) mTricks.push("🔭 潜望连折（二次及以上连折入暗室）");
+          if (mTricks.length) {
+            spotAuditHtml += `<div class="sup-audit-bar required">🪞 高阶折光：${mTricks.join(" · ")}</div>`;
+          }
+
           metrics.innerHTML = `
             <div class="diff-header">
               <span>设计综合分：<b>${m.score} / 100</b></span>
@@ -3555,6 +3766,7 @@
             </div>
             <div class="intuition-bar ${gStat}">${gText}${dipSummary}</div>
             ${supAuditHtml}
+            ${spotAuditHtml}
             ${renderTagsHtml(m.highlights)}
             <div class="diff-grid">
               <div class="diff-cell"><span>反直觉度</span><b>${m.ahaScore ?? 0} / 30</b></div>
@@ -3652,6 +3864,12 @@
         { id: "amber_shadow", label: "🛡️ 以珀挡光", check: m => (m.amberShadowFlips || 0) > 0 },
         { id: "amber_handoff", label: "🔀 跨光接力", check: m => (m.amberHandoffCount || 0) > 0 },
         { id: "amber_gate", label: "🚪 影开珀门", check: m => (m.amberGatePasses || 0) > 0 },
+        { id: "true_spot", label: "🔦 真·孤照", check: m => (m.trueSpotlightCount || 0) > 0 },
+        { id: "spot_reverse", label: "⚡ 逆推遮光", check: m => (m.spotReverseShadowCount || 0) > 0 },
+        { id: "spot_shield", label: "🛡️ 光盾一体", check: m => (m.spotDualRoleCount || 0) > 0 },
+        { id: "mirror_seesaw", label: "⚖️ 断旧开新", check: m => (m.mirrorSeesawCount || 0) > 0 },
+        { id: "mirror_dual_face", label: "💎 一镜双面", check: m => (m.mirrorDualFaceCount || 0) > 0 },
+        { id: "mirror_chain", label: "🔭 潜望连折", check: m => (m.mirrorChainCount || 0) > 0 },
         { id: "mirror_dual", label: "🪞 双位折光", check: m => m.mirrorDualRefractCount > 0 },
         { id: "wood_shadow", label: "☂️ 借物遮阳", check: m => (m.woodShadowFlips || 0) > 0 },
         { id: "body_shadow", label: "👤 自身成荫", check: m => m.bodyShadowFlips > 0 },
@@ -3864,6 +4082,8 @@
         if (rules.amber_shadow === "require" && (cts.F || 0) < 1) return "「🛡️ 以珀挡光」设为必含，请至少放 1 个暖珀箱";
         if (rules.amber_handoff === "require" && (cts.F || 0) < 1) return "「🔀 跨光接力」设为必含，请至少放 1 个暖珀箱";
         if (rules.amber_gate === "require" && (cts.V || 0) < 1) return "「🚪 影开珀门」设为必含，请至少放 1 块暖珀墙";
+        if (rules.true_spot === "require" && (cts.SP || 0) < 1) return "「🔦 真·孤照」设为必含，请至少放 1 盏单向射灯";
+        if (rules.spot_shield === "require" && (cts.SP || 0) < 1) return "「🛡️ 光盾一体」设为必含，请至少放 1 盏单向射灯";
         if (rules.mirror_dual === "require" && (cts.M || 0) < 1) return "「🪞 双位折光」设为必含，请至少放 1 面折光镜";
         if (rules.wood_shadow === "require" && (cts.B || 0) < 1) return "「☂️ 借物遮阳」设为必含，请至少放 1 个木箱";
         if (rules.swap === "require" && ((cts.C || 0) < 1 || (cts.F || 0) < 1)) return "「✨ 冰珀互换」设为必含，需同时放雪箱与暖珀箱";
@@ -3913,6 +4133,7 @@
         const archMode = document.getElementById("pcgRoomArch").value;
         const noEscort = document.getElementById("pcgNoEscort").checked;
         const requireMirror = document.getElementById("pcgRequireMirror").checked;
+        const requireSpot = document.getElementById("pcgRequireSpot").checked;
         const useUniqueMech = document.getElementById("pcgUniqueMech").checked;
 
         const reqSwitchList = CLEVER_SWITCHES.filter(sw => pcgState.cleverRules[sw.id] === "require");
@@ -3985,6 +4206,7 @@
           if (res.redundantSuns && res.redundantSuns > 0) return false;
           if (res.metrics.unusedItemCount > 0) return false;
           if (requireMirror && res.metrics.mirrorAsObstacleCount > 0) return false;
+          if (requireSpot && (res.metrics.spotAsObstacleCount || 0) > 0) return false;
           if (hasReactive && res.metrics.phaseFlips === 0 && res.metrics.suppressionCount === 0 && (res.metrics.ghostPassCount || 0) === 0 && (res.metrics.amberGatePasses || 0) === 0) return false;
           return true;
         }
@@ -4005,6 +4227,17 @@
               const l0 = GameEngine.computeLighting(p0.staticMap, p0.dynState, true);
               if (l0.hitMirrors && l0.hitMirrors.size > 0) mirrorWarmBonus += 45;
             }
+            if ((m.mirrorSeesawCount || 0) > 0) mirrorWarmBonus += 85;
+            if ((m.mirrorDualFaceCount || 0) > 0) mirrorWarmBonus += 85;
+            if ((m.mirrorChainCount || 0) > 0) mirrorWarmBonus += 80;
+          }
+
+          let spotWarmBonus = 0;
+          if ((activeCounts.SP || 0) > 0) {
+            if ((m.spotAsObstacleCount || 0) === 0) spotWarmBonus += 110;
+            if ((m.trueSpotlightCount || 0) > 0) spotWarmBonus += 75;
+            if ((m.spotReverseShadowCount || 0) > 0) spotWarmBonus += 80;
+            if ((m.spotDualRoleCount || 0) > 0) spotWarmBonus += 50;
           }
 
           const amberBonus =
@@ -4036,6 +4269,7 @@
             ahaBonus +
             amberBonus +
             mirrorWarmBonus +
+            spotWarmBonus +
             m.score -
             rangePenalty -
             escortPen -
@@ -4043,7 +4277,8 @@
             (res.redundantSuns || 0) * 55 -
             m.unusedItemCount * 45 -
             (m.unusedReactiveWallCount || 0) * 40 -
-            (requireMirror ? m.mirrorAsObstacleCount * 85 : 0)
+            (requireMirror ? m.mirrorAsObstacleCount * 85 : 0) -
+            (requireSpot ? (m.spotAsObstacleCount || 0) * 90 : 0)
           );
         }
 
@@ -4162,6 +4397,7 @@
                 !hasBannedTrick(b.res) &&
                 (!noEscort || (b.res.metrics.escortCycles || 0) < 2) &&
                 (!requireMirror || b.res.metrics.mirrorAsObstacleCount === 0) &&
+                (!requireSpot || (b.res.metrics.spotAsObstacleCount || 0) === 0) &&
                 b.res.steps >= 3
               );
               for (let i = 0; i < nearPool.length && pcgState.candidates.length < 5; i++) {
@@ -4289,6 +4525,7 @@
           slot: lv.slot,
           hint: lv.hint || "",
           optimalSteps: typeof lv.optimalSteps === "number" ? lv.optimalSteps : null,
+          optimalPath: typeof lv.optimalPath === "string" ? lv.optimalPath : "",
           map: lv.map.slice()
         })),
         dirty: false,
@@ -4314,9 +4551,12 @@
           .join("\n");
 
         const levelBlocks = sorted.map(lv => {
-          const optLine = (typeof lv.optimalSteps === "number" && lv.optimalSteps > 0)
-            ? `      optimalSteps: ${lv.optimalSteps},\n`
-            : "";
+          let optLine = "";
+          if (typeof lv.optimalSteps === "number" && lv.optimalSteps > 0) {
+            optLine = lv.optimalPath
+              ? `      optimalSteps: ${lv.optimalSteps}, optimalPath: ${JSON.stringify(lv.optimalPath)},\n`
+              : `      optimalSteps: ${lv.optimalSteps},\n`;
+          }
           const mapLines = lv.map.map(row => `        ${JSON.stringify(row)}`).join(",\n");
           return [
             "    {",
@@ -4469,6 +4709,7 @@
         }
         const existing = getSlotLevel(libState.chapter, libState.slot);
         const optSteps = app.lastSolve.status === "solved" ? app.lastSolve.steps : null;
+        const optPath = app.lastSolve.status === "solved" ? GameEngine.encodePathString(app.lastSolve.path) : "";
         const cleanCode = (document.getElementById("inCode").value || "").trim() || `${libState.chapter}-${libState.slot}`;
         const entry = {
           id: computeLevelId(libState.chapter, libState.slot, existing),
@@ -4477,6 +4718,7 @@
           slot: libState.slot,
           hint: (document.getElementById("inHint").value || "").trim(),
           optimalSteps: optSteps,
+          optimalPath: optPath,
           map: getGridStrings()
         };
         if (existing) {
