@@ -610,20 +610,8 @@
     },
     {
       id: 42, code: "4-6", chapter: 4, slot: 6,
-      hint: "参考思路：冰墙融水 → 暖珀凝实 → 连锁相变 → 自身成荫 → … → 冰墙结冰。",
-      optimalSteps: 18,
-      map: [
-        "#######",
-        "##....#",
-        "#.C...#",
-        "#XFIPXS",
-        "#######"
-      ]
-    },
-    {
-      id: 43, code: "4-7", chapter: 4, slot: 7,
       hint: "参考思路：琥珀归虚 → 自身成荫 → 影开珀门 → 琥珀凝实 → … → 推雪箱。",
-      optimalSteps: 23,
+      optimalSteps: 23, optimalPath: "DRURRRDLLULDLRLDRURRURD",
       map: [
         "#######",
         "#PV...#",
@@ -633,28 +621,40 @@
       ]
     },
     {
-      id: 44, code: "4-8", chapter: 4, slot: 8,
-      hint: "参考思路：暖珀归虚 → 自身成荫 → 虚化穿身 → 暖珀凝实 → … → 远程唤醒。",
-      optimalSteps: 25, optimalPath: "URURRDLURRLULLDLDDRULURRR",
+      id: 43, code: "4-7", chapter: 4, slot: 7,
+      hint: "参考思路：虚化穿身 → 推提灯 → 冰墙融水 → 雪箱凝结 → … → 断旧开新。",
+      optimalSteps: 44, optimalPath: "DDRRULRRULDRDLLLLURUDRRURDLLLURRDLDLLRURRDLL",
       map: [
         "#######",
-        "#....##",
-        "S.IXFX#",
-        "#..B..#",
-        "#P.####",
+        "##PI..#",
+        "#.F/L.#",
+        "#X.XC.#",
+        "#######"
+      ]
+    },
+    {
+      id: 44, code: "4-8", chapter: 4, slot: 8,
+      hint: "参考思路：推提灯 → 琥珀归虚 → 影开珀门 → 推提灯 → … → 以珀挡光。",
+      optimalSteps: 42, optimalPath: "DLLULURURDRDDLLUUDDRURULLRULLLDRRRDRULULLR",
+      map: [
+        "#######",
+        "#XIFX.#",
+        "#..C..#",
+        "#.VL.P#",
+        "##....#",
         "#######"
       ]
     },
     {
       id: 45, code: "4-9", chapter: 4, slot: 9,
-      hint: "参考思路：推提灯 → 冰墙融水 → 雪箱化水 → 连锁相变 → … → 跨光接力。",
-      optimalSteps: 24, optimalPath: "LURDRRULLDLURURRRLDDLLUL",
+      hint: "参考思路：推雪箱 → 影开珀门 → 推暖珀 → 暖珀归虚 → … → 跨光接力。",
+      optimalSteps: 40, optimalPath: "RDRRULUDDLUUULLDRURDLDRLURRURLDDRDLUULUR",
       map: [
         "#######",
-        "#..XV.#",
-        "#.L.F##",
-        "#XPC.##",
-        "###I.##",
+        "#..XVX#",
+        "#.LIF##",
+        "##PC..#",
+        "###...#",
         "#######"
       ]
     },
@@ -673,14 +673,14 @@
     },
     {
       id: 47, code: "4-11", chapter: 4, slot: 11,
-      hint: "参考思路：推暖珀 → 暖珀归虚 → 推提灯 → 琥珀凝实 → … → 跨光接力。",
-      optimalSteps: 46, optimalPath: "LLDULLDRLURRRDDLRULRULDDLLURDRRUULLDLURRRDLLUL",
+      hint: "参考思路：推雪箱 → 影开珀门 → 推雪箱 → 雪箱化水 → … → 推雪箱。",
+      optimalSteps: 40, optimalPath: "UUULLDRDLLLDRURRDLULLDRRLLUURRDRLDRUULUR",
       map: [
         "#######",
-        "#X#V.##",
-        "#.C..P#",
-        "#.LF.##",
-        "#XV..##",
+        "#.I..X#",
+        "#..CV.#",
+        "#.IF.X#",
+        "#.L..P#",
         "#######"
       ]
     },
@@ -855,6 +855,19 @@
     },
     {
       id: 61, code: "6-1", chapter: 6, slot: 1,
+      hint: "参考思路：虚化穿身 → 影开珀门 → 推射灯 → 冰墙融水 → … → 镜子双位折光。",
+      optimalSteps: 34, optimalPath: "RRRRULDLLDDRRULDRLLULUURRDDDLURULU",
+      map: [
+        "#######",
+        "#...v.#",
+        "#P....#",
+        "#.I//##",
+        "#X.F.##",
+        "#######"
+      ]
+    },
+    {
+      id: 62, code: "6-2", chapter: 6, slot: 2,
       hint: "参考思路：推射灯 → 雪箱凝结 → 推雪箱 → 雪箱化水 → … → 逆推遮光。",
       optimalSteps: 42, optimalPath: "DDDLUDLUURDLULLDRRDRRULDLULURUDURDDLLRULLD",
       map: [
@@ -867,112 +880,124 @@
       ]
     },
     {
-      id: 62, code: "6-2", chapter: 6, slot: 2,
-      hint: "参考思路：虚化穿身 → 影开珀门 → 推射灯 → 冰墙融水 → … → 镜子双位折光。",
-      optimalSteps: 47,
-      map: [
-        "########",
-        "#.XV...#",
-        "S^IFC/.#",
-        "#P#X#.##",
-        "#...#..#",
-        "########"
-      ]
-    },
-    {
       id: 63, code: "6-3", chapter: 6, slot: 3,
-      hint: "参考思路：暖珀归虚 → 自身成荫 → 暖珀凝实 → 自身成荫 → … → 真·孤照。",
-      optimalSteps: 20,
+      hint: "参考思路：推折光镜 → 暖珀归虚 → 自身成荫 → 虚化穿身 → … → 镜子双位折光。",
+      optimalSteps: 34, optimalPath: "RULULLDRLURURRDLDUULLLDRRRRDULLLLD",
       map: [
-        "######",
-        "#.I..#",
-        "#XF..#",
-        "#PC.\\#",
-        "#.^X.#",
-        "######"
+        "#####S#",
+        "#.....#",
+        "#.CFX.#",
+        "#I.\\./#",
+        "#X##P.#",
+        "#######"
       ]
     },
     {
       id: 64, code: "6-4", chapter: 6, slot: 4,
-      hint: "参考思路：推射灯 → 雪箱凝结 → 推射灯 → 雪箱化水 → … → 光盾一体。",
-      optimalSteps: 30,
+      hint: "参考思路：推提灯 → 冰墙融水 → 琥珀归虚 → 雪箱凝结 → … → 一镜双面。",
+      optimalSteps: 41, optimalPath: "DLDLDLUDRRUUULLDLDRRDRUURULRDLLLURDRDLLUU",
       map: [
-        "########",
-        "#...\\X.#",
-        "#>..FCI#",
-        "#.###.P#",
-        "#...#X.#",
-        "#....^.#",
-        "########"
+        "#######",
+        "#./.IP#",
+        "#.....#",
+        "#X.LC##",
+        "#..V.##",
+        "#######"
       ]
     },
     {
       id: 65, code: "6-5", chapter: 6, slot: 5,
-      hint: "参考思路：影开珀门 → 推射灯 → 占格压制 → 推射灯 → … → 逆推遮光。",
-      optimalSteps: 34, optimalPath: "RRRURDLLDLDRRRUUDLRDLLLRRUULLDURDL",
+      hint: "参考思路：影开珀门 → 推折光镜 → 虚化穿身 → 推提灯 → … → 断旧开新。",
+      optimalSteps: 37, optimalPath: "LDLLLURRDRRULDLLURDRRDLLDLULURRLDULUR",
       map: [
         "#######",
-        "###/..#",
-        "#P..<.#",
-        "#.F./.#",
-        "#XXC..#",
+        "#.LX.P#",
+        "#..F/.#",
+        "#..IV.#",
+        "##..###",
         "#######"
       ]
     },
     {
       id: 66, code: "6-6", chapter: 6, slot: 6,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 雪箱凝结 → 自身成荫 → … → 潜望连折。",
-      optimalSteps: 32, optimalPath: "LDDDRLRUULULLLDDLDRUURURLDDLDRRR",
+      hint: "参考思路：虚化穿身 → 推提灯 → 冰墙融水 → 琥珀归虚 → … → 一镜双面。",
+      optimalSteps: 31, optimalPath: "DLLLULURDRDRLRRULLULURLDRDDLUUR",
       map: [
-        "########",
-        "#.XF..P#",
-        "#.\\.#C.#",
-        "#...#.\\#",
-        "#...XI.S",
-        "########"
+        "#######",
+        "#XC..##",
+        "#I..###",
+        "#VL./P#",
+        "##XF..#",
+        "#######"
       ]
     },
     {
       id: 67, code: "6-7", chapter: 6, slot: 7,
-      hint: "参考思路：虚化穿身 → 推折光镜 → 占格压制 → 推折光镜 → … → 断旧开新。",
-      optimalSteps: 36, optimalPath: "LLLLLDRDLDRURULURRRLLDDLDRRRLLULLDRR",
+      hint: "参考思路：虚化穿身 → 推折光镜 → 冰墙融水 → 暖珀凝实 → … → 断旧开新。",
+      optimalSteps: 33, optimalPath: "DDDRULURDRULURRRLLDDLDRRRLLULLDRR",
       map: [
         "########",
-        "#.XF..P#",
-        "#.\\....#",
+        "#PXF...#",
+        "#.\\I...#",
         "#...##.#",
-        "#.\\CXI.S",
+        "#.\\CX..S",
         "########"
       ]
     },
     {
       id: 68, code: "6-8", chapter: 6, slot: 8,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 退槽借位 → 雪箱凝结 → … → 断旧开新。",
-      optimalSteps: 22, optimalPath: "DLDLURULLLDRRDUULRRRDL",
+      hint: "参考思路：虚化穿身 → 推雪箱 → 雪箱化水 → 雪箱凝结 → … → 潜望连折。",
+      optimalSteps: 42, optimalPath: "ULLLLLUDRRRUULLDLDRRDRUURDRDLUULDLRLLUURRD",
       map: [
-        "#######",
-        "###...#",
-        "#XIX.P#",
-        "S./FC.#",
-        "#....##",
-        "#######"
+        "########",
+        "#...I..#",
+        "#/\\#...#",
+        "#..CFX.#",
+        "#...X.P#",
+        "#S######"
       ]
     },
     {
       id: 69, code: "6-9", chapter: 6, slot: 9,
-      hint: "参考思路：暖珀归虚 → 自身成荫 → 虚化穿身 → 暖珀凝实 → … → 光盾一体。",
-      optimalSteps: 39, optimalPath: "ULLDURRDRUUDLLULLRURDDRRULLULLDRURDLDRU",
+      hint: "参考思路：推折光镜 → 冰墙融水 → 暖珀归虚 → 连锁相变 → … → 断旧开新。",
+      optimalSteps: 36, optimalPath: "UULDLLUURDLDRDULUURDRLRRDLDLURLLUDRU",
       map: [
-        "#######",
-        "#.../.#",
-        "#.../.#",
-        "##FXC<#",
-        "#.X#P.#",
+        "###S###",
+        "#.X.###",
+        "#I.C/.#",
+        "#X.F..#",
+        "###..P#",
         "#######"
       ]
     },
     {
       id: 70, code: "6-10", chapter: 6, slot: 10,
+      hint: "参考思路：琥珀归虚 → 自身成荫 → 琥珀凝实 → 自身成荫 → … → 跨光接力。",
+      optimalSteps: 49, optimalPath: "URUULDLDRDRULULLRLDRRUURDRDLDLUDRRULLLURURDLDDRUU",
+      map: [
+        "#######",
+        "###X.I#",
+        "#.FL.V#",
+        "#.CX..#",
+        "###P..#",
+        "#######"
+      ]
+    },
+    {
+      id: 71, code: "6-11", chapter: 6, slot: 11,
+      hint: "参考思路：推折光镜 → 冰墙融水 → 自身成荫 → 推射灯 → … → 真·孤照。",
+      optimalSteps: 41, optimalPath: "RDRRRDRUULDLLDDLURUULLDRRDDLUUURRRDLLULDL",
+      map: [
+        "########",
+        "#PX..v.#",
+        "#>/..CI#",
+        "#VF.#X.#",
+        "##..##.#",
+        "########"
+      ]
+    },
+    {
+      id: 72, code: "6-12", chapter: 6, slot: 12,
       hint: "参考思路：琥珀归虚 → 自身成荫 → 影开珀门 → 虚化穿身 → … → 镜子双位折光。",
       optimalSteps: 59, optimalPath: "ULLLUURRRDDDRRULDLULLLUURRRDDLLRDRRULLLLDRRULDLUUDRRRRDLLLU",
       map: [
@@ -982,32 +1007,6 @@
         "#XFV.L.#",
         "#.\\.P..#",
         "########"
-      ]
-    },
-    {
-      id: 71, code: "6-11", chapter: 6, slot: 11,
-      hint: "参考思路：推折光镜 → 雪箱凝结 → 推雪箱 → 推射灯 → … → 真·孤照。",
-      optimalSteps: 27,
-      map: [
-        "########",
-        "#.../CX#",
-        "#...^I.#",
-        "##XF...#",
-        "##..P#.#",
-        "########"
-      ]
-    },
-    {
-      id: 72, code: "6-12", chapter: 6, slot: 12,
-      hint: "参考思路：暖珀归虚 → 自身成荫 → 暖珀凝实 → 自身成荫 → … → 真·孤照。",
-      optimalSteps: 20,
-      map: [
-        "######",
-        "#.I..#",
-        "#XF..#",
-        "#PC.\\#",
-        "#.^X.#",
-        "######"
       ]
     }
   ];
