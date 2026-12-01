@@ -20,10 +20,10 @@
           "numStr": "01",
           "shortName": "初 雪",
           "title": "卷一 · 初雪",
-          "bgDay": "linear-gradient(142deg, #F5FAFF 0%, #DFEFFB 48%, #FBF2DE 100%)",
-          "bgNight": "linear-gradient(142deg, #1E324C 0%, #172336 62%, #262A38 100%)",
-          "auraDay": "rgba(130, 206, 250, 0.42)",
-          "auraNight": "rgba(96, 186, 246, 0.28)",
+          "bgDay": "linear-gradient(140deg, #E2F1FC 0%, #C6E2F6 54%, #DCEAF5 100%)",
+          "bgNight": "linear-gradient(140deg, #1B3756 0%, #15263E 58%, #1F2A3E 100%)",
+          "auraDay": "rgba(96, 184, 244, 0.44)",
+          "auraNight": "rgba(90, 186, 248, 0.30)",
           "rewardName": "静谧青院",
           "rewardSwatch": "linear-gradient(135deg, #D5E2E6 0%, #7C9AA4 100%)",
           "rewardReqPlat": 12
@@ -32,10 +32,10 @@
           "numStr": "02",
           "shortName": "琥 珀",
           "title": "卷二 · 琥珀",
-          "bgDay": "linear-gradient(142deg, #FFFBF0 0%, #FBE7C2 54%, #F2DFC6 100%)",
-          "bgNight": "linear-gradient(142deg, #3D2E1D 0%, #24212E 65%, #1A1F2E 100%)",
-          "auraDay": "rgba(255, 204, 112, 0.48)",
-          "auraNight": "rgba(244, 182, 72, 0.26)",
+          "bgDay": "linear-gradient(140deg, #FBF0D4 0%, #F3D69C 54%, #E6C798 100%)",
+          "bgNight": "linear-gradient(140deg, #45311A 0%, #272230 62%, #1B2030 100%)",
+          "auraDay": "rgba(244, 186, 82, 0.48)",
+          "auraNight": "rgba(244, 182, 72, 0.30)",
           "rewardName": "影青玉",
           "rewardSwatch": "linear-gradient(135deg, #D2E8E2 0%, #3F7A73 100%)",
           "rewardReqPlat": 12
@@ -44,10 +44,10 @@
           "numStr": "03",
           "shortName": "霜 晴",
           "title": "卷三 · 霜晴",
-          "bgDay": "linear-gradient(138deg, #E3F3FD 0%, #F8F4EC 50%, #FCE5BE 100%)",
-          "bgNight": "linear-gradient(138deg, #1E344D 0%, #23283A 52%, #3B2D1E 100%)",
-          "auraDay": "rgba(252, 212, 134, 0.44)",
-          "auraNight": "rgba(116, 198, 248, 0.25)",
+          "bgDay": "linear-gradient(132deg, #C3E1F7 0%, #D4E9F6 33%, #F3E9D8 55%, #F6D59B 100%)",
+          "bgNight": "linear-gradient(132deg, #193B5C 0%, #1D314B 36%, #2C2938 56%, #4C351D 100%)",
+          "auraDay": "rgba(116, 196, 246, 0.36)",
+          "auraNight": "rgba(116, 198, 248, 0.28)",
           "rewardName": "暖木午后",
           "rewardSwatch": "linear-gradient(135deg, #F0E6D5 0%, #8F643E 100%)",
           "rewardReqPlat": 12
@@ -66,8 +66,8 @@
       },
       "5": {
           "numStr": "05",
-          "shortName": "孤 照",
-          "title": "卷五 · 孤照",
+          "shortName": "夕 照",
+          "title": "第五卷 · 夕照",
           "bgDay": "linear-gradient(142deg, #FFF5E6 0%, #F7DBB7 54%, #EDD3BE 100%)",
           "bgNight": "linear-gradient(142deg, #3D281F 0%, #232234 64%, #1A1E2E 100%)",
           "auraDay": "rgba(250, 184, 112, 0.44)",
@@ -78,12 +78,12 @@
       },
       "6": {
           "numStr": "06",
-          "shortName": "澄 明",
-          "title": "卷六 · 澄明",
-          "bgDay": "linear-gradient(138deg, #EAF6FF 0%, #FAF3E2 48%, #F9DFAC 100%)",
-          "bgNight": "linear-gradient(138deg, #21344D 0%, #25283B 50%, #3E301B 100%)",
-          "auraDay": "rgba(255, 214, 120, 0.50)",
-          "auraNight": "rgba(246, 198, 92, 0.28)",
+          "shortName": "终 幕",
+          "title": "第六卷 · 终幕",
+          "bgDay": "linear-gradient(180deg, #CFD9EC 0%, #E6E2DC 48%, #EED5A4 100%)",
+          "bgNight": "linear-gradient(180deg, #1B2844 0%, #24263C 52%, #3E2F1B 100%)",
+          "auraDay": "rgba(246, 204, 118, 0.46)",
+          "auraNight": "rgba(246, 198, 92, 0.30)",
           "rewardName": "暮色微光",
           "rewardSwatch": "linear-gradient(135deg, #101520 0%, #E5A435 100%)",
           "rewardReqPlat": 12
@@ -94,7 +94,7 @@
     {
       id: 1, code: "1-1", chapter: 1, slot: 1,
       hint: "先把太阳灯向右推一格融化寒冰墙，再把木箱推进终点凹槽。",
-      optimalSteps: 9,
+      optimalSteps: 9, optimalPath: "RRLDLDRRR",
       map: [
         "#######",
         "#P.L..#",
@@ -118,7 +118,7 @@
     {
       id: 3, code: "1-3", chapter: 1, slot: 3,
       hint: "太阳在头顶，人走开影子就没了——先把木箱推到太阳正下方当遮阳伞。",
-      optimalSteps: 6,
+      optimalSteps: 6, optimalPath: "DRRRRU",
       map: [
         "#####S##",
         "#.B....#",
@@ -155,7 +155,7 @@
     {
       id: 6, code: "1-6", chapter: 1, slot: 6,
       hint: "参考思路：冰墙结冰 → 自身成荫 → 冰墙融水 → 自身成荫 → … → 推雪箱。",
-      optimalSteps: 16,
+      optimalSteps: 16, optimalPath: "DLLUURDRRULDDLLR",
       map: [
         "######",
         "#.XB.#",
@@ -243,26 +243,26 @@
       ]
     },
     {
-      id: 7, code: "2-1", chapter: 2, slot: 1,
+      id: 8, code: "2-1", chapter: 2, slot: 1,
       hint: "暖珀箱见光凝实、入影归虚：走入光束让它虚化，穿身绕到背后推出终点。",
-      optimalSteps: 19, optimalPath: "RULURDDRULURDDRULUR",
-      map: [
-        "#######",
-        "#.L...#",
-        "#.....#",
-        "#PF..X#",
-        "#######"
-      ]
-    },
-    {
-      id: 8, code: "2-2", chapter: 2, slot: 2,
-      hint: "参考思路：虚化穿身 → 推折光镜 → 琥珀归虚 → 影开珀门 → … → 镜子双位折光。",
       optimalSteps: 6, optimalPath: "DRRRRL",
       map: [
         "#######",
         "#PIII.#",
         "S..XF.#",
         "#.III.#",
+        "#######"
+      ]
+    },
+    {
+      id: 7, code: "2-2", chapter: 2, slot: 2,
+      hint: "参考思路：虚化穿身 → 推折光镜 → 琥珀归虚 → 影开珀门 → … → 镜子双位折光。",
+      optimalSteps: 19, optimalPath: "RULURDDRULURDDRULUR",
+      map: [
+        "#######",
+        "#.L...#",
+        "#.....#",
+        "#PF..X#",
         "#######"
       ]
     },
@@ -343,7 +343,7 @@
     {
       id: 21, code: "2-9", chapter: 2, slot: 9,
       hint: "参考思路：推提灯 → 推折光镜 → 推暖珀 → 暖珀归虚 → … → 跨光接力。",
-      optimalSteps: 33,
+      optimalSteps: 33, optimalPath: "DRDDLULLDRULLUURRRDLDLLRDRUURRDDL",
       map: [
         "#######",
         "#.B.PX#",
@@ -398,7 +398,7 @@
     {
       id: 25, code: "3-1", chapter: 3, slot: 1,
       hint: "参考思路：暖珀归虚 → 自身成荫 → 暖珀凝实 → 自身成荫 → … → 空手点睛。",
-      optimalSteps: 8,
+      optimalSteps: 8, optimalPath: "RRUULLRR",
       map: [
         "######",
         "S.C.X#",
@@ -410,7 +410,7 @@
     {
       id: 26, code: "3-2", chapter: 3, slot: 2,
       hint: "参考思路：推暖珀 → 暖珀归虚 → 推雪箱 → 暖珀凝实 → … → 空手点睛。",
-      optimalSteps: 17,
+      optimalSteps: 17, optimalPath: "RUULDULLRDDRURULD",
       map: [
         "###S##",
         "#.XF.S",
@@ -422,7 +422,7 @@
     {
       id: 27, code: "3-3", chapter: 3, slot: 3,
       hint: "参考思路：暖珀归虚 → 自身成荫 → 虚化穿身 → 暖珀凝实 → … → 空手点睛。",
-      optimalSteps: 18,
+      optimalSteps: 18, optimalPath: "DDLLLRLURURRDDLUUR",
       map: [
         "######",
         "#..XPS",
@@ -434,7 +434,7 @@
     {
       id: 28, code: "3-4", chapter: 3, slot: 4,
       hint: "参考思路：推提灯 → 暖珀凝实 → 雪箱凝结 → 连锁相变 → … → 跨光接力。",
-      optimalSteps: 23,
+      optimalSteps: 23, optimalPath: "RRRULLULLRLDDRUURDRUDRU",
       map: [
         "#######",
         "#.X.X.#",
@@ -447,7 +447,7 @@
     {
       id: 29, code: "3-5", chapter: 3, slot: 5,
       hint: "参考思路：虚化穿身 → 推雪箱 → 雪箱化水 → 推折光镜 → … → 空手点睛。",
-      optimalSteps: 23,
+      optimalSteps: 23, optimalPath: "LLDDRUUDDLUDRRULLUURDDR",
       map: [
         "#######",
         "#..X..#",
@@ -460,7 +460,7 @@
     {
       id: 30, code: "3-6", chapter: 3, slot: 6,
       hint: "参考思路：虚化穿身 → 推提灯 → 雪箱凝结 → 暖珀凝实 → … → 跨光接力。",
-      optimalSteps: 24,
+      optimalSteps: 24, optimalPath: "RRRULLULDRURDDRRLULDULLD",
       map: [
         "#######",
         "#....##",
@@ -549,7 +549,7 @@
       ]
     },
     {
-      id: 901, code: "重-1", chapter: 4, slot: 1,
+      id: 901, code: "4-1", chapter: 4, slot: 1,
       hint: "参考思路：琥珀归虚 → 自身成荫 → 影开珀门 → 琥珀凝实 → … → 占格压制。",
       optimalSteps: 20, optimalPath: "UURRRDLLULLDDRUULRRR",
       map: [
@@ -561,7 +561,7 @@
       ]
     },
     {
-      id: 902, code: "重-2", chapter: 4, slot: 2,
+      id: 902, code: "4-2", chapter: 4, slot: 2,
       hint: "参考思路：推暖珀 → 影开珀门 → 推暖珀 → 暖珀归虚 → … → 跨光接力。",
       optimalSteps: 21, optimalPath: "DLDLUULLDRRURRDLULRDL",
       map: [
@@ -573,9 +573,9 @@
       ]
     },
     {
-      id: 903, code: "重-3", chapter: 4, slot: 3,
+      id: 903, code: "4-3", chapter: 4, slot: 3,
       hint: "参考思路：琥珀凝实 → 自身成荫 → 推雪箱 → 雪箱化水 → … → 占格压制。",
-      optimalSteps: 14,
+      optimalSteps: 14, optimalPath: "DRRUULLDRRURLL",
       map: [
         "#######",
         "#XV...S",
@@ -585,9 +585,9 @@
       ]
     },
     {
-      id: 904, code: "重-4", chapter: 4, slot: 4,
+      id: 904, code: "4-4", chapter: 4, slot: 4,
       hint: "参考思路：暖珀归虚 → 自身成荫 → 虚化穿身 → 暖珀凝实 → … → 冰墙结冰。",
-      optimalSteps: 18,
+      optimalSteps: 18, optimalPath: "LLDLLURURDDLLRRRLL",
       map: [
         "#######",
         "##....#",
@@ -599,7 +599,7 @@
     {
       id: 41, code: "4-5", chapter: 4, slot: 5,
       hint: "参考思路：推雪箱 → 雪箱化水 → 琥珀归虚 → 自身成荫 → … → 推雪箱。",
-      optimalSteps: 17,
+      optimalSteps: 17, optimalPath: "RULLDLLURDRURLDLU",
       map: [
         "###S###",
         "##XX.##",
