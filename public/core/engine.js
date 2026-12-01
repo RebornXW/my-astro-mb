@@ -307,8 +307,8 @@
     return steps;
   }
 
-  function checkDeadlock(staticMap, dyn, maxMs = 6) {
-    const res = solveFromState(staticMap, dyn, 7000, maxMs);
+  function checkDeadlock(staticMap, dyn, maxMs = 10, maxStates = 10000) {
+    const res = solveFromState(staticMap, dyn, maxStates, maxMs);
     return !res.solved && !res.timedOut;
   }
 
@@ -572,6 +572,138 @@
       ? `极简开局：先${fmt(keyActs[0])}，再${fmt(keyActs[1])}`
       : `极简开局：${fmt(keyActs[0])}`;
     return { totalOptimalSteps: moves.length, actions: keyActs, summary };
+  }
+
+  // 提取单个完整战术节点（合并同物体同向连推；过滤纯走位途中的瞬时遮光闪烁，彻底杜绝错误箭头）
+  function extractOpticalGuideNode(staticMap, curDyn, path) {
+    if (!path || !path.length) return null;
+    let d = cloneDyn(curDyn);
+    let lit = computeLighting(staticMap, d, false).lit;
+    const walkCoords = [{ r: d.player.r, c: d.player.c }];
+
+    for (let i = 0; i < path.length; i++) {
+      const mv = path[i];
+      const preP = { r: d.player.r, c: d.player.c };
+      const r = stepState(staticMap, d, lit, mv.dr, mv.dc, mv.dir);
+      if (!r) return null;
+
+      if (r.pushed) {
+        const entityId = r.pushedId;
+        const entityKind = r.pushedKind;
+        const fromCell = { r: preP.r + mv.dr, c: preP.c + mv.dc };
+        let toCell = { r: fromCell.r + mv.dr, c: fromCell.c + mv.dc };
+        let pushCount = 1;
+        let endIdx = i;
+        let cd = r.dyn, cl = r.lit;
+
+        // 合并紧邻的同物体、同方向连续推动
+        for (let j = i + 1; j < path.length; j++) {
+          const mv2 = path[j];
+          if (mv2.dr !== mv.dr || mv2.dc !== mv.dc) break;
+          const r2 = stepState(staticMap, cd, cl, mv2.dr, mv2.dc, mv2.dir);
+          if (!r2 || !r2.pushed || r2.pushedId !== entityId) break;
+          toCell = { r: toCell.r + mv.dr, c: toCell.c + mv.dc };
+          pushCount++;
+          endIdx = j;
+          cd = r2.dyn;
+          cl = r2.lit;
+        }
+
+        return {
+          status: "ok",
+          type: "push",
+          entityId,
+          entityKind,
+          entityName: KIND_LABEL[entityKind] || entityKind,
+          fromCell,
+          toCell,
+          stanceCell: { r: preP.r, c: preP.c },
+          move: mv,
+          pushCount,
+          walkCoords,
+          walkSteps: path.slice(0, i),
+          nodeSteps: path.slice(0, endIdx + 1),
+          remainingSteps: path.length
+        };
+      }
+
+      walkCoords.push({ r: r.dyn.player.r, c: r.dyn.player.c });
+      if (isWon(staticMap, r.dyn, r.lit)) {
+        return {
+          status: "ok",
+          type: "win",
+          entityId: null,
+          entityKind: null,
+          entityName: "",
+          fromCell: { r: curDyn.player.r, c: curDyn.player.c },
+          toCell: { r: r.dyn.player.r, c: r.dyn.player.c },
+          stanceCell: { r: r.dyn.player.r, c: r.dyn.player.c },
+          move: mv,
+          pushCount: 0,
+          walkCoords,
+          walkSteps: path.slice(0, i + 1),
+          nodeSteps: path.slice(0, i + 1),
+          remainingSteps: path.length
+        };
+      }
+
+      d = r.dyn;
+      lit = r.lit;
+    }
+    return null;
+  }
+
+  function computeOpticalGuide(staticMap, initDyn, curDyn, optimalPathStr = "", maxStates = 25000, maxMs = 180) {
+    if (!staticMap || !curDyn) return { status: "error" };
+    const initLit = computeLighting(staticMap, curDyn, false).lit;
+    if (isWon(staticMap, curDyn, initLit)) return { status: "won" };
+
+    // 1) 优先 0ms 锁死官方最优路径（避免多解左右互搏，零卡顿）
+    const prePath = matchPrecomputedSuffix(staticMap, initDyn, curDyn, optimalPathStr);
+    if (prePath && prePath.length > 0) {
+      const node = extractOpticalGuideNode(staticMap, curDyn, prePath);
+      if (node) {
+        node.fromPrecomputed = true;
+        return node;
+      }
+    }
+
+    // 2) 轻微偏离主线时，跑轻量有界 BFS 无缝续接
+    const res = solveFromState(staticMap, curDyn, maxStates, maxMs);
+    if (res.solved && res.path.length > 0) {
+      const node = extractOpticalGuideNode(staticMap, curDyn, res.path);
+      if (node) {
+        node.fromPrecomputed = false;
+        return node;
+      }
+    }
+    if (res.timedOut) {
+      return { status: "timeout", hasPrecomputed: Boolean(optimalPathStr) };
+    }
+    return { status: "deadlock" };
+  }
+
+  // 计算最优解通关瞬间的完整棋盘状态（供「终局透视」0ms 直出）
+  function computeOptimalFinalState(staticMap, initDyn, optimalPathStr = "") {
+    if (!staticMap || !initDyn) return null;
+    let moves = decodePathString(optimalPathStr);
+    if (!moves.length) {
+      const res = solveFromState(staticMap, initDyn, 60000, 420);
+      if (!res.solved) return null;
+      moves = res.path;
+    }
+    let d = cloneDyn(initDyn);
+    let lit = computeLighting(staticMap, d, false).lit;
+    for (let i = 0; i < moves.length; i++) {
+      const mv = moves[i];
+      const r = stepState(staticMap, d, lit, mv.dr, mv.dc, mv.dir);
+      if (!r) return null;
+      d = r.dyn;
+      lit = r.lit;
+    }
+    if (!isWon(staticMap, d, lit)) return null;
+    const finalLight = computeLighting(staticMap, d, true);
+    return { dyn: d, light: finalLight, steps: moves.length };
   }
 
   function evaluateClear(steps, opt) {
@@ -1709,7 +1841,7 @@
     SPOT_DIRS, TARGET_BOXES, DYNAMIC_KINDS, DIRS4,
     parseMap, cloneDyn, isEntitySuppressed, isEntitySolid, isTerrainSuppressed,
     solidEntityAt, computeLighting, isCellBlocked, stepState, countLockedGoals, isWon, encodeState,
-    solveFromState, getOptimalSteps, checkDeadlock, findNextBestMoveEx, findNextBestMove, encodePathString, decodePathString, matchPrecomputedSuffix, findSmartHint, findLastSolvableHistoryIndex, getOptimalOpeningInfo, evaluateClear,
+    solveFromState, getOptimalSteps, checkDeadlock, findNextBestMoveEx, findNextBestMove, encodePathString, decodePathString, matchPrecomputedSuffix, findSmartHint, findLastSolvableHistoryIndex, getOptimalOpeningInfo, computeOpticalGuide, computeOptimalFinalState, evaluateClear,
     simulateGreedyPlayer, solveWithoutSuppression, evaluateElegance, solveBFS
   };
 });

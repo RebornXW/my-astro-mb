@@ -377,28 +377,68 @@
       color: #F4C462;
     }
 
-    .ghost-preview-pill {
+    .endgame-pill {
       position: absolute;
       top: max(68px, calc(env(safe-area-inset-top) + 54px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 64;
-      background: linear-gradient(135deg, rgba(44, 56, 78, 0.92), rgba(32, 42, 62, 0.92));
-      color: #E8F6FF;
-      border: 1px solid rgba(118, 202, 250, 0.55);
+      background: linear-gradient(135deg, rgba(28, 46, 70, 0.92), rgba(20, 34, 54, 0.94));
+      color: #E8F7FF;
+      border: 1px solid rgba(116, 206, 252, 0.62);
       font-size: 11.5px;
       font-weight: 700;
-      padding: 6px 14px;
+      padding: 6px 15px;
       border-radius: 999px;
-      box-shadow: 0 8px 22px rgba(24, 34, 54, 0.25);
+      box-shadow: 0 8px 24px rgba(20, 40, 68, 0.28);
       display: none;
       align-items: center;
       gap: 6px;
       cursor: pointer;
       white-space: nowrap;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
-    .ghost-preview-pill.show { display: inline-flex; }
+    .endgame-pill.show { display: inline-flex; }
+
+    .guide-pill {
+      position: absolute;
+      top: max(68px, calc(env(safe-area-inset-top) + 54px));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 63;
+      background: var(--glass-strong);
+      color: var(--ink);
+      border: 1px solid rgba(229, 164, 53, 0.45);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      display: none;
+      align-items: center;
+      gap: 7px;
+      cursor: pointer;
+      white-space: nowrap;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .guide-pill.show { display: inline-flex; }
+    .guide-pill-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #E5A435;
+      box-shadow: 0 0 0 3px rgba(229, 164, 53, 0.24);
+      flex-shrink: 0;
+    }
+    .guide-pill-close {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      padding-left: 5px;
+      border-left: 1px solid var(--card-border);
+    }
 
     .hint-toast {
       position: absolute;
@@ -433,23 +473,23 @@
       position: absolute;
       left: 16px;
       bottom: max(76px, calc(env(safe-area-inset-bottom) + 68px));
-      width: min(280px, calc(100% - 32px));
+      width: min(252px, calc(100% - 32px));
       z-index: 32;
       background: var(--glass-strong);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
       border: 1px solid var(--glass-border);
       border-radius: 18px;
-      padding: 14px;
+      padding: 13px 14px 11px;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 0;
       opacity: 0;
       visibility: hidden;
-      transform: translateY(8px) scale(0.96);
+      transform: translateY(8px) scale(0.97);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+      transition: opacity 0.18s ease, transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.18s ease;
     }
 
     .hint-popover.open {
@@ -463,82 +503,267 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 12.5px;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--card-border);
+    }
+
+    .hint-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .hint-head-label {
+      font-size: 12px;
       font-weight: 800;
-    }
-
-    .hint-pop-title { display: inline-flex; align-items: center; gap: 6px; }
-    .hint-status-box {
-      font-size: 11.5px;
-      font-weight: 700;
-      line-height: 1.45;
-      padding: 8px 10px;
-      border-radius: 12px;
-      border: 1px solid var(--card-border);
-      background: rgba(140, 144, 156, 0.08);
-      color: var(--ink-soft);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .hint-status-box.deadlock {
-      background: rgba(217, 91, 82, 0.12);
-      border-color: rgba(217, 91, 82, 0.42);
-      color: var(--danger);
-    }
-    .hint-status-box.ok {
-      background: rgba(71, 161, 123, 0.12);
-      border-color: rgba(71, 161, 123, 0.36);
-      color: #2B7A5A;
-    }
-    body.theme-night .hint-status-box.ok { color: #8DE0BC; }
-    .hint-status-box.over {
-      background: rgba(229, 164, 53, 0.14);
-      border-color: rgba(229, 164, 53, 0.42);
-      color: #9C6210;
-    }
-    body.theme-night .hint-status-box.over { color: #FFD98A; }
-
-    .hint-pop-text { font-size: 12px; color: var(--ink-soft); line-height: 1.5; }
-    .hint-pop-actions { display: flex; flex-direction: column; gap: 7px; }
-    .hint-pop-row { display: flex; gap: 7px; }
-
-    .mini-pill-btn {
-      flex: 1;
-      border: 1px solid var(--card-border);
-      background: var(--gold-soft);
+      letter-spacing: 0.6px;
       color: var(--ink);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 8px 10px;
-      border-radius: 11px;
-      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .starlight-constellation {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .starlight-glyph {
+      width: 13px;
+      height: 13px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      transition: transform 0.12s ease, filter 0.12s ease;
+      color: var(--ink-muted);
+      transition: transform 0.16s ease, opacity 0.16s ease, filter 0.16s ease;
     }
-    .mini-pill-btn:active { transform: scale(0.97); }
-    .mini-pill-btn.secondary { background: rgba(140, 144, 156, 0.09); }
-    .mini-pill-btn.plat-btn {
-      background: linear-gradient(135deg, rgba(108, 184, 246, 0.22), rgba(229, 164, 53, 0.16));
-      border-color: rgba(94, 178, 242, 0.48);
+
+    .starlight-glyph.on {
+      color: #E5A435;
+      filter: drop-shadow(0 0 3px rgba(229, 164, 53, 0.42));
     }
-    .mini-pill-btn.danger-btn {
-      background: rgba(217, 91, 82, 0.14);
-      border-color: rgba(217, 91, 82, 0.45);
+
+    @keyframes starGlyphSpend {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(0.76); opacity: 0.38; }
+    }
+
+    .starlight-glyph.spend {
+      animation: starGlyphSpend 0.95s ease-in-out infinite;
+    }
+
+    .starlight-num {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      margin-left: 1px;
+    }
+
+    .hint-pop-close {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 13px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: color 0.14s ease, background 0.14s ease;
+    }
+
+    .hint-pop-close:hover { color: var(--ink); background: rgba(128, 134, 148, 0.12); }
+
+    .hint-alert-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 11px;
+      font-weight: 700;
       color: var(--danger);
-      padding: 6px 10px;
     }
-    .hint-cost-tag {
-      font-size: 10px;
+
+    .hint-alert-bar.show { display: flex; }
+    .hint-alert-bar.warn { color: #A66A12; }
+    body.theme-night .hint-alert-bar.warn { color: #F5C86A; }
+
+    .hint-inline-link {
+      border: none;
+      background: transparent;
+      color: inherit;
+      font-size: 11px;
       font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 999px;
-      background: rgba(44, 48, 58, 0.12);
+      padding: 2px 0;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
-    body.theme-night .hint-cost-tag { background: rgba(255, 255, 255, 0.14); }
+
+    .hint-pop-note {
+      display: none;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--card-border);
+      font-size: 11px;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .hint-menu-list {
+      display: flex;
+      flex-direction: column;
+      padding: 4px 0;
+    }
+
+    .hint-menu-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--ink);
+      padding: 9px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+
+    .hint-menu-row + .hint-menu-row {
+      border-top: 1px solid rgba(156, 146, 132, 0.14);
+      border-top-left-radius: 0;
+      border-top-right-radius: 0;
+    }
+
+    body.theme-night .hint-menu-row + .hint-menu-row {
+      border-top-color: rgba(120, 144, 188, 0.14);
+    }
+
+    .hint-menu-row:hover {
+      background: rgba(140, 144, 156, 0.08);
+    }
+
+    .hint-menu-row:active {
+      transform: scale(0.985);
+    }
+
+    .hint-row-main {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .hint-row-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: rgba(140, 144, 156, 0.09);
+      color: var(--ink-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.14s ease, color 0.14s ease;
+    }
+
+    .hint-menu-row:hover .hint-row-ico,
+    .hint-menu-row.is-active .hint-row-ico {
+      background: rgba(229, 164, 53, 0.15);
+      color: #B47412;
+    }
+
+    body.theme-night .hint-menu-row:hover .hint-row-ico,
+    body.theme-night .hint-menu-row.is-active .hint-row-ico {
+      background: rgba(244, 194, 82, 0.18);
+      color: #F4C45A;
+    }
+
+    .hint-menu-row.is-unlocked .hint-row-ico {
+      background: rgba(71, 161, 123, 0.14);
+      color: var(--jade);
+    }
+
+    .hint-row-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+    }
+
+    .hint-row-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.2px;
+    }
+
+    .hint-row-sub {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hint-row-cost {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .hint-row-cost.active { color: #B47412; }
+    body.theme-night .hint-row-cost.active { color: #F4C45A; }
+    .hint-row-cost.free { color: var(--jade); }
+    .hint-row-cost.shortage { color: var(--danger); opacity: 0.85; }
+
+    .hint-pop-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--card-border);
+      font-size: 10px;
+      color: var(--ink-muted);
+    }
+
+    .hint-ad-link {
+      border: none;
+      background: transparent;
+      color: var(--ink-soft);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 4px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      transition: color 0.14s ease, background 0.14s ease;
+    }
+
+    .hint-ad-link:hover { color: var(--ink); background: rgba(140, 144, 156, 0.10); }
+    .hint-ad-link.emphasis { color: #B47412; }
+    body.theme-night .hint-ad-link.emphasis { color: #F4C45A; }
 
     .hud-bottom {
       position: absolute;
@@ -588,23 +813,46 @@
       animation: deadlockPulse 1.4s ease-in-out infinite;
     }
 
-    .hint-badge {
+    .hint-star-tag {
       position: absolute;
-      top: -3px;
-      right: -3px;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 4px;
+      top: -4px;
+      right: -5px;
+      height: 17px;
+      padding: 0 5px 0 4px;
       border-radius: 999px;
-      background: var(--gold);
-      color: #261C0B;
-      font-size: 10px;
+      background: #2C303A;
+      color: #F4C96A;
+      border: 1.5px solid rgba(255, 253, 249, 0.94);
+      font-size: 9.5px;
       font-weight: 800;
-      display: flex;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      gap: 2px;
+      box-shadow: 0 2px 7px rgba(24, 28, 38, 0.20);
+      transition: transform 0.2s cubic-bezier(0.22, 1.35, 0.36, 1), opacity 0.2s ease, background 0.2s ease;
     }
+    body.theme-night .hint-star-tag {
+      background: #1B2436;
+      color: #F4C860;
+      border-color: rgba(132, 158, 204, 0.44);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+    .hint-star-tag.empty {
+      background: rgba(140, 144, 156, 0.72);
+      color: #FFFDF9;
+    }
+    body.theme-night .hint-star-tag.empty {
+      background: rgba(66, 78, 104, 0.85);
+      color: #A0AAC0;
+    }
+    @keyframes starTagPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.22); }
+      100% { transform: scale(1); }
+    }
+    .hint-star-tag.pop { animation: starTagPop 0.32s ease; }
 
     .dpad-wrap {
       display: flex;
@@ -619,9 +867,15 @@
       grid-template-columns: repeat(3, 44px);
       grid-template-rows: repeat(2, 44px);
       gap: 6px;
+      transition: opacity 0.16s ease, transform 0.16s ease;
     }
 
     .dpad.open { display: grid; }
+    body.hint-open .dpad {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+    }
 
     .dpad-btn {
       border-radius: 14px;
@@ -815,8 +1069,8 @@
     }
 
     @keyframes albumLightDrift {
-      0%, 100% { transform: translate(-8%, -6%) scale(1); opacity: 0.56; }
-      50% { transform: translate(10%, 8%) scale(1.14); opacity: 0.86; }
+      0%, 100% { transform: translate(-6%, -5%) scale(1); opacity: 0.52; }
+      50% { transform: translate(8%, 6%) scale(1.1); opacity: 0.82; }
     }
 
     @keyframes dialOrbitSpin {
@@ -824,8 +1078,13 @@
       100% { transform: rotate(360deg); }
     }
 
+    @keyframes dialOrbitSpinRev {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+
     @keyframes dialCoreBreathe {
-      0%, 100% { transform: scale(0.95); opacity: 0.86; }
+      0%, 100% { transform: scale(0.95); opacity: 0.88; }
       50% { transform: scale(1.05); opacity: 1; }
     }
 
@@ -834,41 +1093,146 @@
       50% { box-shadow: 0 0 0 3.5px rgba(232, 166, 56, 0.18), 0 8px 20px rgba(232, 166, 56, 0.24); }
     }
 
+    @keyframes albumBorderOrbit {
+      0% { transform: translate(-50%, -50%) rotate(0deg); }
+      100% { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+
+    @keyframes albumSilkSweep {
+      0%, 66% { transform: translateX(-140%) skewX(-24deg); opacity: 0; }
+      74% { opacity: 0.85; }
+      92% { opacity: 0.65; }
+      100% { transform: translateX(260%) skewX(-24deg); opacity: 0; }
+    }
+
+    @keyframes albumMoteDrift {
+      0%, 100% { transform: translateY(0px) scale(0.85); opacity: 0.24; }
+      50% { transform: translateY(-7px) scale(1.12); opacity: 0.82; }
+    }
+
+    @keyframes dialRippleOut {
+      0% { transform: translate(-50%, -50%) scale(0.45); opacity: 0.72; }
+      100% { transform: translate(-50%, -50%) scale(1.85); opacity: 0; }
+    }
+
     .chap-album-card {
       position: relative;
       overflow: hidden;
       border-radius: 22px;
-      padding: 13px 15px 12px;
+      padding: 13px 15px 11px;
       border: 1px solid rgba(255, 255, 255, 0.78);
-      box-shadow: 0 12px 30px rgba(44, 52, 68, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      box-shadow: 0 12px 30px rgba(44, 52, 68, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.86);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 4px;
+      isolation: isolate;
       transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
     }
 
+    /* 柔和环境光晕层 */
     .chap-album-card::before {
       content: "";
       position: absolute;
-      inset: -35% -25%;
-      background: radial-gradient(circle at 28% 24%, var(--album-aura, rgba(255, 232, 168, 0.55)) 0%, rgba(255, 255, 255, 0) 56%);
+      inset: -32% -22%;
+      background: radial-gradient(circle at 26% 22%, var(--album-aura, rgba(255, 232, 168, 0.45)) 0%, rgba(255, 255, 255, 0) 56%);
       pointer-events: none;
-      animation: albumLightDrift 9.5s ease-in-out infinite;
+      z-index: 0;
+      animation: albumLightDrift 10s ease-in-out infinite;
     }
 
+    /* 建筑斜射柔羽日光带（极克制层次） */
     .chap-album-card::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0) 44%, rgba(255, 255, 255, 0.14) 100%);
+      background:
+        linear-gradient(124deg,
+          rgba(255, 255, 255, 0.32) 0%,
+          rgba(255, 255, 255, 0.06) 24%,
+          rgba(255, 255, 255, 0) 36%,
+          rgba(255, 255, 255, 0.14) 48%,
+          rgba(255, 255, 255, 0) 60%,
+          rgba(255, 255, 255, 0.08) 76%,
+          rgba(255, 255, 255, 0) 100%
+        );
       pointer-events: none;
+      z-index: 1;
     }
 
-    .chap-album-card > * { position: relative; z-index: 1; }
+    .chap-album-card > * { position: relative; z-index: 3; }
 
+    /* 建筑微肌理层（矿物微噪点 + 每卷定制光影切面） */
+    .album-bg-art {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+      border-radius: inherit;
+    }
+
+    .album-bg-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .album-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.032;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+      background-size: 120px 120px;
+    }
+
+    body.theme-night .album-grain {
+      opacity: 0.045;
+      mix-blend-mode: screen;
+    }
+
+    /* 二阶：全金星通关升级（暖金晨光 + 1.2px 香槟金边） */
+    .chap-album-card.gold-complete {
+      border: 1.2px solid rgba(226, 166, 54, 0.72);
+      box-shadow:
+        0 14px 32px rgba(212, 152, 42, 0.16),
+        inset 0 1px 0 rgba(255, 252, 236, 0.94),
+        inset 0 0 22px rgba(255, 224, 136, 0.22);
+    }
+
+    .album-gold-wash {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 14% 8%, rgba(255, 232, 158, 0.44) 0%, rgba(255, 232, 158, 0) 58%),
+        linear-gradient(128deg, rgba(255, 240, 190, 0.22) 0%, rgba(255, 240, 190, 0) 46%, rgba(242, 188, 72, 0.10) 100%);
+    }
+
+    body.theme-night .chap-album-card.gold-complete {
+      border-color: rgba(244, 192, 78, 0.56);
+      box-shadow:
+        0 16px 36px rgba(0, 0, 0, 0.44),
+        0 0 22px rgba(240, 184, 68, 0.14),
+        inset 0 1px 0 rgba(255, 232, 168, 0.16);
+    }
+
+    body.theme-night .album-gold-wash {
+      background:
+        radial-gradient(ellipse at 16% 10%, rgba(248, 200, 92, 0.20) 0%, rgba(248, 200, 92, 0) 60%),
+        linear-gradient(128deg, rgba(248, 200, 92, 0.10) 0%, rgba(248, 200, 92, 0) 50%);
+    }
+
+    /* 三阶：全蓝星圆满彩蛋（1.5px 冰蓝×香槟金巡游流光边 + 6.5s 丝绸斜扫 + 微光星尘） */
     .chap-album-card.perfected {
-      border-color: rgba(94, 188, 246, 0.76);
-      box-shadow: 0 14px 34px rgba(72, 168, 236, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      border-color: rgba(112, 196, 246, 0.45);
+      box-shadow:
+        0 16px 38px rgba(72, 168, 236, 0.20),
+        0 4px 14px rgba(229, 168, 56, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.94);
     }
 
     body.theme-night .chap-album-card {
@@ -877,10 +1241,104 @@
     }
 
     body.theme-night .chap-album-card::after {
-      background: linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 50%);
+      background:
+        linear-gradient(124deg,
+          rgba(255, 255, 255, 0.09) 0%,
+          rgba(255, 255, 255, 0) 32%,
+          rgba(255, 255, 255, 0.06) 50%,
+          rgba(255, 255, 255, 0) 66%
+        );
     }
 
-    body.theme-night .chap-album-card.perfected { border-color: rgba(112, 202, 252, 0.58); }
+    body.theme-night .chap-album-card.perfected {
+      border-color: rgba(112, 202, 252, 0.42);
+      box-shadow:
+        0 16px 40px rgba(0, 0, 0, 0.48),
+        0 0 26px rgba(82, 184, 246, 0.18),
+        inset 0 1px 0 rgba(204, 236, 255, 0.14);
+    }
+
+    .album-flow-border {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1.5px;
+      pointer-events: none;
+      z-index: 4;
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      overflow: hidden;
+    }
+
+    .album-flow-border::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 175%;
+      aspect-ratio: 1 / 1;
+      background: conic-gradient(
+        from 0deg,
+        rgba(86, 188, 248, 0.06) 0deg,
+        rgba(120, 212, 255, 0.92) 48deg,
+        rgba(255, 246, 214, 0.98) 76deg,
+        rgba(238, 178, 62, 0.82) 104deg,
+        rgba(86, 188, 248, 0.06) 158deg,
+        rgba(86, 188, 248, 0.04) 205deg,
+        rgba(104, 202, 252, 0.86) 256deg,
+        rgba(255, 234, 168, 0.78) 292deg,
+        rgba(86, 188, 248, 0.06) 345deg,
+        rgba(86, 188, 248, 0.06) 360deg
+      );
+      animation: albumBorderOrbit 7.6s linear infinite;
+    }
+
+    .album-silk-sweep {
+      position: absolute;
+      inset: -12% 0;
+      width: 44%;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(176, 232, 255, 0.16) 34%,
+        rgba(255, 252, 240, 0.42) 52%,
+        rgba(255, 228, 152, 0.16) 70%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: albumSilkSweep 6.5s ease-in-out infinite;
+    }
+
+    body.theme-night .album-silk-sweep {
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(116, 206, 255, 0.12) 34%,
+        rgba(220, 244, 255, 0.24) 52%,
+        rgba(248, 202, 92, 0.12) 70%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    }
+
+    .album-motes {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .album-mote {
+      position: absolute;
+      color: rgba(124, 208, 252, 0.88);
+      animation: albumMoteDrift 4.6s ease-in-out infinite;
+    }
+
+    .album-mote.warm {
+      color: rgba(242, 188, 72, 0.86);
+    }
 
     .chap-nav-row {
       display: flex;
@@ -919,11 +1377,10 @@
     }
 
     .chap-idx-num {
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 800;
-      letter-spacing: 1px;
-      color: var(--ink-muted);
-      font-variant-numeric: tabular-nums;
+      letter-spacing: 1.4px;
+      color: var(--ink-soft);
     }
 
     .chap-name-big {
@@ -934,22 +1391,16 @@
     }
 
     .dial-stage-center {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 2px 0 0;
-    }
-
-    .dial-gap-hint {
-      font-size: 10px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      letter-spacing: 0.3px;
+      padding: 3px 0 2px;
     }
 
     .dial-svg-wrap {
+      position: relative;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -958,24 +1409,50 @@
     }
 
     .dial-svg-wrap:hover { transform: scale(1.04); }
-    .dial-svg-wrap:active { transform: scale(0.97); }
-    .dial-svg-wrap.gap-active svg { filter: drop-shadow(0 0 10px rgba(72, 174, 238, 0.42)); }
+    .dial-svg-wrap:active { transform: scale(0.96); }
+
+    .dial-ripple-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 1.4px solid rgba(94, 192, 248, 0.72);
+      box-shadow: 0 0 12px rgba(120, 212, 255, 0.36);
+      pointer-events: none;
+      animation: dialRippleOut 0.88s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .dial-ripple-ring.gold {
+      border-color: rgba(236, 178, 62, 0.72);
+      box-shadow: 0 0 12px rgba(242, 192, 82, 0.34);
+    }
 
     .dial-orbit-spin {
-      transform-origin: 54px 54px;
+      transform-origin: 56px 56px;
       animation: dialOrbitSpin 38s linear infinite;
     }
 
+    .dial-orbit-spin-outer {
+      transform-origin: 56px 56px;
+      animation: dialOrbitSpin 48s linear infinite;
+    }
+
+    .dial-orbit-spin-outer.rev {
+      animation: dialOrbitSpinRev 52s linear infinite;
+    }
+
     .dial-core-breathe {
-      transform-origin: 54px 54px;
+      transform-origin: 56px 56px;
       animation: dialCoreBreathe 4.2s ease-in-out infinite;
     }
 
     .chap-meta-bar {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: center;
+      gap: 10px;
       padding-top: 7px;
       margin-top: 2px;
       border-top: 1px solid rgba(156, 146, 132, 0.16);
@@ -988,64 +1465,48 @@
     .chap-counts {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
+      gap: 12px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
+    }
+
+    .chap-count-sep {
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: rgba(156, 146, 132, 0.42);
     }
 
     .chap-count-chip {
       display: inline-flex;
       align-items: center;
       gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .chap-count-chip.interactive { cursor: pointer; }
+    .chap-count-chip.interactive:hover { background: rgba(255, 255, 255, 0.48); }
+    body.theme-night .chap-count-chip.interactive:hover { background: rgba(255, 255, 255, 0.08); }
+
+    .chap-count-chip.filter-active {
+      background: rgba(82, 182, 242, 0.16);
+      border-color: rgba(82, 182, 242, 0.48);
+      color: #1F6E9E;
+    }
+
+    body.theme-night .chap-count-chip.filter-active {
+      background: rgba(82, 182, 242, 0.20);
+      border-color: rgba(112, 202, 252, 0.52);
+      color: #9EDBFF;
     }
 
     .chap-count-chip b { color: var(--ink); font-size: 11.5px; }
-
-    .chap-reward-mini {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px 2px 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.56);
-      border: 1px solid rgba(156, 146, 132, 0.20);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: var(--ink-soft);
-      max-width: 56%;
-    }
-
-    body.theme-night .chap-reward-mini {
-      background: rgba(18, 25, 38, 0.55);
-      border-color: rgba(132, 162, 210, 0.22);
-    }
-
-    .chap-reward-mini.unlocked {
-      background: linear-gradient(135deg, rgba(235, 249, 255, 0.88) 0%, rgba(255, 246, 220, 0.88) 100%);
-      border-color: rgba(84, 178, 238, 0.52);
-      color: #1F6896;
-    }
-
-    body.theme-night .chap-reward-mini.unlocked {
-      background: linear-gradient(135deg, rgba(30, 56, 84, 0.85) 0%, rgba(48, 44, 30, 0.82) 100%);
-      border-color: rgba(112, 202, 252, 0.52);
-      color: #A4DEFF;
-    }
-
-    .reward-dot {
-      width: 13px;
-      height: 13px;
-      border-radius: 50%;
-      border: 1.2px solid rgba(255, 255, 255, 0.9);
-      flex-shrink: 0;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.14);
-    }
-
-    .reward-mini-label {
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
 
     .brick-grid {
       display: grid;
@@ -1581,7 +2042,7 @@
     /* 外观换肤 */
     .skin-tabs {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(2, 1fr);
       gap: 4px;
       background: rgba(140, 144, 156, 0.14);
       padding: 3px;
@@ -1644,32 +2105,11 @@
       background: rgba(140, 144, 156, 0.10);
     }
 
-    .beam-preview-cvs {
-      width: 100%;
-      height: 52px;
-      border-radius: 10px;
-      border: 1px solid rgba(0, 0, 0, 0.08);
-      display: block;
-    }
-
     .skin-desc {
       font-size: 10px;
       color: var(--ink-muted);
       line-height: 1.3;
     }
-
-    .dyn-tag {
-      display: inline-block;
-      font-size: 9px;
-      font-weight: 800;
-      padding: 1px 5px;
-      border-radius: 999px;
-      background: rgba(94, 184, 244, 0.20);
-      color: #2170A3;
-      margin-left: 3px;
-      vertical-align: middle;
-    }
-    body.theme-night .dyn-tag { color: #9EDBFF; }
 
     .skin-name { font-size: 12.5px; font-weight: 800; }
 
@@ -1787,41 +2227,71 @@
 
       <!-- 浮动消息气泡 -->
       <div class="hint-toast" id="hintToast"></div>
-      <div class="ghost-preview-pill" id="ghostPreviewPill" title="点击立即退出推演预览">
-        <span>👻 推演预览中 · 点击退出</span>
+      <div class="endgame-pill" id="endgamePill" title="点击返回当前实操棋盘">
+        <span>✦ 终局透视（最优 <b id="endgameOptSteps">0</b> 步）· 点击返回</span>
+      </div>
+      <div class="guide-pill" id="guidePill" title="点击收起光路指引">
+        <span class="guide-pill-dot"></span>
+        <span id="guidePillText">光路指引中</span>
+        <span class="guide-pill-close">收起</span>
       </div>
 
-      <!-- 三层智能提示浮窗 -->
+      <!-- 极简星芒提示浮窗 -->
       <div class="hint-popover" id="hintPopover">
         <div class="hint-pop-head">
-          <span class="hint-pop-title">
-            <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>
-            光影智囊
-          </span>
-          <button class="close-btn" id="btnCloseHint" aria-label="关闭">✕</button>
-        </div>
-        <div class="hint-status-box" id="hintStatusBox">
-          <div id="hintStatusText">正在检测当前局势...</div>
-          <button class="mini-pill-btn danger-btn" id="btnRewindSafe" style="display:none;">↩ 免费退回最后可解步</button>
-        </div>
-        <div class="hint-pop-text" id="hintPopText"></div>
-        <div class="hint-pop-actions">
-          <div class="hint-pop-row">
-            <button class="mini-pill-btn" id="btnMacroHint">
-              <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
-              关键一推
-              <span class="hint-cost-tag">-1</span>
-            </button>
-            <button class="mini-pill-btn plat-btn" id="btnDeepHint">
-              <span id="btnDeepHintLabel">推演两步</span>
-              <span class="hint-cost-tag">-2</span>
-            </button>
+          <div class="hint-head-left">
+            <span class="hint-head-label">星芒</span>
+            <span class="starlight-constellation" id="starlightConstellation"></span>
+            <span class="starlight-num" id="starlightBalNum">2/6</span>
           </div>
+          <button class="hint-pop-close" id="btnCloseHint" aria-label="关闭">✕</button>
+        </div>
+
+        <div class="hint-alert-bar warn" id="hintOfftrackBar">
+          <span>偏离主线较远</span>
+          <button class="hint-inline-link" id="btnResetAndGuide">回起点指引 · ✦1</button>
+        </div>
+
+        <div class="hint-pop-note" id="hintPopText"></div>
+
+        <div class="hint-menu-list">
+          <button class="hint-menu-row" id="btnGuideHint">
+            <span class="hint-row-main">
+              <span class="hint-row-ico">
+                <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg>
+              </span>
+              <span class="hint-row-text">
+                <span class="hint-row-title">光路指引</span>
+                <span class="hint-row-sub" id="guideSkillDesc">标出当前关键一步 · 仅金星</span>
+              </span>
+            </span>
+            <span class="hint-row-cost" id="guideCostBadge"></span>
+          </button>
+
+          <button class="hint-menu-row" id="btnEndgameHint">
+            <span class="hint-row-main">
+              <span class="hint-row-ico">
+                <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              </span>
+              <span class="hint-row-text">
+                <span class="hint-row-title">终局透视</span>
+                <span class="hint-row-sub" id="endgameSkillDesc">查看最优终局全貌 · 保蓝星</span>
+              </span>
+            </span>
+            <span class="hint-row-cost" id="endgameCostBadge"></span>
+          </button>
+        </div>
+
+        <div class="hint-pop-foot">
+          <span>每日 +1 · 整卷蓝星 +2</span>
+          <button class="hint-ad-link" id="btnAdStarlight" style="display:none;">
+            <span id="btnAdStarlightLabel">▶ 补给 +2</span>
+          </button>
         </div>
       </div>
 
       <!-- 局内底部精简控制区 -->
-      <footer class="hud-bottom">
+      <footer class="hud-bottom" id="hudBottom">
         <div class="tool-group">
           <button class="round-btn" id="btnUndo" title="悔棋 (Z / 长按连退)" aria-label="悔棋">
             <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 14 4 9 9 4"/><path d="M20 20v-5a6 6 0 0 0-6-6H4"/></svg>
@@ -1829,9 +2299,14 @@
           <button class="round-btn" id="btnReset" title="重来 (R · 可悔棋还原)" aria-label="重来">
             <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
           </button>
-          <button class="round-btn" id="btnHint" title="提示" aria-label="提示">
+          <button class="round-btn" id="btnHint" title="提示（星芒）" aria-label="提示">
             <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></svg>
-            <span class="hint-badge" id="hintBadge">3</span>
+            <span class="hint-star-tag" id="hintStarTag">
+              <span style="font-size:8px;line-height:1;">✦</span><span id="hintBadge">2</span>
+            </span>
+          </button>
+          <button class="round-btn" id="btnEndgameToggle" title="切换终局透视对照" aria-label="切换终局透视对照" style="display:none;">
+            <svg class="ui-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
           </button>
         </div>
 
@@ -1924,7 +2399,7 @@
         </div>
       </div>
 
-      <!-- 外观换肤弹窗（场景主题 + 动态角色 + 光束特效 + 里程碑进度） -->
+      <!-- 外观换肤弹窗（场景主题 + 动态角色） -->
       <div class="overlay" id="themesOverlay" role="dialog" aria-modal="true">
         <div class="modal-card">
           <div class="modal-head">
@@ -1940,14 +2415,9 @@
               <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
               角色
             </button>
-            <button class="skin-tab-btn" id="skinTabBeam">
-              <svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/></svg>
-              光束
-            </button>
           </div>
           <div class="skin-grid" id="envSkinGrid"></div>
           <div class="skin-grid" id="heroSkinGrid" style="display:none;"></div>
-          <div class="skin-grid" id="beamSkinGrid" style="display:none;"></div>
         </div>
       </div>
     </div>
@@ -1968,42 +2438,100 @@
         unlockAllSkins: true     // true = 放开全部场景主题与角色皮肤，方便直接验收
       };
 
+      const STARLIGHT_CFG = {
+        init: 2,              // 新手初始星芒
+        max: 6,               // 星芒持有上限
+        dailyLogin: 1,        // 每日首登赠送
+        volumePlatBonus: 2,   // 单卷 12/12 蓝星圆满赠送
+        adReward: 2,          // 单次激励视频补给
+        costEndgame: 2,       // 终局透视消耗
+        costGuide: 1          // 光路指引预留消耗
+      };
+
       /* =====================================================================
-         1. 主题、角色、UI 矢量图标与六卷章节数据
+         0.5 微信小游戏广告适配层（AdBridge · Web 研发期零侵入，上线仅改 AD_CONFIG）
+         ===================================================================== */
+      const AdBridge = (function () {
+        const AD_CONFIG = {
+          enabled: false,                // Web 测试期关闭；上线小游戏改为 true 并挂载 wx.createRewardedVideoAd
+          rewardedAdUnitId: "",
+          interstitialAdUnitId: "",
+          hasBanner: false,
+          bannerHeight: 58,
+          minInterstitialGapMs: 180000,  // 插屏冷却 3 分钟
+          minClearBeforeInterstitial: 6, // 前 6 关新手保护期不弹插屏
+          minClearsPerInterstitial: 3    // 连续通关 >= 3 关才允许自然转场触发
+        };
+
+        let lastInterstitialAt = 0;
+
+        function getBannerSafeBottom() {
+          return AD_CONFIG.enabled && AD_CONFIG.hasBanner ? AD_CONFIG.bannerHeight : 0;
+        }
+
+        async function showRewarded(scene) {
+          if (!AD_CONFIG.enabled) {
+            return { rewarded: true, mock: true, scene };
+          }
+          // 上线接入微信小游戏 SDK 预留位：
+          // if (typeof wx !== "undefined" && wx.createRewardedVideoAd && AD_CONFIG.rewardedAdUnitId) { ... }
+          return { rewarded: false, reason: "no_sdk", scene };
+        }
+
+        function tryShowInterstitial(totalCleared, clearsSinceLast) {
+          if (!AD_CONFIG.enabled) return false;
+          if (totalCleared < AD_CONFIG.minClearBeforeInterstitial) return false;
+          if (clearsSinceLast < AD_CONFIG.minClearsPerInterstitial) return false;
+          const now = Date.now();
+          if (now - lastInterstitialAt < AD_CONFIG.minInterstitialGapMs) return false;
+          lastInterstitialAt = now;
+          // 上线接入微信小游戏插屏 SDK 预留位
+          return true;
+        }
+
+        return { AD_CONFIG, getBannerSafeBottom, showRewarded, tryShowInterstitial };
+      })();
+
+      /* =====================================================================
+         1. 主题、角色、UI 矢量图标与六卷数据
          ===================================================================== */
       const THEMES = [
         {
-          id: "morning", name: "晴雪晨光", desc: "默认暖白庭院", reqText: "默认解锁", reqCleared: 0, reqPlat: 0, isDark: false,
+          id: "morning", name: "晴雪晨光", reqText: "默认解锁", reqCleared: 0, reqPlat: 0, isDark: false,
           swatch: "linear-gradient(135deg, #E6EBF1 0%, #F4EFE6 55%, #E7D4B0 100%)",
           pageBg: "linear-gradient(155deg, #E6EBF1 0%, #F4EFE6 52%, #EAE3D7 100%)",
           islandShadow: "rgba(44, 52, 68, 0.18)", islandSide: "#CFC8BC", islandMid: "#D8D1C5", islandTop: "#E7E1D6",
+          islandRim: "rgba(255, 255, 255, 0.72)",
           floorA: 0xEAE6DE, floorB: 0xE5E0D6, floorLit: 0xFFF3D1, floorShadow: 0xD9DCE3, floorGrid: "rgba(155, 146, 132, 0.16)",
           wallBase: "#EFECE6", wallAlt: "#EAE6DF", wallHi: "#FAF8F4", wallLow: "#D9D2C5", wallRight: "#E0DAD0",
           seamColor: "rgba(156, 146, 132, 1)", shadowRgb: "42, 48, 62", beamOuterRgb: "255, 212, 104", beamCoreRgb: "255, 250, 224"
         },
         {
-          id: "celadon", name: "静谧青院", desc: "青瓷静雅风", reqText: "24 颗金星", reqCleared: 24, reqPlat: 0, isDark: false,
-          swatch: "linear-gradient(135deg, #D5E2E6 0%, #E9EFF0 55%, #8CA4AD 100%)",
+          id: "celadon", name: "静谧青院", reqText: "24 颗金星解锁", reqCleared: 24, reqPlat: 0, isDark: false,
+          swatch: "linear-gradient(135deg, #D5E2E6 0%, #E9EFF0 55%, #7B939C 100%)",
           pageBg: "linear-gradient(155deg, #DCE5E8 0%, #E9EFF0 55%, #DDE5E3 100%)",
-          islandShadow: "rgba(32, 48, 56, 0.20)", islandSide: "#B8C5C8", islandMid: "#C3D0D3", islandTop: "#D5E0E2",
+          islandShadow: "rgba(26, 42, 50, 0.24)", islandSide: "#4D6169", islandMid: "#5B717A", islandTop: "#6A818A",
+          islandRim: "rgba(220, 238, 244, 0.26)",
           floorA: 0xE7EEED, floorB: 0xE1E9E8, floorLit: 0xFFF5D8, floorShadow: 0xCFD9DC, floorGrid: "rgba(110, 130, 136, 0.16)",
-          wallBase: "#6E858E", wallAlt: "#687F88", wallHi: "#8DA4AD", wallLow: "#4E636B", wallRight: "#5C727A",
-          seamColor: "rgba(46, 62, 68, 1)", shadowRgb: "28, 42, 50", beamOuterRgb: "255, 214, 108", beamCoreRgb: "255, 252, 232"
+          wallBase: "#7B939C", wallAlt: "#758D96", wallHi: "#9BB1BA", wallLow: "#5C737C", wallRight: "#6A818A",
+          seamColor: "rgba(42, 58, 64, 1)", shadowRgb: "28, 42, 50", beamOuterRgb: "255, 214, 108", beamCoreRgb: "255, 252, 232"
         },
         {
-          id: "warmwood", name: "暖木午后", desc: "胡桃木书房", reqText: "48 颗金星", reqCleared: 48, reqPlat: 0, isDark: false,
-          swatch: "linear-gradient(135deg, #F0E6D5 0%, #F6EFE3 55%, #8F6744 100%)",
+          id: "warmwood", name: "暖木午后", reqText: "48 颗金星解锁", reqCleared: 48, reqPlat: 0, isDark: false,
+          swatch: "linear-gradient(135deg, #F0E6D5 0%, #F6EFE3 55%, #8C6849 100%)",
           pageBg: "linear-gradient(155deg, #EFE5D5 0%, #F6EFE3 52%, #E8DAC6 100%)",
-          islandShadow: "rgba(72, 52, 34, 0.18)", islandSide: "#C8B59C", islandMid: "#D3C2AA", islandTop: "#E6D8C3",
+          islandShadow: "rgba(58, 40, 24, 0.24)", islandSide: "#5B402A", islandMid: "#6B4D34", islandTop: "#7A593D",
+          islandRim: "rgba(255, 236, 208, 0.22)",
           floorA: 0xF3EBDD, floorB: 0xEDE3D2, floorLit: 0xFFF2C8, floorShadow: 0xDFD3C0, floorGrid: "rgba(164, 136, 102, 0.16)",
-          wallBase: "#8F6744", wallAlt: "#87603E", wallHi: "#AD825B", wallLow: "#6B492D", wallRight: "#7A5536",
-          seamColor: "rgba(72, 46, 26, 1)", shadowRgb: "64, 44, 28", beamOuterRgb: "255, 206, 88", beamCoreRgb: "255, 248, 220"
+          wallBase: "#8C6849", wallAlt: "#856244", wallHi: "#A88362", wallLow: "#694B32", wallRight: "#78573B",
+          seamColor: "rgba(64, 40, 22, 1)", shadowRgb: "64, 44, 28", beamOuterRgb: "255, 206, 88", beamCoreRgb: "255, 248, 220"
         },
         {
-          id: "night", name: "暮色微光", desc: "深蓝暗夜 · 30蓝星礼", reqText: "30 颗蓝星", reqCleared: 0, reqPlat: 30, isDark: true,
+          id: "night", name: "暮色微光", reqText: "30 颗蓝星解锁", reqCleared: 0, reqPlat: 30, isDark: true,
           swatch: "linear-gradient(135deg, #101520 0%, #1E283D 60%, #E5A435 100%)",
           pageBg: "linear-gradient(155deg, #101520 0%, #171E2E 52%, #111622 100%)",
           islandShadow: "rgba(0, 0, 0, 0.55)", islandSide: "#121722", islandMid: "#171E2C", islandTop: "#20293C",
+          islandRim: "rgba(140, 165, 210, 0.20)",
           floorA: 0x222B3D, floorB: 0x1E2637, floorLit: 0x4E4634, floorShadow: 0x151B28, floorGrid: "rgba(120, 144, 188, 0.10)",
           wallBase: "#323E56", wallAlt: "#2E3A50", wallHi: "#485878", wallLow: "#1D2536", wallRight: "#263044",
           seamColor: "rgba(16, 20, 32, 1)", shadowRgb: "6, 9, 16", beamOuterRgb: "255, 204, 86", beamCoreRgb: "255, 246, 204"
@@ -2011,16 +2539,10 @@
       ];
 
       const HERO_SKINS = [
-        { id: "traveler", name: "瓷白旅人", desc: "素瓷旅者", reqText: "默认解锁", reqCleared: 0, reqPlat: 0, isDynamic: false },
-        { id: "amber", name: "鎏金琥珀", desc: "蜜蜡琉璃 · 悬浮金箔", reqText: "12 颗蓝星", reqCleared: 0, reqPlat: 12, isDynamic: true },
-        { id: "glacier", name: "霜晶琉璃", desc: "琉璃扫光 · 冰晶拖尾", reqText: "30 颗蓝星", reqCleared: 0, reqPlat: 30, isDynamic: true },
-        { id: "star", name: "星夜使者", desc: "极简黑金 · 鎏金微芒", reqText: "60 颗蓝星", reqCleared: 0, reqPlat: 60, isDynamic: true }
-      ];
-
-      const BEAM_SKINS = [
-        { id: "gold", name: "暖日金光", desc: "经典柔羽日光", reqText: "默认解锁", reqCleared: 0, reqPlat: 0, isDynamic: false },
-        { id: "aurora", name: "极光银蓝", desc: "清冷银蓝 · 静谧月光", reqText: "30 颗蓝星", reqCleared: 0, reqPlat: 30, isDynamic: false },
-        { id: "prism", name: "日冕金箔", desc: "暖金光束 · 金箔浮尘", reqText: "60 颗蓝星", reqCleared: 0, reqPlat: 60, isDynamic: true }
+        { id: "traveler", name: "瓷白旅人", reqText: "默认解锁", reqCleared: 0, reqPlat: 0 },
+        { id: "amber", name: "鎏金琥珀", reqText: "12 颗蓝星解锁", reqCleared: 0, reqPlat: 12 },
+        { id: "glacier", name: "霜晶琉璃", reqText: "30 颗蓝星解锁", reqCleared: 0, reqPlat: 30 },
+        { id: "star", name: "星夜使者", reqText: "60 颗蓝星解锁", reqCleared: 0, reqPlat: 60 }
       ];
 
       const REWARD_MILESTONES = {
@@ -2029,9 +2551,9 @@
           { count: 48, name: "暖木午后" }
         ],
         blue: [
-          { count: 12, name: "动态角色「鎏金琥珀」" },
-          { count: 30, name: "霜夜典藏（暮色微光 + 霜晶琉璃 + 极光银蓝）" },
-          { count: 60, name: "终极典藏（星夜使者 + 日冕金箔光束）" }
+          { count: 12, name: "角色「鎏金琥珀」" },
+          { count: 30, name: "霜夜典藏（暮色微光 + 霜晶琉璃）" },
+          { count: 60, name: "终极典藏（星夜使者）" }
         ]
       };
 
@@ -2042,6 +2564,10 @@
         custom: `<svg class="ui-ico sm" style="color:#6C7280;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/></svg>`,
         lock: `<svg class="ui-ico sm" style="width:12px;height:12px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
         goldMini: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="gmG" x1="4" y1="4" x2="20" y2="20" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#FFE082"/><stop offset="100%" stop-color="#DC9624"/></linearGradient></defs><circle cx="12" cy="12" r="9.2" stroke="#E6AA3C" stroke-width="1.2" opacity="0.52"/><path d="M12 3.8 Q12 12 20.2 12 Q12 12 12 20.2 Q12 12 3.8 12 Q12 12 12 3.8 Z" fill="url(#gmG)"/><circle cx="12" cy="12" r="1.7" fill="#FFFDF4"/></svg>`,
+        starlightMini: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 2.4 Q12 12 21.6 12 Q12 12 12 21.6 Q12 12 2.4 12 Q12 12 12 2.4 Z" fill="#E8A42E"/><circle cx="12" cy="12" r="1.8" fill="#FFFDF4"/></svg>`,
+        starlightHollow: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none"><path d="M12 3.2 Q12 12 20.8 12 Q12 12 12 20.8 Q12 12 3.2 12 Q12 12 12 3.2 Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" opacity="0.52"/></svg>`,
+        starlightSlotOn: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9.2" stroke="#E5A635" stroke-width="1.1" opacity="0.45"/><path d="M12 2.6 Q12 12 21.4 12 Q12 12 12 21.4 Q12 12 2.6 12 Q12 12 12 2.6 Z" fill="#E8A42E"/><circle cx="12" cy="12" r="1.9" fill="#FFFDF4"/></svg>`,
+        starlightSlotOff: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M12 3.4 Q12 12 20.6 12 Q12 12 12 20.6 Q12 12 3.4 12 Q12 12 12 3.4 Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round" opacity="0.34"/></svg>`,
         platMini: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none"><defs><linearGradient id="pmG" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#A8E8FF"/><stop offset="55%" stop-color="#4AAEEB"/><stop offset="100%" stop-color="#3588CC"/></linearGradient></defs><circle cx="12" cy="12" r="9.4" stroke="#52B6F0" stroke-width="1.3" opacity="0.72"/><path d="M12 2.8 Q12 12 21.2 12 Q12 12 12 21.2 Q12 12 2.8 12 Q12 12 12 2.8 Z" fill="url(#pmG)"/><circle cx="12" cy="12" r="2.2" fill="#FFE8A3"/></svg>`,
         soundOn: `<polygon points="11 5 6 9 2.5 9 2.5 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/>`,
         soundOff: `<polygon points="11 5 6 9 2.5 9 2.5 15 6 15 11 19 11 5"/><line x1="21" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="21" y2="15"/>`
@@ -2059,6 +2585,22 @@
       const LEVELS = window.LUMENBOX_DATA.levels
         .slice()
         .sort((a, b) => (a.chapter - b.chapter) || ((a.slot || 99) - (b.slot || 99)) || (a.id - b.id));
+
+      // 纯展示层卷号与卷名格式化（无需修改或替换本地 core/levels.js）
+      const CN_VOL_NUMS = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+      const VOLUME_SHORT_OVERRIDES = { 5: "夕 照", 6: "终 幕" };
+      function formatVolumeNum(cNum) {
+        return CN_VOL_NUMS[cNum] ? `第${CN_VOL_NUMS[cNum]}卷` : `第${cNum}卷`;
+      }
+      function getVolumeShortName(cNum, meta) {
+        if (VOLUME_SHORT_OVERRIDES[cNum]) return VOLUME_SHORT_OVERRIDES[cNum];
+        return meta && meta.shortName ? meta.shortName : "";
+      }
+      function formatVolumeTitle(cNum, meta) {
+        const prefix = formatVolumeNum(cNum);
+        const shortClean = getVolumeShortName(cNum, meta).replace(/\s+/g, "");
+        return shortClean ? `${prefix} · ${shortClean}` : prefix;
+      }
 
       /* =====================================================================
          2. 空灵 Web Audio 合成音效器
@@ -2095,7 +2637,7 @@
         }
         step() {
           const j = 0.95 + Math.random() * 0.1;
-          this.tone(340 * j, 210 * j, 0.055, "sine", 0.045);
+          this.tone(340 * j, 210 * j, 0.065, "sine", 0.095);
         }
         push() {
           const j = 0.95 + Math.random() * 0.1;
@@ -2137,47 +2679,170 @@
          ===================================================================== */
       const TouchInputController = (function () {
         function create(opts) {
-          const SWIPE = opts.swipeThreshold || 28;
+          const FIRST_THRESH = opts.firstThreshold || 26;   // 起手划动阈值：轻划即走 1 格
+          const DEADZONE = opts.deadzone || 18;             // 回到摇杆中心死区即停步
+          const MAX_ANCHOR_DRAG = opts.maxAnchorDrag || 56; // 摇杆圆心最大跟随半径
+          const HOLD_DELAY = opts.holdDelay || 255;         // 轻划防过冲停顿（255ms 内抬手恒定只走 1 格）
+          const STEP_CADENCE = opts.stepCadence || 170;     // 按住连走节奏（清晰跟手不滑过头）
+          const PUSH_CADENCE = opts.pushCadence || 225;     // 推箱后的微阻尼节奏（防连推两格卡角）
+          const TURN_DEBOUNCE = opts.turnDebounce || 115;   // L 形转向防抖
+
           const state = {
             active: false, pointerId: null,
             downX: 0, downY: 0, anchorX: 0, anchorY: 0, curX: 0, curY: 0,
-            didSwipe: false
+            turnX: 0, turnY: 0,
+            didSwipe: false,
+            lockedDir: null,
+            lastStepAt: 0,
+            repeatTimer: null
           };
+
+          function clearRepeat() {
+            if (state.repeatTimer) {
+              clearTimeout(state.repeatTimer);
+              state.repeatTimer = null;
+            }
+          }
+
+          function resolveAxisDir(dx, dy, prevDir) {
+            const ax = Math.abs(dx), ay = Math.abs(dy);
+            const dist = Math.hypot(dx, dy);
+            if (dist < DEADZONE) return null;
+            const bias = prevDir ? 1.28 : 1.05;
+            if (prevDir === "left" || prevDir === "right") {
+              if (ay > ax * bias && ay >= DEADZONE) return dy > 0 ? "down" : "up";
+              if (ax >= DEADZONE) return dx > 0 ? "right" : "left";
+              return null;
+            }
+            if (prevDir === "up" || prevDir === "down") {
+              if (ax > ay * bias && ax >= DEADZONE) return dx > 0 ? "right" : "left";
+              if (ay >= DEADZONE) return dy > 0 ? "down" : "up";
+              return null;
+            }
+            if (ax >= ay) return dx > 0 ? "right" : "left";
+            return dy > 0 ? "down" : "up";
+          }
+
+          function dirToVec(dir) {
+            if (dir === "up") return [-1, 0];
+            if (dir === "down") return [1, 0];
+            if (dir === "left") return [0, -1];
+            return [0, 1];
+          }
+
+          function scheduleHoldRepeat(delayMs) {
+            clearRepeat();
+            state.repeatTimer = setTimeout(() => {
+              state.repeatTimer = null;
+              if (!state.active) return;
+              if (opts.canAccept && !opts.canAccept()) { cancel(); return; }
+              const dx = state.curX - state.anchorX;
+              const dy = state.curY - state.anchorY;
+              const dir = resolveAxisDir(dx, dy, state.lockedDir);
+              if (!dir) return;
+              state.lockedDir = dir;
+              const [dr, dc] = dirToVec(dir);
+              const stepInfo = opts.onDirection && opts.onDirection(dr, dc, dir);
+              state.lastStepAt = performance.now();
+              if (!stepInfo || (typeof stepInfo === "object" && !stepInfo.moved)) {
+                return;
+              }
+              const pushed = typeof stepInfo === "object" && Boolean(stepInfo.pushed);
+              scheduleHoldRepeat(pushed ? PUSH_CADENCE : STEP_CADENCE);
+            }, delayMs);
+          }
 
           function onStart(x, y, id = 0) {
             if (opts.canAccept && !opts.canAccept()) return;
+            clearRepeat();
             state.active = true; state.pointerId = id;
             state.downX = x; state.downY = y;
             state.anchorX = x; state.anchorY = y;
             state.curX = x; state.curY = y;
+            state.turnX = x; state.turnY = y;
             state.didSwipe = false;
+            state.lockedDir = null;
+            state.lastStepAt = 0;
           }
 
           function onMove(x, y, id = 0) {
             if (!state.active || (id !== null && state.pointerId !== id)) return;
             state.curX = x; state.curY = y;
             const dx = x - state.anchorX, dy = y - state.anchorY;
-            if (Math.abs(dx) < SWIPE && Math.abs(dy) < SWIPE) return;
-            state.didSwipe = true;
-            if (Math.abs(dx) > Math.abs(dy)) {
-              const dc = dx > 0 ? 1 : -1;
-              opts.onDirection && opts.onDirection(0, dc, dc > 0 ? "right" : "left");
-            } else {
-              const dr = dy > 0 ? 1 : -1;
-              opts.onDirection && opts.onDirection(dr, 0, dr > 0 ? "down" : "up");
+            const dist = Math.hypot(dx, dy);
+
+            if (dist > MAX_ANCHOR_DRAG) {
+              const pull = dist - MAX_ANCHOR_DRAG;
+              state.anchorX += (dx / dist) * pull;
+              state.anchorY += (dy / dist) * pull;
             }
-            state.anchorX = x; state.anchorY = y;
+
+            if (!state.didSwipe) {
+              if (Math.abs(dx) < FIRST_THRESH && Math.abs(dy) < FIRST_THRESH) return;
+              const dir = Math.abs(dx) >= Math.abs(dy)
+                ? (dx > 0 ? "right" : "left")
+                : (dy > 0 ? "down" : "up");
+              state.didSwipe = true;
+              state.lockedDir = dir;
+              state.turnX = x; state.turnY = y;
+              const [dr, dc] = dirToVec(dir);
+              const stepInfo = opts.onDirection && opts.onDirection(dr, dc, dir);
+              state.lastStepAt = performance.now();
+              const pushed = typeof stepInfo === "object" && Boolean(stepInfo.pushed);
+              scheduleHoldRepeat(pushed ? Math.max(HOLD_DELAY, PUSH_CADENCE + 50) : HOLD_DELAY);
+              return;
+            }
+
+            const ndx = x - state.anchorX, ndy = y - state.anchorY;
+            const curDir = resolveAxisDir(ndx, ndy, state.lockedDir);
+            if (!curDir) {
+              clearRepeat();
+              state.lockedDir = null;
+              return;
+            }
+
+            const tdx = x - state.turnX, tdy = y - state.turnY;
+            const isHoriz = state.lockedDir === "left" || state.lockedDir === "right";
+            const now = performance.now();
+            let orthDir = null;
+            if (isHoriz && Math.abs(tdy) >= 30 && Math.abs(tdy) > Math.abs(tdx) * 1.35) {
+              orthDir = tdy > 0 ? "down" : "up";
+            } else if (!isHoriz && state.lockedDir && Math.abs(tdx) >= 30 && Math.abs(tdx) > Math.abs(tdy) * 1.35) {
+              orthDir = tdx > 0 ? "right" : "left";
+            }
+
+            if (orthDir && orthDir !== state.lockedDir && (now - state.lastStepAt) >= TURN_DEBOUNCE) {
+              state.lockedDir = orthDir;
+              state.anchorX = x - (orthDir === "right" ? 24 : orthDir === "left" ? -24 : 0);
+              state.anchorY = y - (orthDir === "down" ? 24 : orthDir === "up" ? -24 : 0);
+              state.turnX = x; state.turnY = y;
+              const [dr, dc] = dirToVec(orthDir);
+              const stepInfo = opts.onDirection && opts.onDirection(dr, dc, orthDir);
+              state.lastStepAt = now;
+              const pushed = typeof stepInfo === "object" && Boolean(stepInfo.pushed);
+              scheduleHoldRepeat(pushed ? Math.max(HOLD_DELAY, PUSH_CADENCE + 50) : HOLD_DELAY);
+              return;
+            }
+
+            if (!state.repeatTimer && curDir) {
+              state.lockedDir = curDir;
+              scheduleHoldRepeat(STEP_CADENCE);
+            }
           }
 
           function onEnd(x, y, id = 0) {
             if (!state.active || (id !== null && state.pointerId !== id)) return;
+            clearRepeat();
             const totalDist = Math.hypot(x - state.downX, y - state.downY);
             const wasTap = !state.didSwipe && totalDist < 14;
-            state.active = false; state.pointerId = null;
+            state.active = false; state.pointerId = null; state.lockedDir = null;
             if (wasTap && opts.onTap) opts.onTap(x, y);
           }
 
-          function cancel() { state.active = false; state.pointerId = null; }
+          function cancel() {
+            clearRepeat();
+            state.active = false; state.pointerId = null; state.lockedDir = null;
+          }
           return { state, onStart, onMove, onEnd, cancel };
         }
         return { create };
@@ -2255,8 +2920,8 @@
 
           roundRect(ctx, bx - pad, by - pad, bw + pad * 2, bh + pad * 2, r);
           ctx.fillStyle = CFG.islandTop; ctx.fill();
-          ctx.strokeStyle = CFG.isDark ? "rgba(140, 165, 210, 0.2)" : "rgba(255, 255, 255, 0.72)";
-          ctx.lineWidth = 1.4; ctx.stroke();
+          ctx.strokeStyle = CFG.islandRim || (CFG.isDark ? "rgba(140, 165, 210, 0.2)" : "rgba(255, 255, 255, 0.72)");
+          ctx.lineWidth = 1.3; ctx.stroke();
         }
 
         function drawLockGoldSeam(ctx, ox, oy, size, r, elapsed) {
@@ -3146,7 +3811,7 @@
           return stops[stops.length - 1][1];
         }
 
-        function drawBeams(ctx, bx, by, ts, beams, elapsed = 0, beamId = "gold") {
+        function drawBeams(ctx, bx, by, ts, beams, elapsed = 0) {
           if (!beams || !beams.length) return;
           const isDark = CFG.isDark;
           const breath = 1 + Math.sin(elapsed * 1.45) * 0.075;
@@ -3156,12 +3821,8 @@
           const halfCore = ts * 0.072;
           const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-          let outerRgb = CFG.beamOuterRgb;
-          let coreRgb = CFG.beamCoreRgb;
-          if (beamId === "aurora") {
-            outerRgb = isDark ? "126, 204, 246" : "132, 198, 235";
-            coreRgb = "244, 251, 255";
-          }
+          const outerRgb = CFG.beamOuterRgb;
+          const coreRgb = CFG.beamCoreRgb;
 
           ctx.save();
           if (isDark) ctx.globalCompositeOperation = "lighter";
@@ -3237,8 +3898,8 @@
             ctx.rotate(ang);
             ctx.drawImage(beamStripCanvas, 0, 0, sw * dpr, sh * dpr, 0, -cy, sw, sh);
 
-            // 日冕金箔：暖金光束内缓慢飘动的细碎金箔光尘（随光束衰减自然隐去）
-            if (beamId === "prism" && len > ts * 0.45) {
+            // 日冕金箔（暮色微光专属）：暖金光束内缓慢飘动的细碎金箔光尘（随光束衰减自然隐去）
+            if (CFG.id === "night" && len > ts * 0.45) {
               const moteCnt = Math.min(7, Math.max(2, Math.floor(len / (ts * 0.78))));
               for (let m = 0; m < moteCnt; m++) {
                 const prog = (elapsed * 0.22 + m / moteCnt + bIdx * 0.19) % 1;
@@ -3599,6 +4260,140 @@
           ctx.restore();
         }
 
+        function drawOpticalGuide(ctx, bx, by, ts, guide, elapsed) {
+          if (!guide) return;
+          const isDark = CFG.isDark;
+          const pulse = 0.5 + 0.5 * Math.sin(elapsed * 3.6);
+          ctx.save();
+
+          // 1) 轻柔流动步行虚线（玩家当前位置 -> 推箱站位格 / 或空手通关格）
+          if (guide.walkCoords && guide.walkCoords.length >= 2) {
+            ctx.save();
+            ctx.strokeStyle = guide.type === "win"
+              ? (isDark ? "rgba(126, 214, 255, 0.72)" : "rgba(62, 162, 224, 0.68)")
+              : (isDark ? "rgba(248, 206, 98, 0.72)" : "rgba(218, 152, 36, 0.68)");
+            ctx.lineWidth = Math.max(2, ts * 0.044);
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.setLineDash([ts * 0.09, ts * 0.11]);
+            ctx.lineDashOffset = -elapsed * ts * 0.45;
+            ctx.beginPath();
+            guide.walkCoords.forEach((pt, idx) => {
+              const px = bx + (pt.c + 0.5) * ts;
+              const py = by + (pt.r + 0.5) * ts;
+              if (idx === 0) ctx.moveTo(px, py);
+              else ctx.lineTo(px, py);
+            });
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+          }
+
+          if (guide.type === "push" && guide.fromCell && guide.toCell) {
+            const fx = bx + guide.fromCell.c * ts, fy = by + guide.fromCell.r * ts;
+            const tx = bx + guide.toCell.c * ts, ty = by + guide.toCell.r * ts;
+            const fcx = fx + ts * 0.5, fcy = fy + ts * 0.5;
+            const tcx = tx + ts * 0.5, tcy = ty + ts * 0.5;
+
+            // 2a) 推动轨线（从待推物体中心指向最终落点格中心，绝不指进墙）
+            const dx = tcx - fcx, dy = tcy - fcy;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 4) {
+              const ang = Math.atan2(dy, dx);
+              ctx.save();
+              const trailG = ctx.createLinearGradient(fcx, fcy, tcx, tcy);
+              trailG.addColorStop(0, "rgba(232, 168, 52, 0.20)");
+              trailG.addColorStop(0.55, `rgba(242, 184, 68, ${0.52 + 0.24 * pulse})`);
+              trailG.addColorStop(1, "rgba(242, 184, 68, 0.85)");
+              ctx.strokeStyle = trailG;
+              ctx.lineWidth = Math.max(2.6, ts * 0.056);
+              ctx.lineCap = "round";
+              ctx.beginPath();
+              ctx.moveTo(fcx + Math.cos(ang) * ts * 0.26, fcy + Math.sin(ang) * ts * 0.26);
+              ctx.lineTo(tcx - Math.cos(ang) * ts * 0.22, tcy - Math.sin(ang) * ts * 0.22);
+              ctx.stroke();
+
+              // 沿推动方向缓慢滑过的细腻双折箭头（精准落在 fromCell -> toCell 之间）
+              const chevCnt = Math.max(1, Math.min(3, guide.pushCount || 1));
+              const arm = ts * 0.115;
+              for (let k = 0; k < chevCnt; k++) {
+                const prog = ((elapsed * 0.85 + k / chevCnt) % 1);
+                const px = fcx + dx * (0.28 + prog * 0.52);
+                const py = fcy + dy * (0.28 + prog * 0.52);
+                const a = Math.sin(prog * Math.PI) * 0.92;
+                ctx.save();
+                ctx.translate(px, py);
+                ctx.rotate(ang);
+                ctx.strokeStyle = isDark ? `rgba(255, 232, 152, ${a})` : `rgba(214, 140, 22, ${a})`;
+                ctx.lineWidth = Math.max(2.1, ts * 0.042);
+                ctx.lineCap = "round";
+                ctx.lineJoin = "round";
+                ctx.beginPath();
+                ctx.moveTo(-arm * 0.7, -arm * 0.75);
+                ctx.lineTo(arm * 0.35, 0);
+                ctx.lineTo(-arm * 0.7, arm * 0.75);
+                ctx.stroke();
+                ctx.restore();
+              }
+              ctx.restore();
+            }
+
+            // 2b) 待推物体高亮框（柔和鎏金呼吸框）
+            const fPad = ts * (0.095 - pulse * 0.018);
+            ctx.save();
+            ctx.strokeStyle = isDark
+              ? `rgba(252, 212, 108, ${0.72 + pulse * 0.24})`
+              : `rgba(224, 156, 36, ${0.74 + pulse * 0.22})`;
+            ctx.lineWidth = 2.2;
+            ctx.shadowColor = "rgba(232, 168, 52, 0.55)";
+            ctx.shadowBlur = 8;
+            roundRect(ctx, fx + fPad, fy + fPad, ts - fPad * 2, ts - fPad * 2, ts * 0.16);
+            ctx.stroke();
+            ctx.restore();
+
+            // 2c) 最终落点格虚线目标框（一眼看懂推到哪一格停）
+            const tPad = ts * 0.13;
+            const tSize = ts - tPad * 2;
+            ctx.save();
+            roundRect(ctx, tx + tPad, ty + tPad, tSize, tSize, ts * 0.14);
+            ctx.fillStyle = isDark
+              ? `rgba(245, 198, 86, ${0.10 + pulse * 0.07})`
+              : `rgba(232, 168, 52, ${0.09 + pulse * 0.06})`;
+            ctx.fill();
+            ctx.strokeStyle = isDark
+              ? `rgba(255, 224, 134, ${0.74 + pulse * 0.22})`
+              : `rgba(216, 146, 26, ${0.72 + pulse * 0.24})`;
+            ctx.lineWidth = 1.9;
+            ctx.setLineDash([4.5, 3.5]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+          } else if (guide.type === "win" && guide.toCell) {
+            // 3) 空手通关目标格：纯同心呼吸光环（绝不画向外箭头）
+            const tcx = bx + (guide.toCell.c + 0.5) * ts;
+            const tcy = by + (guide.toCell.r + 0.5) * ts;
+            ctx.save();
+            const rOuter = ts * (0.28 + pulse * 0.05);
+            ctx.strokeStyle = isDark
+              ? `rgba(134, 218, 255, ${0.72 + pulse * 0.24})`
+              : `rgba(60, 162, 224, ${0.72 + pulse * 0.24})`;
+            ctx.lineWidth = 2.2;
+            ctx.shadowColor = "rgba(92, 186, 242, 0.55)";
+            ctx.shadowBlur = 9;
+            ctx.beginPath();
+            ctx.arc(tcx, tcy, rOuter, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = isDark ? "rgba(148, 224, 255, 0.24)" : "rgba(86, 182, 238, 0.20)";
+            ctx.beginPath();
+            ctx.arc(tcx, tcy, ts * 0.14, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+
         function drawMacroHint(ctx, bx, by, ts, hint, elapsed) {
           if (!hint) return;
           ctx.save();
@@ -3681,27 +4476,41 @@
         function drawTouchFeedback(ctx, fb) {
           if (!fb || !fb.active) return;
           const totalDrag = Math.hypot(fb.curX - fb.downX, fb.curY - fb.downY);
-          if (!fb.didSwipe && totalDrag < 10) return;
+          if (!fb.didSwipe && totalDrag < 12) return;
           const dx = fb.curX - fb.anchorX, dy = fb.curY - fb.anchorY;
-          const dist = Math.hypot(dx, dy), maxR = 26;
+          const dist = Math.hypot(dx, dy), maxR = 25;
           const clampedX = fb.anchorX + (dist > maxR ? (dx / dist) * maxR : dx);
           const clampedY = fb.anchorY + (dist > maxR ? (dy / dist) * maxR : dy);
           ctx.save();
-          ctx.beginPath(); ctx.arc(fb.anchorX, fb.anchorY, 24, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(229, 164, 53, 0.42)"; ctx.lineWidth = 2; ctx.stroke();
-          ctx.fillStyle = "rgba(255, 243, 212, 0.22)"; ctx.fill();
-          ctx.beginPath(); ctx.arc(clampedX, clampedY, 8, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(229, 164, 53, 0.78)"; ctx.fill();
+          ctx.beginPath(); ctx.arc(fb.anchorX, fb.anchorY, 26, 0, Math.PI * 2);
+          ctx.strokeStyle = CFG.isDark ? "rgba(244, 198, 92, 0.34)" : "rgba(218, 156, 46, 0.38)";
+          ctx.lineWidth = 1.6; ctx.stroke();
+          ctx.fillStyle = CFG.isDark ? "rgba(244, 198, 92, 0.08)" : "rgba(255, 243, 212, 0.20)";
+          ctx.fill();
+          if (fb.lockedDir) {
+            const angMap = { right: 0, down: Math.PI / 2, left: Math.PI, up: -Math.PI / 2 };
+            const a = angMap[fb.lockedDir];
+            if (typeof a === "number") {
+              ctx.beginPath();
+              ctx.arc(fb.anchorX, fb.anchorY, 26, a - 0.55, a + 0.55);
+              ctx.strokeStyle = "rgba(232, 168, 52, 0.90)";
+              ctx.lineWidth = 2.6;
+              ctx.lineCap = "round";
+              ctx.stroke();
+            }
+          }
+          ctx.beginPath(); ctx.arc(clampedX, clampedY, 7.5, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(229, 164, 53, 0.80)"; ctx.fill();
           ctx.restore();
         }
 
         return {
-          CFG, applyTheme, lerpHex, castShadowRect,
+          CFG, applyTheme, roundRect, lerpHex, castShadowRect,
           drawIslandBase, drawWall, drawGoal, drawIceWallPool, drawAmberWallDormant, drawDormantBoxPad,
           drawIceWall, drawAmberWall,
           drawWoodBox, drawIceBox, drawAmberBox, drawSunTower, drawLantern, drawSpotlight, drawMirror,
           drawBeams, drawOcclusionShadows, drawLitRims, drawHero,
-          drawGuideArrow, drawMacroHint, drawGoalRipple, drawWalkTarget, drawTouchFeedback
+          drawGuideArrow, drawOpticalGuide, drawMacroHint, drawGoalRipple, drawWalkTarget, drawTouchFeedback
         };
       })();
 
@@ -3711,12 +4520,47 @@
       const STORAGE_KEY = "lumenbox_v1_progress";
       const progress = {
         records: {},
-        hintsLeft: 5,
+        hintsLeft: STARLIGHT_CFG.init,
+        starlightV2: true,
+        lastDailyDate: "",
+        volumePlatRewarded: [],
+        trialSkins: null,
+        skippedLevels: [],
+        clearCountSinceAd: 0,
         lastIdx: 0,
         themeId: "morning",
-        heroId: "traveler",
-        beamId: "gold"
+        heroId: "traveler"
       };
+
+      function getTodayDateStr() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, "0");
+        const day = String(d.getDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
+      }
+
+      function addStarlight(amount) {
+        if (amount <= 0) return 0;
+        const before = progress.hintsLeft;
+        progress.hintsLeft = Math.min(STARLIGHT_CFG.max, progress.hintsLeft + amount);
+        return progress.hintsLeft - before;
+      }
+
+      function claimDailyStarlight() {
+        const today = getTodayDateStr();
+        if (!progress.lastDailyDate) {
+          // 首次建档日：保留精准的初始星芒（2 颗），次日起自动触发每日首登补给
+          progress.lastDailyDate = today;
+          saveProgress();
+          return 0;
+        }
+        if (progress.lastDailyDate === today) return 0;
+        progress.lastDailyDate = today;
+        const gained = addStarlight(STARLIGHT_CFG.dailyLogin);
+        saveProgress();
+        return gained;
+      }
 
       function getChapterSlots(cNum) {
         const chapLvls = LEVELS.filter(l => l.chapter === cNum);
@@ -3747,16 +4591,25 @@
             const p = JSON.parse(raw);
             if (p && typeof p === "object") {
               if (p.records && typeof p.records === "object") progress.records = p.records;
-              if (typeof p.hintsLeft === "number") progress.hintsLeft = Math.max(0, Math.min(99, p.hintsLeft));
+              if (typeof p.hintsLeft === "number") {
+                const hasCleared = Object.keys(progress.records).length > 0;
+                if (!p.starlightV2 && !hasCleared && p.hintsLeft === 5) {
+                  progress.hintsLeft = STARLIGHT_CFG.init;
+                } else {
+                  progress.hintsLeft = Math.max(0, Math.min(STARLIGHT_CFG.max, p.hintsLeft));
+                }
+              }
+              if (typeof p.lastDailyDate === "string") progress.lastDailyDate = p.lastDailyDate;
+              if (Array.isArray(p.volumePlatRewarded)) progress.volumePlatRewarded = p.volumePlatRewarded.slice();
+              if (p.trialSkins && typeof p.trialSkins === "object") progress.trialSkins = p.trialSkins;
+              if (Array.isArray(p.skippedLevels)) progress.skippedLevels = p.skippedLevels.slice();
+              if (typeof p.clearCountSinceAd === "number") progress.clearCountSinceAd = Math.max(0, p.clearCountSinceAd);
               if (typeof p.lastIdx === "number") progress.lastIdx = p.lastIdx;
               if (typeof p.themeId === "string" && THEMES.some(t => t.id === p.themeId)) progress.themeId = p.themeId;
               if (typeof p.heroId === "string") {
                 const legacyHeroMap = { bamboo: "traveler", celadon: "traveler", snow: "glacier", dual: "amber" };
                 const mappedHero = legacyHeroMap[p.heroId] || p.heroId;
                 if (HERO_SKINS.some(h => h.id === mappedHero)) progress.heroId = mappedHero;
-              }
-              if (typeof p.beamId === "string" && BEAM_SKINS.some(b => b.id === p.beamId)) {
-                progress.beamId = p.beamId;
               }
             }
           }
@@ -3836,7 +4689,7 @@
         initDyn: null,
         dyn: null,
         light: null,
-        ghost: { active: false, saved: null, queue: [], timer: 0 },
+        endgameView: { unlockedLevelId: null, active: false, snapDyn: null, snapLight: null, steps: 0, eVis: new Map(), icePhase: [], amberPhase: [] },
         history: [],
         steps: 0,
         won: false,
@@ -3855,6 +4708,8 @@
         clearStarTimers: [],
         hintArrow: null,
         macroHint: null,
+        opticalGuide: null,
+        usedGuideThisRun: false,
         walkQueue: [],
         walkTarget: null,
         walkTimer: 0,
@@ -3915,6 +4770,7 @@
       function closeHintPopover() {
         const pop = document.getElementById("hintPopover");
         if (pop) pop.classList.remove("open");
+        document.body.classList.remove("hint-open");
       }
 
       function cancelAutoWalk() {
@@ -3937,69 +4793,250 @@
       }
 
       function spawnHeroTrailParticles(r, c, heroId) {
-        if (heroId === "traveler") return;
+        if (heroId !== "star") return;
         const cnt = 3;
         for (let i = 0; i < cnt; i++) {
           const ang = Math.random() * Math.PI * 2;
           const spd = 0.0005 + Math.random() * 0.0009;
-          let color = "#A8E6FF", shape = "diamond", life = 480;
-          if (heroId === "star") {
-            color = i % 2 === 0 ? "#FFE694" : "#FFF4CC";
-            shape = "star";
-            life = 520;
-          } else if (heroId === "amber") {
-            color = i % 2 === 0 ? "#FFE594" : "#F5B842";
-            shape = "diamond";
-            life = 500;
-          }
+          const color = i % 2 === 0 ? "#FFE694" : "#FFF4CC";
+          const life = 520;
           game.particles.push({
             r: r + 0.5 + (Math.random() - 0.5) * 0.24,
             c: c + 0.5 + (Math.random() - 0.5) * 0.24,
-            vr: Math.sin(ang) * spd + (shape === "diamond" ? 0.00035 : -0.00018),
+            vr: Math.sin(ang) * spd - 0.00018,
             vc: Math.cos(ang) * spd,
             rot: Math.random() * Math.PI,
             vrot: (Math.random() - 0.5) * 0.007,
-            color, shape,
+            color, shape: "star",
             size: 2.2 + Math.random() * 1.6,
             life, maxLife: life
           });
         }
       }
 
-      function stopGhostPreview(restore = true) {
-        if (!game.ghost.active) return;
-        const saved = game.ghost.saved;
-        game.ghost.active = false;
-        game.ghost.saved = null;
-        game.ghost.queue = [];
-        game.ghost.timer = 0;
-        const pill = document.getElementById("ghostPreviewPill");
+      function clearOpticalGuide() {
+        game.opticalGuide = null;
+        const pill = document.getElementById("guidePill");
         if (pill) pill.classList.remove("show");
-        if (restore && saved) {
-          game.dyn = saved.dyn;
-          game.light = GameEngine.computeLighting(game.staticMap, game.dyn, true);
-          game.pVis = { vr: game.dyn.player.r, vc: game.dyn.player.c, hop: 0, bumpDr: 0, bumpDc: 0, bumpT: 0, pushSquash: 0, pushDr: 0, pushDc: 0 };
-          game.eVis.clear();
-          game.dyn.entities.forEach(e => game.eVis.set(e.id, {
-            vr: e.r, vc: e.c, hover: 0,
-            phase: GameEngine.isEntitySolid(game.dyn, game.light.lit, e) ? 1 : 0
-          }));
-          updateHUD();
-        }
       }
 
-      function startGhostPreview(demoSteps) {
-        if (!demoSteps || !demoSteps.length || game.inCover || game.won) return;
-        stopGhostPreview(true);
-        cancelAutoWalk();
-        closeHintPopover();
-        game.ghost.saved = { dyn: GameEngine.cloneDyn(game.dyn) };
-        game.ghost.queue = demoSteps.slice();
-        game.ghost.timer = 160;
-        game.ghost.active = true;
-        game.macroHint = null;
-        const pill = document.getElementById("ghostPreviewPill");
-        if (pill) pill.classList.add("show");
+      function updateGuidePill() {
+        const pill = document.getElementById("guidePill");
+        const txt = document.getElementById("guidePillText");
+        if (!pill || !txt) return;
+        const gd = game.opticalGuide;
+        if (!gd || game.inCover || game.won || game.endgameView.active) {
+          pill.classList.remove("show");
+          return;
+        }
+        if (gd.type === "push") {
+          const stepsLeft = Math.abs(gd.toCell.r - gd.fromCell.r) + Math.abs(gd.toCell.c - gd.fromCell.c);
+          txt.textContent = stepsLeft > 1
+            ? `推「${gd.entityName}」向 ${gd.move.sym}（${stepsLeft} 格）`
+            : `推「${gd.entityName}」向 ${gd.move.sym}`;
+        } else {
+          txt.textContent = "走至光环处即可通关";
+        }
+        pill.classList.add("show");
+      }
+
+      function activateOpticalGuide(node) {
+        if (!node || node.status !== "ok") return;
+        game.opticalGuide = {
+          type: node.type,
+          entityId: node.entityId,
+          entityKind: node.entityKind,
+          entityName: node.entityName,
+          fromCell: { r: node.fromCell.r, c: node.fromCell.c },
+          toCell: { r: node.toCell.r, c: node.toCell.c },
+          stanceCell: { r: node.stanceCell.r, c: node.stanceCell.c },
+          move: node.move,
+          pushCount: node.pushCount,
+          walkCoords: node.walkCoords ? node.walkCoords.map(p => ({ r: p.r, c: p.c })) : [],
+          walkSteps: node.walkSteps ? node.walkSteps.slice() : [],
+          remainingMoves: node.nodeSteps ? node.nodeSteps.slice() : []
+        };
+        game.usedGuideThisRun = true;
+        updateGuidePill();
+      }
+
+      function syncOpticalGuideAfterMove(dr, dc, pushed, pushedId) {
+        const gd = game.opticalGuide;
+        if (!gd) return;
+
+        // 检查是否沿着指引预定步序推进
+        const matchedFirst = gd.remainingMoves && gd.remainingMoves.length > 0 &&
+          gd.remainingMoves[0].dr === dr && gd.remainingMoves[0].dc === dc;
+        if (matchedFirst) {
+          gd.remainingMoves.shift();
+          if (gd.walkSteps && gd.walkSteps.length > 0 && !pushed) {
+            gd.walkSteps.shift();
+            if (gd.walkCoords && gd.walkCoords.length > 1) gd.walkCoords.shift();
+          }
+        }
+
+        if (gd.type === "win") {
+          if (game.won || (game.dyn.player.r === gd.toCell.r && game.dyn.player.c === gd.toCell.c)) {
+            clearOpticalGuide();
+            return;
+          }
+          if (pushed) {
+            clearOpticalGuide();
+            return;
+          }
+          if (!matchedFirst) {
+            const altWalk = findDynamicWalkPath(game.staticMap, game.dyn, gd.toCell.r, gd.toCell.c);
+            if (altWalk && altWalk.length > 0) {
+              const coords = [{ r: game.dyn.player.r, c: game.dyn.player.c }];
+              let cr = game.dyn.player.r, cc = game.dyn.player.c;
+              altWalk.forEach(m => { cr += m.dr; cc += m.dc; coords.push({ r: cr, c: cc }); });
+              gd.walkSteps = altWalk;
+              gd.walkCoords = coords;
+            } else {
+              gd.walkSteps = [];
+              gd.walkCoords = [];
+            }
+          }
+          updateGuidePill();
+          return;
+        }
+
+        // push 节点追踪
+        const ent = game.dyn.entities.find(e => e.id === gd.entityId);
+        if (!ent) { clearOpticalGuide(); return; }
+
+        // 已推至目标落点格 -> 本节点圆满完成！
+        if (ent.r === gd.toCell.r && ent.c === gd.toCell.c) {
+          clearOpticalGuide();
+          if (!game.won) showToast("✦ 已完成本步指引", 1300);
+          return;
+        }
+
+        // 若推动了其他物体，说明玩家已自主切换策略，静默关闭指引
+        if (pushed && pushedId !== gd.entityId) {
+          clearOpticalGuide();
+          return;
+        }
+
+        // 检查目标物体是否仍位于 [fromCell .. toCell] 的同向推轨上
+        const drM = gd.move.dr, dcM = gd.move.dc;
+        const remDr = gd.toCell.r - ent.r, remDc = gd.toCell.c - ent.c;
+        const onLine = (drM === 0 ? (remDr === 0 && remDc * dcM > 0) : (remDc === 0 && remDr * drM > 0));
+        if (!onLine) {
+          clearOpticalGuide();
+          return;
+        }
+
+        gd.fromCell = { r: ent.r, c: ent.c };
+        gd.stanceCell = { r: ent.r - drM, c: ent.c - dcM };
+        gd.pushCount = Math.abs(remDr) + Math.abs(remDc);
+
+        if (pushed) {
+          gd.walkSteps = [];
+          gd.walkCoords = [];
+        } else if (!matchedFirst) {
+          // 玩家走了替代路线：尝试即时重算到站位格的柔和虚线
+          const altWalk = findDynamicWalkPath(game.staticMap, game.dyn, gd.stanceCell.r, gd.stanceCell.c);
+          if (altWalk) {
+            const coords = [{ r: game.dyn.player.r, c: game.dyn.player.c }];
+            let cr = game.dyn.player.r, cc = game.dyn.player.c;
+            altWalk.forEach(m => { cr += m.dr; cc += m.dc; coords.push({ r: cr, c: cc }); });
+            gd.walkSteps = altWalk;
+            gd.walkCoords = coords;
+          } else {
+            gd.walkSteps = [];
+            gd.walkCoords = [];
+          }
+        }
+        updateGuidePill();
+      }
+
+      function clearEndgameView() {
+        game.endgameView.unlockedLevelId = null;
+        game.endgameView.active = false;
+        game.endgameView.snapDyn = null;
+        game.endgameView.snapLight = null;
+        game.endgameView.steps = 0;
+        game.endgameView.eVis = new Map();
+        game.endgameView.icePhase = [];
+        game.endgameView.amberPhase = [];
+        const pill = document.getElementById("endgamePill");
+        if (pill) pill.classList.remove("show");
+        const eyeBtn = document.getElementById("btnEndgameToggle");
+        if (eyeBtn) { eyeBtn.style.display = "none"; eyeBtn.classList.remove("active"); }
+      }
+
+      function setEndgameActive(flag) {
+        const lvl = LEVELS[game.levelIdx];
+        const canShow = Boolean(flag && lvl && game.endgameView.unlockedLevelId === lvl.id && game.endgameView.snapDyn);
+        game.endgameView.active = canShow;
+        const pill = document.getElementById("endgamePill");
+        if (pill) {
+          pill.classList.toggle("show", canShow);
+          if (canShow) {
+            const stEl = document.getElementById("endgameOptSteps");
+            if (stEl) stEl.textContent = game.endgameView.steps || GameEngine.getOptimalSteps(lvl) || "?";
+          }
+        }
+        const eyeBtn = document.getElementById("btnEndgameToggle");
+        if (eyeBtn) eyeBtn.classList.toggle("active", canShow);
+        if (canShow) {
+          cancelAutoWalk();
+          closeHintPopover();
+        }
+        updateGuidePill();
+      }
+
+      function computeFinalStateFallback(staticMap, initDyn, optimalPathStr) {
+        let moves = GameEngine.decodePathString ? GameEngine.decodePathString(optimalPathStr || "") : [];
+        if (!moves.length) {
+          const solved = GameEngine.solveFromState(staticMap, initDyn, 60000, 420);
+          if (!solved || !solved.solved) return null;
+          moves = solved.path;
+        }
+        let d = GameEngine.cloneDyn(initDyn);
+        let lit = GameEngine.computeLighting(staticMap, d, false).lit;
+        for (let i = 0; i < moves.length; i++) {
+          const mv = moves[i];
+          const r = GameEngine.stepState(staticMap, d, lit, mv.dr, mv.dc, mv.dir);
+          if (!r) return null;
+          d = r.dyn;
+          lit = r.lit;
+        }
+        if (!GameEngine.isWon(staticMap, d, lit)) return null;
+        return { dyn: d, light: GameEngine.computeLighting(staticMap, d, true), steps: moves.length };
+      }
+
+      function prepareEndgameSnapshotForCurrentLevel() {
+        const lvl = LEVELS[game.levelIdx];
+        if (!lvl || !game.staticMap || !game.initDyn) return false;
+        const finalRes = typeof GameEngine.computeOptimalFinalState === "function"
+          ? GameEngine.computeOptimalFinalState(game.staticMap, game.initDyn, lvl.optimalPath || "")
+          : computeFinalStateFallback(game.staticMap, game.initDyn, lvl.optimalPath || "");
+        if (!finalRes) return false;
+        const snapDyn = finalRes.dyn;
+        const snapLight = finalRes.light;
+        const eVis = new Map();
+        snapDyn.entities.forEach(e => {
+          eVis.set(e.id, {
+            vr: e.r, vc: e.c, hover: 0,
+            phase: GameEngine.isEntitySolid(snapDyn, snapLight.lit, e) ? 1 : 0
+          });
+        });
+        const icePhase = game.staticMap.iceWalls.map(w =>
+          (!snapLight.lit[w.r][w.c] && !GameEngine.isTerrainSuppressed(snapDyn, snapLight.lit, w.r, w.c)) ? 1 : 0
+        );
+        const amberPhase = game.staticMap.treeWalls.map(w =>
+          (snapLight.lit[w.r][w.c] && !GameEngine.isTerrainSuppressed(snapDyn, snapLight.lit, w.r, w.c)) ? 1 : 0
+        );
+        game.endgameView.unlockedLevelId = lvl.id;
+        game.endgameView.snapDyn = snapDyn;
+        game.endgameView.snapLight = snapLight;
+        game.endgameView.steps = finalRes.steps;
+        game.endgameView.eVis = eVis;
+        game.endgameView.icePhase = icePhase;
+        game.endgameView.amberPhase = amberPhase;
+        return true;
       }
 
       function resizeCanvas() {
@@ -4012,9 +5049,14 @@
 
         if (!game.staticMap) return;
         const dpadOpen = document.getElementById("dpadBox").classList.contains("open");
+        const adSafeBottom = AdBridge.getBannerSafeBottom();
+        const hudBotEl = document.getElementById("hudBottom");
+        if (hudBotEl) hudBotEl.style.bottom = adSafeBottom ? `calc(max(18px, env(safe-area-inset-bottom)) + ${adSafeBottom}px)` : "";
+        const hintPopEl = document.getElementById("hintPopover");
+        if (hintPopEl) hintPopEl.style.bottom = adSafeBottom ? `calc(max(76px, env(safe-area-inset-bottom) + 68px) + ${adSafeBottom}px)` : "";
         const padX = Math.max(22, w * 0.06);
         const padTop = game.inCover ? 156 : 74;
-        const padBot = game.inCover ? 156 : (dpadOpen ? Math.min(204, Math.round(h * 0.28)) : 92);
+        const padBot = game.inCover ? 156 : ((dpadOpen ? Math.min(204, Math.round(h * 0.28)) : 92) + adSafeBottom);
         const availW = Math.max(180, w - padX * 2);
         const availH = Math.max(160, h - padTop - padBot);
         const ts = Math.max(30, Math.min(78, Math.floor(Math.min(availW / game.staticMap.cols, availH / game.staticMap.rows))));
@@ -4053,14 +5095,15 @@
 
       function enterCover() {
         game.inCover = true;
-        stopGhostPreview(false);
+        clearEndgameView();
+        clearOpticalGuide();
         stopAllControlHolds();
         cancelAutoWalk();
         clearTimeout(game.deadlockTimer);
         clearStarRevealTimers();
         document.body.classList.add("in-cover");
         document.getElementById("clearOverlay").classList.remove("open");
-        document.getElementById("hintPopover").classList.remove("open");
+        closeHintPopover();
         updateCoverStats();
         resetCoverDemo();
       }
@@ -4093,7 +5136,8 @@
         cancelAutoWalk();
 
         const lvl = LEVELS[safeIdx];
-        stopGhostPreview(false);
+        if (game.endgameView.unlockedLevelId !== lvl.id) clearEndgameView();
+        else setEndgameActive(false);
         const parsed = GameEngine.parseMap(lvl.map);
         game.staticMap = parsed.staticMap;
         game.initDyn = GameEngine.cloneDyn(parsed.dynState);
@@ -4106,6 +5150,8 @@
         game.boardIntro = 0;
         game.hintArrow = null;
         game.macroHint = null;
+        clearOpticalGuide();
+        game.usedGuideThisRun = false;
         game.particles = [];
         game.ripples = [];
 
@@ -4130,7 +5176,7 @@
         document.getElementById("clearOverlay").classList.remove("open");
         document.getElementById("chaptersOverlay").classList.remove("open");
         document.getElementById("themesOverlay").classList.remove("open");
-        document.getElementById("hintPopover").classList.remove("open");
+        closeHintPopover();
 
         resizeCanvas();
         updateHUD();
@@ -4138,7 +5184,7 @@
 
       function restartLevelWithUndo() {
         if (game.inCover) return;
-        stopGhostPreview(true);
+        setEndgameActive(false);
         stopAllControlHolds();
         closeHintPopover();
         if (game.won) {
@@ -4170,6 +5216,8 @@
         game.deadlock = false;
         game.hintArrow = null;
         game.macroHint = null;
+        clearOpticalGuide();
+        game.usedGuideThisRun = false;
         game.particles = [];
         game.ripples = [];
         game.boardIntro = 0.25;
@@ -4210,21 +5258,18 @@
         return false;
       }
 
-      function scheduleDeadlockCheck() {
+      function nudgeResetButton() {
         clearTimeout(game.deadlockTimer);
-        game.deadlock = false;
-        const snapStatic = game.staticMap;
-        const snapDyn = GameEngine.cloneDyn(game.dyn);
-        const snapStep = game.steps;
+        game.deadlock = true;
+        updateHUD();
         game.deadlockTimer = setTimeout(() => {
-          if (game.inCover || game.won || game.steps !== snapStep) return;
-          game.deadlock = GameEngine.checkDeadlock(snapStatic, snapDyn, 6);
+          game.deadlock = false;
           updateHUD();
-        }, 85);
+        }, 2000);
       }
 
       function move(dr, dc, dir, fromAutoWalk = false) {
-        if (game.ghost.active) { stopGhostPreview(true); return false; }
+        if (game.endgameView.active) { setEndgameActive(false); return false; }
         if (game.inCover || game.won || hasOpenModal()) return false;
         if (!fromAutoWalk) {
           cancelAutoWalk();
@@ -4275,6 +5320,7 @@
         }
         spawnHeroTrailParticles(game.dyn.player.r, game.dyn.player.c, progress.heroId);
         game.steps++;
+        syncOpticalGuideAfterMove(dr, dc, res.pushed, res.pushedId);
 
         let melted = false, frozen = false;
         game.staticMap.iceWalls.forEach((w, i) => {
@@ -4315,8 +5361,10 @@
         });
 
         if (GameEngine.isWon(game.staticMap, game.dyn, game.light.lit)) {
+          game.lastMovePushed = Boolean(res.pushed);
           game.won = true;
           game.deadlock = false;
+          clearOpticalGuide();
           stopAllControlHolds();
           cancelAutoWalk();
           clearTimeout(game.deadlockTimer);
@@ -4328,14 +5376,15 @@
         const nowLocked = countLockedGoals();
         if (nowLocked > prevLocked) audio.lockNote(nowLocked);
 
-        if (res.pushed) scheduleDeadlockCheck();
-        else { clearTimeout(game.deadlockTimer); game.deadlock = false; }
+        game.lastMovePushed = Boolean(res.pushed);
+        clearTimeout(game.deadlockTimer);
+        game.deadlock = false;
         updateHUD();
         return true;
       }
 
       function undo() {
-        if (game.ghost.active) { stopGhostPreview(true); return false; }
+        if (game.endgameView.active) { setEndgameActive(false); return false; }
         if (game.inCover || !game.history.length || game.won || hasOpenModal()) return false;
         closeHintPopover();
         cancelAutoWalk();
@@ -4348,9 +5397,9 @@
         game.deadlock = false;
         game.hintArrow = null;
         game.macroHint = null;
+        clearOpticalGuide();
         audio.undo();
         updateHUD();
-        scheduleDeadlockCheck();
         return true;
       }
 
@@ -4396,31 +5445,48 @@
         clearStarRevealTimers();
         const lvl = LEVELS[game.levelIdx];
         const opt = GameEngine.getOptimalSteps(lvl);
-        const evalRes = GameEngine.evaluateClear(game.steps, opt);
+        const rawEval = GameEngine.evaluateClear(game.steps, opt);
+        const guideBlockedPlat = Boolean(rawEval.platinum && game.usedGuideThisRun);
+        const evalRes = { cleared: true, platinum: Boolean(rawEval.platinum && !game.usedGuideThisRun) };
         const beforeTotals = getProgressTotals();
         const old = progress.records[lvl.id];
         const isNewBest = !old || game.steps < old.bestSteps;
         const bestSteps = isNewBest ? game.steps : old.bestSteps;
-
-        const isFirstClear = !old || !(old.cleared || old.bestSteps > 0);
-        const isFirstPlat = Boolean(evalRes.platinum && !(old && old.platinum));
-        let hintGain = 0;
-        if (isFirstClear) hintGain += 1;
-        if (isFirstPlat) hintGain += 1;
-        if (hintGain > 0 && progress.hintsLeft < 20) {
-          progress.hintsLeft = Math.min(20, progress.hintsLeft + hintGain);
-        }
 
         progress.records[lvl.id] = {
           bestSteps,
           cleared: true,
           platinum: Boolean((old && old.platinum) || evalRes.platinum)
         };
+        progress.clearCountSinceAd = (progress.clearCountSinceAd || 0) + 1;
+
+        const chapSlots = lvl.chapter !== 99 ? getChapterSlots(lvl.chapter) : [];
+        const isChapDone = chapSlots.length > 0 && chapSlots.every(s => {
+          const r = getSlotRecord(s);
+          return Boolean(r && (r.cleared || r.bestSteps > 0));
+        });
+        const isChapAllPlat = chapSlots.length > 0 && chapSlots.every(s => {
+          const r = getSlotRecord(s);
+          return Boolean(r && r.platinum);
+        });
+
+        let volumePlatStarlight = 0;
+        if (isChapAllPlat && !progress.volumePlatRewarded.includes(lvl.chapter)) {
+          progress.volumePlatRewarded.push(lvl.chapter);
+          volumePlatStarlight = addStarlight(STARLIGHT_CFG.volumePlatBonus);
+        }
+
         saveProgress();
         updateCoverStats();
+        updateHUD();
         const afterTotals = getProgressTotals();
 
         const newlyUnlocked = [];
+        if (volumePlatStarlight > 0 && CHAPTER_META[lvl.chapter]) {
+          newlyUnlocked.push(`${formatVolumeNum(lvl.chapter)}蓝星圆满 · 星芒 +${volumePlatStarlight}`);
+        } else if (isChapAllPlat && progress.volumePlatRewarded.includes(lvl.chapter) && evalRes.platinum && !(old && old.platinum) && CHAPTER_META[lvl.chapter]) {
+          newlyUnlocked.push(`${formatVolumeNum(lvl.chapter)}星环圆满（星芒已满）`);
+        }
         REWARD_MILESTONES.blue.forEach(ms => {
           if (beforeTotals.plat < ms.count && afterTotals.plat >= ms.count) {
             newlyUnlocked.push(`蓝星 ${ms.count} 礼：${ms.name}`);
@@ -4430,12 +5496,6 @@
           if (beforeTotals.clearedMain < ms.count && afterTotals.clearedMain >= ms.count) {
             newlyUnlocked.push(`金星 ${ms.count} 礼：场景「${ms.name}」`);
           }
-        });
-
-        const chapSlots = lvl.chapter !== 99 ? getChapterSlots(lvl.chapter) : [];
-        const isChapDone = chapSlots.length > 0 && chapSlots.every(s => {
-          const r = getSlotRecord(s);
-          return Boolean(r && (r.cleared || r.bestSteps > 0));
         });
 
         game.staticMap.goals.forEach(g => {
@@ -4455,9 +5515,11 @@
             bestText: isNewBest && old ? `${bestSteps} 新纪录` : String(bestSteps),
             opt,
             platinum: evalRes.platinum,
+            guideBlockedPlat,
             newlyUnlocked,
-            hintGain,
-            chapTitle: isChapDone && CHAPTER_META[lvl.chapter] ? `${CHAPTER_META[lvl.chapter].title} · 十二时辰圆满` : "",
+            chapTitle: isChapAllPlat && CHAPTER_META[lvl.chapter]
+              ? `${formatVolumeTitle(lvl.chapter, CHAPTER_META[lvl.chapter])} · 蓝星圆满`
+              : (isChapDone && CHAPTER_META[lvl.chapter] ? `${formatVolumeTitle(lvl.chapter, CHAPTER_META[lvl.chapter])} · 全卷通关` : ""),
             isPreview: false
           });
         }, evalRes.platinum ? 460 : 380);
@@ -4498,6 +5560,9 @@
         if (opts.platinum) {
           optPill.className = "opt-hint-pill achieved";
           optPill.textContent = `✦ 达成 ${opts.opt} 步极简最优解 · 摘得蓝星`;
+        } else if (opts.guideBlockedPlat) {
+          optPill.className = "opt-hint-pill";
+          optPill.textContent = `已用光路指引过关 · 独立复现 ${opts.opt} 步即可摘蓝星`;
         } else if (opts.opt) {
           const diff = Math.max(1, opts.steps - opts.opt);
           optPill.className = "opt-hint-pill";
@@ -4514,7 +5579,7 @@
           if (nextBlueMs) {
             rewardTip.innerHTML = `蓝星 <b>${plat}/${nextBlueMs.count}</b> · 再获 ${nextBlueMs.count - plat} 颗解锁 ${nextBlueMs.name}`;
           } else {
-            rewardTip.innerHTML = `✦ 已集齐全部 <b>60 蓝星</b> 典藏动效（当前 ${plat}/72）`;
+            rewardTip.innerHTML = `✦ 已集齐全部 <b>60 蓝星</b> 典藏（当前 ${plat}/72）`;
           }
           rewardTip.classList.add("show");
         } else if (nextGoldMs) {
@@ -4587,25 +5652,29 @@
       }
 
       const touchCtrl = TouchInputController.create({
-        canAccept: () => !game.inCover && !game.won && !game.ghost.active && !hasOpenModal(),
-        onDirection: (dr, dc, dir) => { move(dr, dc, dir); },
+        canAccept: () => !game.inCover && !game.won && !game.endgameView.active && !hasOpenModal(),
+        onDirection: (dr, dc, dir) => {
+          const moved = move(dr, dc, dir);
+          return { moved, pushed: moved && Boolean(game.lastMovePushed) };
+        },
         onTap: (x, y) => {
           if (!game.staticMap || !game.dyn.player) return;
           const c = Math.floor((x - game.bx) / game.ts);
           const r = Math.floor((y - game.by) / game.ts);
           if (r < 0 || r >= game.staticMap.rows || c < 0 || c >= game.staticMap.cols) return;
 
-          // 如果点击了「关键一推」高亮的目标格，直接自动寻路走过去执行该关键动作！
-          if (game.macroHint && game.macroHint.targetCell && game.macroHint.targetCell.r === r && game.macroHint.targetCell.c === c) {
-            const mh = game.macroHint;
-            if (mh.walkSteps && mh.walkSteps.length > 0) {
+          // 若光路指引激活，点高亮物体/落点格/站位格可一键自动走位至推箱站位（或空手通关格）
+          if (game.opticalGuide) {
+            const gd = game.opticalGuide;
+            const hitFrom = gd.fromCell && gd.fromCell.r === r && gd.fromCell.c === c;
+            const hitTo = gd.toCell && gd.toCell.r === r && gd.toCell.c === c;
+            const hitStance = gd.stanceCell && gd.stanceCell.r === r && gd.stanceCell.c === c;
+            if ((hitFrom || hitTo || hitStance) && gd.walkSteps && gd.walkSteps.length > 0) {
               audio.ensure();
-              game.walkQueue = mh.walkSteps.slice();
-              game.walkTarget = { r: mh.walkCoords[mh.walkCoords.length - 1].r, c: mh.walkCoords[mh.walkCoords.length - 1].c };
-              game.walkTimer = 112;
-              return;
-            } else if (mh.actionMove) {
-              move(mh.actionMove.dr, mh.actionMove.dc, mh.actionMove.dir);
+              game.walkQueue = gd.walkSteps.slice();
+              const dest = gd.type === "win" ? gd.toCell : gd.stanceCell;
+              game.walkTarget = { r: dest.r, c: dest.c };
+              game.walkTimer = 132;
               return;
             }
           }
@@ -4622,7 +5691,7 @@
             audio.ensure();
             game.walkQueue = path;
             game.walkTarget = { r, c };
-            game.walkTimer = 112;
+            game.walkTimer = 132;
           }
         }
       });
@@ -4913,6 +5982,7 @@
                 } else {
                   game.pVis.hop = 1;
                 }
+                spawnHeroTrailParticles(game.dyn.player.r, game.dyn.player.c, progress.heroId);
                 game.staticMap.iceWalls.forEach((w, idx) => {
                   const nowS = !game.light.lit[w.r][w.c] && !GameEngine.isTerrainSuppressed(game.dyn, game.light.lit, w.r, w.c);
                   if (prevIceSolid[idx] !== nowS) {
@@ -4932,32 +6002,9 @@
               }
             }
           }
-        } else if (game.ghost.active) {
-          game.ghost.timer += dt;
-          if (game.ghost.timer >= 290) {
-            game.ghost.timer = 0;
-            if (game.ghost.queue.length === 0) {
-              stopGhostPreview(true);
-              showToast("推演结束 · 轮到你来实操", 1600);
-            } else {
-              const gmv = game.ghost.queue.shift();
-              const gres = GameEngine.stepState(game.staticMap, game.dyn, game.light.lit, gmv.dr, gmv.dc, gmv.dir);
-              if (gres) {
-                game.dyn = gres.dyn;
-                game.light = GameEngine.computeLighting(game.staticMap, game.dyn, true);
-                if (gres.pushed) {
-                  game.pVis.pushSquash = 1; game.pVis.pushDr = gmv.dr; game.pVis.pushDc = gmv.dc;
-                } else {
-                  game.pVis.hop = 1;
-                }
-              } else {
-                stopGhostPreview(true);
-              }
-            }
-          }
-        } else if (game.walkQueue.length > 0 && !game.won) {
+        } else if (!game.endgameView.active && game.walkQueue.length > 0 && !game.won) {
           game.walkTimer += dt;
-          if (game.walkTimer >= 112) {
+          if (game.walkTimer >= 132) {
             game.walkTimer = 0;
             const nextMv = game.walkQueue.shift();
             const ok = move(nextMv.dr, nextMv.dc, nextMv.dir, true);
@@ -4969,43 +6016,54 @@
         if (!game.staticMap || !game.dyn || !game.light) return;
 
         const { rows, cols, walls, suns, iceWalls, treeWalls, goals } = game.staticMap;
-        const { lit } = game.light;
+        const isEndgame = Boolean(!game.inCover && game.endgameView.active && game.endgameView.snapDyn && game.endgameView.snapLight);
+        const rDyn = isEndgame ? game.endgameView.snapDyn : game.dyn;
+        const lit = isEndgame ? game.endgameView.snapLight.lit : game.light.lit;
         const ts = game.ts, bx = game.bx, by = game.by;
 
-        // 提前推进主角与实体的连续滑动位置，用于计算无硬切实时光路
-        game.pVis.vr += (game.dyn.player.r - game.pVis.vr) * lerp;
-        game.pVis.vc += (game.dyn.player.c - game.pVis.vc) * lerp;
-        game.pVis.hop = Math.max(0, game.pVis.hop - dt * 0.0068);
-        game.pVis.pushSquash = Math.max(0, game.pVis.pushSquash - dt * 0.0072);
-        game.pVis.bumpT = Math.max(0, game.pVis.bumpT - dt * 0.006);
+        if (!isEndgame) {
+          // 提前推进主角与实体的连续滑动位置，用于计算无硬切实时光路
+          game.pVis.vr += (game.dyn.player.r - game.pVis.vr) * lerp;
+          game.pVis.vc += (game.dyn.player.c - game.pVis.vc) * lerp;
+          game.pVis.hop = Math.max(0, game.pVis.hop - dt * 0.0068);
+          game.pVis.pushSquash = Math.max(0, game.pVis.pushSquash - dt * 0.0072);
+          game.pVis.bumpT = Math.max(0, game.pVis.bumpT - dt * 0.006);
 
-        game.dyn.entities.forEach(e => {
-          let vis = game.eVis.get(e.id);
-          if (!vis) {
-            vis = { vr: e.r, vc: e.c, hover: 0, phase: GameEngine.isEntitySolid(game.dyn, lit, e) ? 1 : 0 };
-            game.eVis.set(e.id, vis);
-          }
-          vis.vr += (e.r - vis.vr) * lerp;
-          vis.vc += (e.c - vis.vc) * lerp;
-          const solid = GameEngine.isEntitySolid(game.dyn, lit, e);
-          vis.phase += ((solid ? 1 : 0) - vis.phase) * Math.min(1, dt * 0.015);
-          const isAdj = !game.inCover && solid && (Math.abs(game.dyn.player.r - e.r) + Math.abs(game.dyn.player.c - e.c) === 1);
-          vis.hover += ((isAdj ? 1 : 0) - vis.hover) * Math.min(1, dt * 0.012);
-        });
+          game.dyn.entities.forEach(e => {
+            let vis = game.eVis.get(e.id);
+            if (!vis) {
+              vis = { vr: e.r, vc: e.c, hover: 0, phase: GameEngine.isEntitySolid(game.dyn, lit, e) ? 1 : 0 };
+              game.eVis.set(e.id, vis);
+            }
+            vis.vr += (e.r - vis.vr) * lerp;
+            vis.vc += (e.c - vis.vc) * lerp;
+            const solid = GameEngine.isEntitySolid(game.dyn, lit, e);
+            vis.phase += ((solid ? 1 : 0) - vis.phase) * Math.min(1, dt * 0.015);
+            const isAdj = !game.inCover && solid && (Math.abs(game.dyn.player.r - e.r) + Math.abs(game.dyn.player.c - e.c) === 1);
+            vis.hover += ((isAdj ? 1 : 0) - vis.hover) * Math.min(1, dt * 0.012);
+          });
 
-        const phaseLerp = Math.min(1, dt * 0.015);
-        iceWalls.forEach((w, idx) => {
-          const sup = GameEngine.isTerrainSuppressed(game.dyn, lit, w.r, w.c);
-          const solid = !lit[w.r][w.c] && !sup;
-          game.icePhase[idx] += ((solid ? 1 : 0) - game.icePhase[idx]) * phaseLerp;
-        });
-        treeWalls.forEach((w, idx) => {
-          const sup = GameEngine.isTerrainSuppressed(game.dyn, lit, w.r, w.c);
-          const solid = lit[w.r][w.c] && !sup;
-          game.amberPhase[idx] += ((solid ? 1 : 0) - game.amberPhase[idx]) * phaseLerp;
-        });
+          const phaseLerp = Math.min(1, dt * 0.015);
+          iceWalls.forEach((w, idx) => {
+            const sup = GameEngine.isTerrainSuppressed(game.dyn, lit, w.r, w.c);
+            const solid = !lit[w.r][w.c] && !sup;
+            game.icePhase[idx] += ((solid ? 1 : 0) - game.icePhase[idx]) * phaseLerp;
+          });
+          treeWalls.forEach((w, idx) => {
+            const sup = GameEngine.isTerrainSuppressed(game.dyn, lit, w.r, w.c);
+            const solid = lit[w.r][w.c] && !sup;
+            game.amberPhase[idx] += ((solid ? 1 : 0) - game.amberPhase[idx]) * phaseLerp;
+          });
+        }
 
-        const visLight = computeOrthoVisualLight(game.staticMap, game.dyn, game.pVis, game.eVis, game.amberPhase);
+        const rPVis = isEndgame
+          ? { vr: rDyn.player.r, vc: rDyn.player.c, hop: 0, bumpDr: 0, bumpDc: 0, bumpT: 0, pushSquash: 0, pushDr: 0, pushDc: 0 }
+          : game.pVis;
+        const rEVis = isEndgame ? game.endgameView.eVis : game.eVis;
+        const rIcePhase = isEndgame ? game.endgameView.icePhase : game.icePhase;
+        const rAmberPhase = isEndgame ? game.endgameView.amberPhase : game.amberPhase;
+
+        const visLight = computeOrthoVisualLight(game.staticMap, rDyn, rPVis, rEVis, rAmberPhase);
         const { beams, hitMirrors, blockers } = visLight;
 
 
@@ -5031,12 +6089,21 @@
         );
         const wallMask = walls.map((row, r) => row.map((v, c) => v || suns.some(s => s.r === r && s.c === c && isSunEmbedded(r, c))));
 
+        ctx.save();
+        Assets2D.roundRect(ctx, bx, by, cols * ts, rows * ts, Math.round(ts * 0.08));
+        ctx.clip();
+
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
             const x = bx + c * ts, y = by + r * ts;
             const targetLit = lit[r][c] ? 1 : 0;
-            game.floorLitAnim[r][c] += (targetLit - game.floorLitAnim[r][c]) * lerp;
-            const f = game.floorLitAnim[r][c];
+            let f;
+            if (isEndgame) {
+              f = targetLit;
+            } else {
+              game.floorLitAnim[r][c] += (targetLit - game.floorLitAnim[r][c]) * lerp;
+              f = game.floorLitAnim[r][c];
+            }
             const baseHex = (r + c) % 2 === 0 ? Assets2D.CFG.floorA : Assets2D.CFG.floorB;
             ctx.fillStyle = wallMask[r][c]
               ? Assets2D.CFG.wallBase
@@ -5057,48 +6124,53 @@
             }
           }
         }
+        ctx.restore();
 
         goals.forEach((g, idx) => {
-          const e = GameEngine.solidEntityAt(game.dyn, lit, g.r, g.c);
+          const e = GameEngine.solidEntityAt(rDyn, lit, g.r, g.c);
           const locked = Boolean(e && GameEngine.TARGET_BOXES.has(e.kind));
-          game.goalLockAnim[idx] += ((locked ? 1 : 0) - game.goalLockAnim[idx]) * Math.min(1, dt * 0.012);
-          game.goalLockBounce[idx] = Math.max(0, (game.goalLockBounce[idx] || 0) - dt * 0.0055);
-          Assets2D.drawGoal(ctx, bx + g.c * ts, by + g.r * ts, ts, game.goalLockAnim[idx], elapsed);
+          let lockAnim = 1;
+          if (!isEndgame) {
+            game.goalLockAnim[idx] += ((locked ? 1 : 0) - game.goalLockAnim[idx]) * Math.min(1, dt * 0.012);
+            game.goalLockBounce[idx] = Math.max(0, (game.goalLockBounce[idx] || 0) - dt * 0.0055);
+            lockAnim = game.goalLockAnim[idx];
+          }
+          Assets2D.drawGoal(ctx, bx + g.c * ts, by + g.r * ts, ts, lockAnim, elapsed);
         });
 
-        if (game.walkTarget) Assets2D.drawWalkTarget(ctx, bx + game.walkTarget.c * ts, by + game.walkTarget.r * ts, ts, elapsed);
+        if (!isEndgame && game.walkTarget) Assets2D.drawWalkTarget(ctx, bx + game.walkTarget.c * ts, by + game.walkTarget.r * ts, ts, elapsed);
 
         iceWalls.forEach((w, idx) => {
-          const sup = GameEngine.isTerrainSuppressed(game.dyn, lit, w.r, w.c);
-          if (game.icePhase[idx] < 0.97) {
-            Assets2D.drawIceWallPool(ctx, bx + w.c * ts, by + w.r * ts, ts, !lit[w.r][w.c] && sup, elapsed, idx, 1 - game.icePhase[idx]);
+          const sup = GameEngine.isTerrainSuppressed(rDyn, lit, w.r, w.c);
+          if (rIcePhase[idx] < 0.97) {
+            Assets2D.drawIceWallPool(ctx, bx + w.c * ts, by + w.r * ts, ts, !lit[w.r][w.c] && sup, elapsed, idx, 1 - rIcePhase[idx]);
           }
         });
 
         treeWalls.forEach((w, idx) => {
-          const sup = GameEngine.isTerrainSuppressed(game.dyn, lit, w.r, w.c);
-          if (game.amberPhase[idx] < 0.97) {
-            Assets2D.drawAmberWallDormant(ctx, bx + w.c * ts, by + w.r * ts, ts, lit[w.r][w.c] && sup, elapsed, 1 - game.amberPhase[idx]);
+          const sup = GameEngine.isTerrainSuppressed(rDyn, lit, w.r, w.c);
+          if (rAmberPhase[idx] < 0.97) {
+            Assets2D.drawAmberWallDormant(ctx, bx + w.c * ts, by + w.r * ts, ts, lit[w.r][w.c] && sup, elapsed, 1 - rAmberPhase[idx]);
           }
         });
 
         // 虚化/压制可变箱（C/F）底层表现（无上层实箱/封存墙时清晰呈现）
-        game.dyn.entities.forEach(e => {
-          const vis = game.eVis.get(e.id);
-          const solid = GameEngine.isEntitySolid(game.dyn, lit, e);
-          if (solid || vis.phase >= 0.97) return;
+        rDyn.entities.forEach(e => {
+          const vis = rEVis.get(e.id);
+          const solid = GameEngine.isEntitySolid(rDyn, lit, e);
+          if (solid || !vis || vis.phase >= 0.97) return;
           if (e.kind !== "C" && e.kind !== "F") return;
 
-          const hasSolidBoxOnTop = game.dyn.entities.some(o =>
+          const hasSolidBoxOnTop = rDyn.entities.some(o =>
             o.id !== e.id && o.r === e.r && o.c === e.c &&
             (o.kind === "B" || o.kind === "C" || o.kind === "F") &&
-            GameEngine.isEntitySolid(game.dyn, lit, o)
+            GameEngine.isEntitySolid(rDyn, lit, o)
           );
-          const sealedByIce = e.kind === "F" && iceWalls.some((w, idx) => w.r === e.r && w.c === e.c && (game.icePhase[idx] || 0) > 0.25);
-          const sealedByAmber = e.kind === "C" && treeWalls.some((w, idx) => w.r === e.r && w.c === e.c && (game.amberPhase[idx] || 0) > 0.25);
+          const sealedByIce = e.kind === "F" && iceWalls.some((w, idx) => w.r === e.r && w.c === e.c && (rIcePhase[idx] || 0) > 0.25);
+          const sealedByAmber = e.kind === "C" && treeWalls.some((w, idx) => w.r === e.r && w.c === e.c && (rAmberPhase[idx] || 0) > 0.25);
           if (hasSolidBoxOnTop || sealedByIce || sealedByAmber) return;
 
-          const underRoundTool = game.dyn.entities.some(o =>
+          const underRoundTool = rDyn.entities.some(o =>
             o.id !== e.id && o.r === e.r && o.c === e.c &&
             (o.kind === "L" || o.kind === "\\" || o.kind === "/" || Boolean(GameEngine.SPOT_DIRS[o.kind]))
           );
@@ -5106,43 +6178,52 @@
           Assets2D.drawDormantBoxPad(ctx, bx + vis.vc * ts, by + vis.vr * ts, ts, e.kind, isSup, elapsed, e.id, underRoundTool, 1 - vis.phase);
         });
 
-        Assets2D.drawBeams(ctx, bx, by, ts, beams, elapsed, progress.beamId);
+        Assets2D.drawBeams(ctx, bx, by, ts, beams, elapsed);
         Assets2D.drawOcclusionShadows(ctx, bx, by, ts, blockers);
 
+        ctx.save();
+        Assets2D.roundRect(ctx, bx, by, cols * ts, rows * ts, Math.round(ts * 0.08));
+        ctx.clip();
         for (let r = 0; r < rows; r++) {
           for (let c = 0; c < cols; c++) {
             if (walls[r][c]) Assets2D.drawWall(ctx, bx + c * ts, by + r * ts, ts, r, c, wallMask, rows, cols);
           }
         }
-        suns.forEach(s => Assets2D.drawSunTower(ctx, bx + s.c * ts, by + s.r * ts, ts, elapsed, s.r, s.c, wallMask, rows, cols, isSunEmbedded(s.r, s.c)));
+        suns.forEach(s => {
+          if (isSunEmbedded(s.r, s.c)) Assets2D.drawSunTower(ctx, bx + s.c * ts, by + s.r * ts, ts, elapsed, s.r, s.c, wallMask, rows, cols, true);
+        });
+        ctx.restore();
+        suns.forEach(s => {
+          if (!isSunEmbedded(s.r, s.c)) Assets2D.drawSunTower(ctx, bx + s.c * ts, by + s.r * ts, ts, elapsed, s.r, s.c, wallMask, rows, cols, false);
+        });
 
         iceWalls.forEach((w, idx) => {
-          const ph = game.icePhase[idx] || 0;
+          const ph = rIcePhase[idx] || 0;
           if (ph > 0.03) {
-            const sealedF = game.dyn.entities.some(e => e.r === w.r && e.c === w.c && e.kind === "F");
+            const sealedF = rDyn.entities.some(e => e.r === w.r && e.c === w.c && e.kind === "F");
             Assets2D.drawIceWall(ctx, bx + w.c * ts, by + w.r * ts, ts, ph, sealedF ? 1 : 0);
           }
         });
         treeWalls.forEach((w, idx) => {
-          const ph = game.amberPhase[idx] || 0;
+          const ph = rAmberPhase[idx] || 0;
           if (ph > 0.03) {
-            const sealedC = game.dyn.entities.some(e => e.r === w.r && e.c === w.c && e.kind === "C");
+            const sealedC = rDyn.entities.some(e => e.r === w.r && e.c === w.c && e.kind === "C");
             Assets2D.drawAmberWall(ctx, bx + w.c * ts, by + w.r * ts, ts, ph, sealedC ? 1 : 0);
           }
         });
 
-        game.dyn.entities.forEach(e => {
-          const vis = game.eVis.get(e.id);
-          const solid = GameEngine.isEntitySolid(game.dyn, lit, e);
-          if (!solid && vis.phase <= 0.03) return;
+        rDyn.entities.forEach(e => {
+          const vis = rEVis.get(e.id);
+          const solid = GameEngine.isEntitySolid(rDyn, lit, e);
+          if (!vis || (!solid && vis.phase <= 0.03)) return;
           const x = bx + vis.vc * ts, y = by + vis.vr * ts;
           const goalIdx = goals.findIndex(g => g.r === e.r && g.c === e.c);
           const onGoal = goalIdx >= 0;
-          const bounceVal = onGoal ? (game.goalLockBounce[goalIdx] || 0) : 0;
+          const bounceVal = (!isEndgame && onGoal) ? (game.goalLockBounce[goalIdx] || 0) : 0;
           const lockScale = 1 - Math.sin(bounceVal * Math.PI) * 0.075;
 
           const underBox = solid
-            ? game.dyn.entities.find(o => o.id !== e.id && o.r === e.r && o.c === e.c && (o.kind === "C" || o.kind === "F"))
+            ? rDyn.entities.find(o => o.id !== e.id && o.r === e.r && o.c === e.c && (o.kind === "C" || o.kind === "F"))
             : null;
           const isSup = Boolean(underBox && ((underBox.kind === "C" && !lit[e.r][e.c]) || (underBox.kind === "F" && lit[e.r][e.c])));
 
@@ -5161,27 +6242,56 @@
           }
         });
 
-        for (let i = game.ripples.length - 1; i >= 0; i--) {
-          const rp = game.ripples[i];
-          rp.life -= dt;
-          if (rp.life <= 0) { game.ripples.splice(i, 1); continue; }
-          Assets2D.drawGoalRipple(ctx, bx + rp.c * ts, by + rp.r * ts, ts, 1 - rp.life / rp.maxLife, rp.isVictory, rp.isPlatinum);
+        if (!isEndgame) {
+          for (let i = game.ripples.length - 1; i >= 0; i--) {
+            const rp = game.ripples[i];
+            rp.life -= dt;
+            if (rp.life <= 0) { game.ripples.splice(i, 1); continue; }
+            Assets2D.drawGoalRipple(ctx, bx + rp.c * ts, by + rp.r * ts, ts, 1 - rp.life / rp.maxLife, rp.isVictory, rp.isPlatinum);
+          }
         }
 
-        const bumpMag = Math.sin(game.pVis.bumpT * Math.PI) * ts * 0.11;
-        ctx.save();
-        if (game.ghost.active) ctx.globalAlpha = 0.72;
+        const bumpMag = isEndgame ? 0 : Math.sin(rPVis.bumpT * Math.PI) * ts * 0.11;
         Assets2D.drawHero(
-          ctx, bx + game.pVis.vc * ts, by + game.pVis.vr * ts, ts,
-          game.dyn.player.dir, game.pVis.hop, progress.heroId,
-          game.pVis.bumpDc * bumpMag, game.pVis.bumpDr * bumpMag,
-          elapsed, game.pVis.pushSquash, game.pVis.pushDr, game.pVis.pushDc
+          ctx, bx + rPVis.vc * ts, by + rPVis.vr * ts, ts,
+          rDyn.player.dir, rPVis.hop, progress.heroId,
+          rPVis.bumpDc * bumpMag, rPVis.bumpDr * bumpMag,
+          elapsed, rPVis.pushSquash, rPVis.pushDr, rPVis.pushDc
         );
-        ctx.restore();
 
         Assets2D.drawLitRims(ctx, bx, by, ts, blockers);
 
-        for (let i = game.particles.length - 1; i >= 0; i--) {
+        // 终局透视专属建筑蓝图冷青框（克制醒目，零叠影混淆）
+        if (isEndgame) {
+          const pad = Math.round(ts * 0.14);
+          const rx = bx - pad, ry = by - pad, rw = cols * ts + pad * 2, rh = rows * ts + pad * 2;
+          const pulse = 0.5 + 0.5 * Math.sin(elapsed * 2.6);
+          ctx.save();
+          ctx.fillStyle = Assets2D.CFG.isDark ? "rgba(74, 168, 232, 0.08)" : "rgba(74, 168, 232, 0.06)";
+          ctx.fillRect(bx, by, cols * ts, rows * ts);
+          ctx.strokeStyle = `rgba(98, 194, 248, ${0.52 + 0.28 * pulse})`;
+          ctx.lineWidth = 2;
+          ctx.setLineDash([6, 5]);
+          ctx.strokeRect(rx + 1, ry + 1, rw - 2, rh - 2);
+          ctx.setLineDash([]);
+          const arm = Math.max(10, Math.round(ts * 0.26));
+          ctx.strokeStyle = "#6BC8FA";
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = "round";
+          [
+            [rx, ry, 1, 1], [rx + rw, ry, -1, 1],
+            [rx + rw, ry + rh, -1, -1], [rx, ry + rh, 1, -1]
+          ].forEach(([cx0, cy0, dx0, dy0]) => {
+            ctx.beginPath();
+            ctx.moveTo(cx0 + dx0 * arm, cy0);
+            ctx.lineTo(cx0, cy0);
+            ctx.lineTo(cx0, cy0 + dy0 * arm);
+            ctx.stroke();
+          });
+          ctx.restore();
+        }
+
+        if (!isEndgame) for (let i = game.particles.length - 1; i >= 0; i--) {
           const p = game.particles[i];
           p.life -= dt;
           if (p.life <= 0) { game.particles.splice(i, 1); continue; }
@@ -5222,7 +6332,9 @@
           ctx.restore();
         }
 
-        if (game.macroHint && now < game.macroHint.expireAt) {
+        if (!isEndgame && game.opticalGuide) {
+          Assets2D.drawOpticalGuide(ctx, bx, by, ts, game.opticalGuide, elapsed);
+        } else if (!isEndgame && game.macroHint && now < game.macroHint.expireAt) {
           Assets2D.drawMacroHint(ctx, bx, by, ts, game.macroHint, elapsed);
         } else if (game.hintArrow && now < game.hintArrow.expireAt) {
           Assets2D.drawGuideArrow(ctx, bx + game.dyn.player.c * ts, by + game.dyn.player.r * ts, ts, game.hintArrow.dr, game.hintArrow.dc, elapsed);
@@ -5262,18 +6374,142 @@
           stepEl.textContent = `${game.steps} 步`;
         }
         stepEl.classList.toggle("over-opt", Boolean(isChasingPlat && game.steps > opt));
-        document.getElementById("hintBadge").textContent = progress.hintsLeft;
+        const tagEl = document.getElementById("hintStarTag");
+        const badgeNumEl = document.getElementById("hintBadge");
+        const prevTxt = badgeNumEl.textContent;
+        badgeNumEl.textContent = String(progress.hintsLeft);
+        if (tagEl) {
+          tagEl.classList.toggle("empty", progress.hintsLeft <= 0);
+          if (prevTxt !== String(progress.hintsLeft)) {
+            tagEl.classList.remove("pop");
+            void tagEl.offsetWidth;
+            tagEl.classList.add("pop");
+          }
+        }
         const undoBtn = document.getElementById("btnUndo");
         undoBtn.disabled = game.history.length === 0 || game.won;
-        undoBtn.classList.toggle("deadlock-alert", game.deadlock && !undoBtn.disabled);
+        const resetBtn = document.getElementById("btnReset");
+        if (resetBtn) resetBtn.classList.toggle("deadlock-alert", Boolean(game.deadlock && game.steps > 0 && !game.won));
+        const eyeBtn = document.getElementById("btnEndgameToggle");
+        if (eyeBtn) {
+          const unlockedHere = Boolean(lvl && game.endgameView.unlockedLevelId === lvl.id && game.endgameView.snapDyn);
+          eyeBtn.style.display = unlockedHere ? "flex" : "none";
+          eyeBtn.classList.toggle("active", unlockedHere && game.endgameView.active);
+        }
       }
 
       const chapterUI = { activeChap: 1, filterGaps: false };
 
+      // 六卷卡片专属色彩调校（无需改本地 levels.js：4/5卷保留原色，1/2/3/6卷增强饱和度与辨识度，3卷强化冷暖双色霜晴）
+      const VOLUME_CARD_PALETTE = {
+        1: {
+          bgDay: "linear-gradient(140deg, #E2F1FC 0%, #C6E2F6 54%, #DCEAF5 100%)",
+          bgNight: "linear-gradient(140deg, #1B3756 0%, #15263E 58%, #1F2A3E 100%)",
+          auraDay: "rgba(96, 184, 244, 0.44)",
+          auraNight: "rgba(90, 186, 248, 0.30)"
+        },
+        2: {
+          bgDay: "linear-gradient(140deg, #FBF0D4 0%, #F3D69C 54%, #E6C798 100%)",
+          bgNight: "linear-gradient(140deg, #45311A 0%, #272230 62%, #1B2030 100%)",
+          auraDay: "rgba(244, 186, 82, 0.48)",
+          auraNight: "rgba(244, 182, 72, 0.30)"
+        },
+        3: {
+          bgDay: "linear-gradient(132deg, #C3E1F7 0%, #D4E9F6 33%, #F3E9D8 55%, #F6D59B 100%)",
+          bgNight: "linear-gradient(132deg, #193B5C 0%, #1D314B 36%, #2C2938 56%, #4C351D 100%)",
+          auraDay: "rgba(116, 196, 246, 0.36)",
+          auraNight: "rgba(116, 198, 248, 0.28)"
+        },
+        4: {
+          bgDay: "linear-gradient(142deg, #EEF6F5 0%, #D8EAE7 52%, #EFE8DC 100%)",
+          bgNight: "linear-gradient(142deg, #1B3338 0%, #172330 65%, #1E2434 100%)",
+          auraDay: "rgba(124, 208, 194, 0.38)",
+          auraNight: "rgba(96, 196, 184, 0.24)"
+        },
+        5: {
+          bgDay: "linear-gradient(142deg, #FFF5E6 0%, #F7DBB7 54%, #EDD3BE 100%)",
+          bgNight: "linear-gradient(142deg, #3D281F 0%, #232234 64%, #1A1E2E 100%)",
+          auraDay: "rgba(250, 184, 112, 0.44)",
+          auraNight: "rgba(240, 158, 86, 0.26)"
+        },
+        6: {
+          bgDay: "linear-gradient(180deg, #CFD9EC 0%, #E6E2DC 48%, #EED5A4 100%)",
+          bgNight: "linear-gradient(180deg, #1B2844 0%, #24263C 52%, #3E2F1B 100%)",
+          auraDay: "rgba(246, 204, 118, 0.46)",
+          auraNight: "rgba(246, 198, 92, 0.30)"
+        }
+      };
+
+      // 一卷一光影：极克制的 4%~7% 建筑采光几何背景（去塑料渐变感，不喧宾夺主）
+      function buildVolumeBgSVG(cNum, isDark) {
+        const hi = isDark ? "rgba(255,255,255,0.065)" : "rgba(255,255,255,0.42)";
+        const hiSoft = isDark ? "rgba(255,255,255,0.03)" : "rgba(255,255,255,0.22)";
+        const shade = isDark ? "rgba(6,10,20,0.22)" : "rgba(44,54,72,0.048)";
+        const line = isDark ? "rgba(210,232,255,0.08)" : "rgba(255,255,255,0.55)";
+
+        if (cNum === 1) {
+          // 第一卷 · 初雪：左半片静谧清冷斜窗光，右下沉静雪影留白
+          return `<svg viewBox="0 0 340 200" preserveAspectRatio="none">
+            <polygon points="0,0 214,0 124,200 0,200" fill="${isDark ? "rgba(130,210,255,0.07)" : "rgba(255,255,255,0.34)"}"/>
+            <polygon points="272,0 340,0 340,200 198,200" fill="${shade}"/>
+            <line x1="214" y1="0" x2="124" y2="200" stroke="${line}" stroke-width="0.85"/>
+          </svg>`;
+        }
+        if (cNum === 2) {
+          // 第二卷 · 琥珀：与初雪镜像对称，右半片温润暖阳斜照，左下静影承托
+          return `<svg viewBox="0 0 340 200" preserveAspectRatio="none">
+            <polygon points="0,0 68,0 142,200 0,200" fill="${shade}"/>
+            <polygon points="126,0 340,0 340,200 216,200" fill="${isDark ? "rgba(248,196,88,0.075)" : "rgba(255,248,220,0.34)"}"/>
+            <line x1="126" y1="0" x2="216" y2="200" stroke="${line}" stroke-width="0.85"/>
+          </svg>`;
+        }
+        if (cNum === 3) {
+          // 第三卷 · 霜晴：冷暖双束在斜向对角交汇，强化双色建筑采光感
+          return `<svg viewBox="0 0 340 200" preserveAspectRatio="none">
+            <polygon points="0,0 176,0 92,200 0,200" fill="${isDark ? "rgba(104,196,252,0.09)" : "rgba(176,222,252,0.34)"}"/>
+            <polygon points="242,0 340,0 340,200 162,200" fill="${isDark ? "rgba(248,194,88,0.09)" : "rgba(255,222,146,0.34)"}"/>
+            <line x1="196" y1="0" x2="114" y2="200" stroke="${line}" stroke-width="0.9"/>
+          </svg>`;
+        }
+        if (cNum === 4) {
+          // 第四卷 · 叠影：两片错位半透明建筑墙影切面
+          return `<svg viewBox="0 0 340 200" preserveAspectRatio="none">
+            <rect x="18" y="18" width="128" height="120" rx="12" fill="${hiSoft}"/>
+            <rect x="206" y="64" width="118" height="114" rx="12" fill="${shade}"/>
+            <rect x="194" y="52" width="118" height="114" rx="12" fill="none" stroke="${line}" stroke-width="0.85"/>
+          </svg>`;
+        }
+        if (cNum === 5) {
+          // 第五卷 · 夕照：一道利落斜向聚光束，两侧沉静阴影
+          return `<svg viewBox="0 0 340 200" preserveAspectRatio="none">
+            <polygon points="0,0 108,0 44,200 0,200" fill="${shade}"/>
+            <polygon points="108,0 218,0 286,200 168,200" fill="${hi}"/>
+            <polygon points="234,0 340,0 340,200 296,200" fill="${shade}"/>
+            <line x1="108" y1="0" x2="168" y2="200" stroke="${line}" stroke-width="0.85"/>
+          </svg>`;
+        }
+        // 第六卷 · 终幕：对称大幕微启，两侧静谧建筑柱影向中庭敞开，中央托起庄重柔光
+        return `<svg viewBox="0 0 340 200" preserveAspectRatio="none">
+          <defs>
+            <radialGradient id="vol6StageGlow" cx="50%" cy="54%" r="48%">
+              <stop offset="0%" stop-color="${isDark ? "rgba(252,212,116,0.14)" : "rgba(255,250,232,0.52)"}"/>
+              <stop offset="100%" stop-color="rgba(255,250,232,0)"/>
+            </radialGradient>
+          </defs>
+          <polygon points="0,0 84,0 56,200 0,200" fill="${shade}"/>
+          <polygon points="256,0 340,0 340,200 284,200" fill="${shade}"/>
+          <polygon points="0,0 44,0 24,200 0,200" fill="${shade}"/>
+          <polygon points="296,0 340,0 340,200 316,200" fill="${shade}"/>
+          <rect x="64" y="0" width="212" height="200" fill="url(#vol6StageGlow)"/>
+          <line x1="84" y1="0" x2="56" y2="200" stroke="${line}" stroke-width="0.85"/>
+          <line x1="256" y1="0" x2="284" y2="200" stroke="${line}" stroke-width="0.85"/>
+        </svg>`;
+      }
+
       function buildSundialSVG(slots, isDark) {
         const n = Math.max(1, slots.length);
-        const cx = 54, cy = 54, rOuter = 44, rOrbit = 29.5;
-        const ringBase = isDark ? "rgba(182,208,245,0.18)" : "rgba(128,122,114,0.18)";
+        const cx = 56, cy = 56, rOuter = 43.5, rOrbit = 29.2, rOuterHalo = 49.5;
+        const ringBase = isDark ? "rgba(182,208,245,0.20)" : "rgba(128,122,114,0.20)";
         let arcs = "", petals = "", dots = "";
 
         const clearedCnt = slots.filter(s => {
@@ -5291,25 +6527,31 @@
           const nextRec = getSlotRecord(slots[(i + 1) % n]);
           const cleared = Boolean(rec && (rec.cleared || rec.bestSteps > 0));
           const plat = Boolean(rec && rec.platinum);
+          const nextCleared = Boolean(nextRec && (nextRec.cleared || nextRec.bestSteps > 0));
           const nextPlat = Boolean(nextRec && nextRec.platinum);
 
           const a1 = (Math.PI * 2 * i) / n - Math.PI / 2;
           const a2 = (Math.PI * 2 * (i + 1)) / n - Math.PI / 2;
           const cos = Math.cos(a1), sin = Math.sin(a1);
 
-          // 1) 外围十二时辰星环连线（保留备受好评的星环结构，优化冰川蓝通透渐变）
-          if (n > 1 && plat && nextPlat) {
+          // 1) 外围十二时辰星环连弧：蓝星相邻连冰川蓝光弧；全金星态下未蓝星段也闭合为温润暖金环
+          if (n > 1) {
             const x1 = cx + Math.cos(a1) * rOuter, y1 = cy + Math.sin(a1) * rOuter;
             const x2 = cx + Math.cos(a2) * rOuter, y2 = cy + Math.sin(a2) * rOuter;
-            arcs += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="rgba(76,180,242,0.28)" stroke-width="5.6" stroke-linecap="round"/>`;
-            arcs += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="url(#dialArcGrad)" stroke-width="2.1" stroke-linecap="round"/>`;
+            if (plat && nextPlat) {
+              arcs += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="rgba(76,180,242,0.26)" stroke-width="5.2" stroke-linecap="round"/>`;
+              arcs += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="url(#dialArcGrad)" stroke-width="2" stroke-linecap="round"/>`;
+            } else if (allCleared && cleared && nextCleared) {
+              arcs += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="rgba(232,174,62,0.20)" stroke-width="4.2" stroke-linecap="round"/>`;
+              arcs += `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${rOuter} ${rOuter} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="url(#dialGoldArcGrad)" stroke-width="1.5" stroke-linecap="round"/>`;
+            }
           }
 
-          // 2) 全新内部「光棱星冕」：12 枚纤细菱形折射光针（主/次交替长度，告别死板直线）
+          // 2) 内部「光棱星冕」：12 枚纤细菱形折射光针（主/次交替长度）
           const isCardinal = i % 3 === 0;
-          const rIn = 15.5;
-          const rTip = plat ? (isCardinal ? 36.2 : 33.4) : (cleared ? (isCardinal ? 33.6 : 30.8) : (isCardinal ? 25.5 : 23.2));
-          const halfW = cleared ? (isCardinal ? 2.15 : 1.6) : 1.05;
+          const rIn = 15.8;
+          const rTip = plat ? (isCardinal ? 36.4 : 33.4) : (cleared ? (isCardinal ? 33.8 : 30.8) : (isCardinal ? 25.4 : 23.0));
+          const halfW = cleared ? (isCardinal ? 2.15 : 1.58) : 1.02;
           const px = -sin * halfW, py = cos * halfW;
           const rMidP = (rIn + rTip) * 0.46;
           const bx = cx + cos * rIn, by = cy + sin * rIn;
@@ -5321,19 +6563,19 @@
             : (isDark ? "rgba(164,186,218,0.18)" : "rgba(148,140,128,0.18)");
           petals += `<polygon points="${bx.toFixed(1)},${by.toFixed(1)} ${mx1.toFixed(1)},${my1.toFixed(1)} ${tx.toFixed(1)},${ty.toFixed(1)} ${mx2.toFixed(1)},${my2.toFixed(1)}" fill="${fillCol}"/>`;
 
-          // 3) 外环 12 枚星点
+          // 3) 外环 12 枚星点（修正旧版金星用蓝虚线的色系冲突：金星=温润暖金实心点，蓝星=冰蓝带白边）
           const dx = cx + cos * rOuter, dy = cy + sin * rOuter;
           if (plat) {
             dots += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="4.3" fill="rgba(82,184,246,0.28)"/>`;
             dots += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="2.45" fill="#4DB4F0" stroke="#FFFFFF" stroke-width="0.9"/>`;
           } else if (cleared) {
-            dots += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="2.7" fill="${isDark ? "#1B2538" : "#FFFDF8"}" stroke="#54B6F0" stroke-width="1.25" stroke-dasharray="1.8 1.4"/>`;
+            dots += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="3.9" fill="rgba(232,174,62,0.24)"/>`;
+            dots += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="2.3" fill="#E6A432" stroke="${isDark ? "#FFF2C8" : "#FFFDF8"}" stroke-width="0.85"/>`;
           } else {
-            dots += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="1.55" fill="${ringBase}"/>`;
+            dots += `<circle cx="${dx.toFixed(1)}" cy="${dy.toFixed(1)}" r="1.5" fill="${ringBase}"/>`;
           }
         }
 
-        // 中心光核随进度演化：未开(静谧星核) -> 推进/全通(香槟日冕) -> 12/12 圆满(冰珀双生星冕)
         const haloFill = allPlat
           ? "url(#dialCoreHaloPlat)"
           : (clearedCnt > 0 ? "url(#dialCoreHaloGold)" : "none");
@@ -5341,63 +6583,104 @@
           ? "url(#dialStarPlat)"
           : (clearedCnt > 0 ? "url(#dialStarGold)" : (isDark ? "rgba(180,202,236,0.34)" : "rgba(166,158,146,0.38)"));
         const starSubFill = allPlat
-          ? "rgba(255,236,172,0.85)"
-          : (clearedCnt > 0 ? "rgba(255,222,138,0.68)" : (isDark ? "rgba(160,180,214,0.2)" : "rgba(156,148,136,0.22)"));
+          ? "rgba(255,236,172,0.88)"
+          : (clearedCnt > 0 ? "rgba(255,222,138,0.68)" : (isDark ? "rgba(160,180,214,0.20)" : "rgba(156,148,136,0.22)"));
 
-        return `<svg width="108" height="108" viewBox="0 0 108 108" fill="none">
+        // 全金星/全蓝星专属外侧慢转虚线星轨 + 四正微星
+        let outerOrbitHtml = "";
+        if (allPlat) {
+          outerOrbitHtml = `<g class="dial-orbit-spin-outer rev">
+            <circle cx="${cx}" cy="${cy}" r="${rOuterHalo}" stroke="rgba(96,196,248,0.48)" stroke-width="1.05" stroke-dasharray="3.2 4.2"/>
+            <path d="M56 4.2 Q56 6.5 58.3 6.5 Q56 6.5 56 8.8 Q56 6.5 53.7 6.5 Q56 6.5 56 4.2 Z" fill="#82D4FF"/>
+            <path d="M56 103.2 Q56 105.5 58.3 105.5 Q56 105.5 56 107.8 Q56 105.5 53.7 105.5 Q56 105.5 56 103.2 Z" fill="#F4C45A"/>
+            <circle cx="${cx - rOuterHalo}" cy="${cy}" r="1.35" fill="#82D4FF" opacity="0.82"/>
+            <circle cx="${cx + rOuterHalo}" cy="${cy}" r="1.35" fill="#F4C45A" opacity="0.82"/>
+          </g>`;
+        } else if (allCleared) {
+          outerOrbitHtml = `<g class="dial-orbit-spin-outer">
+            <circle cx="${cx}" cy="${cy}" r="${rOuterHalo}" stroke="rgba(228,170,56,0.44)" stroke-width="1" stroke-dasharray="3 4.5"/>
+            <circle cx="${cx}" cy="${cy - rOuterHalo}" r="1.5" fill="#E8A938" opacity="0.85"/>
+            <circle cx="${cx}" cy="${cy + rOuterHalo}" r="1.5" fill="#E8A938" opacity="0.85"/>
+            <circle cx="${cx - rOuterHalo}" cy="${cy}" r="1.15" fill="#E8A938" opacity="0.58"/>
+            <circle cx="${cx + rOuterHalo}" cy="${cy}" r="1.15" fill="#E8A938" opacity="0.58"/>
+          </g>`;
+        }
+
+        return `<svg width="112" height="112" viewBox="0 0 112 112" fill="none">
           <defs>
-            <linearGradient id="dialArcGrad" x1="12" y1="12" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+            <linearGradient id="dialArcGrad" x1="12" y1="12" x2="100" y2="100" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#8EE0FF"/>
               <stop offset="50%" stop-color="#48AEEB"/>
               <stop offset="100%" stop-color="#6AC8F8"/>
             </linearGradient>
-            <linearGradient id="dialRayGold" x1="24" y1="24" x2="84" y2="84" gradientUnits="userSpaceOnUse">
+            <linearGradient id="dialGoldArcGrad" x1="14" y1="14" x2="98" y2="98" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#FFE08C"/>
+              <stop offset="50%" stop-color="#E5A230"/>
+              <stop offset="100%" stop-color="#F2C258"/>
+            </linearGradient>
+            <linearGradient id="dialRayGold" x1="24" y1="24" x2="88" y2="88" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#FFE28E"/>
               <stop offset="100%" stop-color="#DF9A2B"/>
             </linearGradient>
-            <linearGradient id="dialRayPlat" x1="20" y1="20" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+            <linearGradient id="dialRayPlat" x1="20" y1="20" x2="92" y2="92" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#FFE8A6"/>
               <stop offset="55%" stop-color="#F2B84A"/>
               <stop offset="100%" stop-color="#6AC4F6"/>
             </linearGradient>
             <radialGradient id="dialCoreHaloGold" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="rgba(255,226,136,0.52)"/>
+              <stop offset="0%" stop-color="rgba(255,226,136,0.54)"/>
               <stop offset="100%" stop-color="rgba(255,226,136,0)"/>
             </radialGradient>
             <radialGradient id="dialCoreHaloPlat" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="rgba(122,212,255,0.58)"/>
-              <stop offset="55%" stop-color="rgba(255,226,144,0.26)"/>
+              <stop offset="0%" stop-color="rgba(122,212,255,0.62)"/>
+              <stop offset="55%" stop-color="rgba(255,226,144,0.28)"/>
               <stop offset="100%" stop-color="rgba(122,212,255,0)"/>
             </radialGradient>
-            <linearGradient id="dialStarGold" x1="38" y1="38" x2="70" y2="70" gradientUnits="userSpaceOnUse">
+            <linearGradient id="dialStarGold" x1="40" y1="40" x2="72" y2="72" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#FFF5CA"/>
               <stop offset="55%" stop-color="#F2B642"/>
               <stop offset="100%" stop-color="#C9801C"/>
             </linearGradient>
-            <linearGradient id="dialStarPlat" x1="36" y1="36" x2="72" y2="72" gradientUnits="userSpaceOnUse">
+            <linearGradient id="dialStarPlat" x1="38" y1="38" x2="74" y2="74" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stop-color="#F0FBFF"/>
               <stop offset="50%" stop-color="#6BC6F6"/>
               <stop offset="100%" stop-color="#EBA836"/>
             </linearGradient>
           </defs>
-          ${allPlat ? `<circle cx="54" cy="54" r="49" stroke="rgba(104,198,248,0.44)" stroke-width="1.15" stroke-dasharray="3 4"/>` : ""}
-          <circle cx="54" cy="54" r="${rOuter}" stroke="${ringBase}" stroke-width="1.1" stroke-dasharray="2.4 3.4"/>
+          ${outerOrbitHtml}
+          <circle cx="${cx}" cy="${cy}" r="${rOuter}" stroke="${ringBase}" stroke-width="1.1" stroke-dasharray="2.4 3.4"/>
           <g class="dial-orbit-spin">
-            <circle cx="54" cy="54" r="${rOrbit}" stroke="${ringBase}" stroke-width="0.9" stroke-dasharray="5 4"/>
-            <circle cx="54" cy="${54 - rOrbit}" r="1.4" fill="${allPlat ? "#72CCF8" : "#E6AA3E"}" opacity="0.72"/>
-            <circle cx="54" cy="${54 + rOrbit}" r="1.4" fill="${allPlat ? "#72CCF8" : "#E6AA3E"}" opacity="0.72"/>
+            <circle cx="${cx}" cy="${cy}" r="${rOrbit}" stroke="${ringBase}" stroke-width="0.9" stroke-dasharray="5 4"/>
+            <circle cx="${cx}" cy="${cy - rOrbit}" r="1.4" fill="${allPlat ? "#72CCF8" : "#E6AA3E"}" opacity="0.74"/>
+            <circle cx="${cx}" cy="${cy + rOrbit}" r="1.4" fill="${allPlat ? "#72CCF8" : "#E6AA3E"}" opacity="0.74"/>
           </g>
           ${arcs}
           ${petals}
           ${dots}
           <g class="dial-core-breathe">
-            ${haloFill !== "none" ? `<circle cx="54" cy="54" r="20" fill="${haloFill}"/>` : ""}
-            <circle cx="54" cy="54" r="13.2" fill="${isDark ? "rgba(24,34,52,0.86)" : "rgba(255,253,248,0.88)"}" stroke="${allPlat ? "rgba(102,198,248,0.75)" : (allCleared ? "rgba(234,174,64,0.72)" : ringBase)}" stroke-width="1.25"/>
-            <path d="M54 44.5 Q54 54 63.5 54 Q54 54 54 63.5 Q54 54 44.5 54 Q54 54 54 44.5 Z" transform="rotate(45 54 54)" fill="${starSubFill}"/>
-            <path d="M54 41.2 Q54 54 66.8 54 Q54 54 54 66.8 Q54 54 41.2 54 Q54 54 54 41.2 Z" fill="${starMainFill}"/>
-            <circle cx="54" cy="54" r="2.7" fill="#FFFDF8"/>
+            ${haloFill !== "none" ? `<circle cx="${cx}" cy="${cy}" r="21" fill="${haloFill}"/>` : ""}
+            <circle cx="${cx}" cy="${cy}" r="13.4" fill="${isDark ? "rgba(24,34,52,0.86)" : "rgba(255,253,248,0.88)"}" stroke="${allPlat ? "rgba(102,198,248,0.78)" : (allCleared ? "rgba(234,174,64,0.78)" : ringBase)}" stroke-width="1.25"/>
+            <path d="M56 46.4 Q56 56 65.6 56 Q56 56 56 65.6 Q56 56 46.4 56 Q56 56 56 46.4 Z" transform="rotate(45 56 56)" fill="${starSubFill}"/>
+            <path d="M56 43 Q56 56 69 56 Q56 56 56 69 Q56 56 43 56 Q56 56 56 43 Z" fill="${starMainFill}"/>
+            <circle cx="${cx}" cy="${cy}" r="2.7" fill="#FFFDF8"/>
           </g>
         </svg>`;
+      }
+
+      function spawnSilentDialRipple(containerEl, isGoldOnly) {
+        if (!containerEl) return;
+        const r1 = document.createElement("span");
+        r1.className = "dial-ripple-ring" + (isGoldOnly ? " gold" : "");
+        containerEl.appendChild(r1);
+        setTimeout(() => r1.remove(), 920);
+        if (!isGoldOnly) {
+          setTimeout(() => {
+            const r2 = document.createElement("span");
+            r2.className = "dial-ripple-ring gold";
+            containerEl.appendChild(r2);
+            setTimeout(() => r2.remove(), 920);
+          }, 150);
+        }
       }
 
       function renderChaptersModal(syncToCurrentLevel = false) {
@@ -5423,7 +6706,7 @@
         dotsRoot.innerHTML = chapNums.map(num => {
           const sList = getChapterSlots(num);
           const isFull = sList.length > 0 && sList.every(s => Boolean(getSlotRecord(s) && getSlotRecord(s).platinum));
-          const title = CHAPTER_META[num] ? CHAPTER_META[num].title : `第 ${num} 卷`;
+          const title = formatVolumeTitle(num, CHAPTER_META[num]);
           return `<button class="chap-dot ${num === cNum ? "active" : ""} ${isFull ? "perfected" : ""}" data-cnum="${num}" title="${title}" aria-label="${title}"></button>`;
         }).join("");
         dotsRoot.querySelectorAll(".chap-dot").forEach(btn => {
@@ -5435,6 +6718,7 @@
         });
 
         const meta = CHAPTER_META[cNum] || CHAPTER_META[1];
+        const pal = VOLUME_CARD_PALETTE[cNum] || meta;
         const clrCnt = slots.filter(s => {
           const r = getSlotRecord(s);
           return Boolean(r && (r.cleared || r.bestSteps > 0));
@@ -5445,39 +6729,53 @@
         }).length;
         const gapCnt = Math.max(0, clrCnt - platCnt);
         if (gapCnt === 0) chapterUI.filterGaps = false;
+        const isAllGold = slots.length > 0 && clrCnt === slots.length;
         const isPerfected = slots.length > 0 && platCnt === slots.length;
 
-        const rewardTarget = meta.rewardReqPlat || 12;
-        const rewardUnlocked = platCnt >= rewardTarget;
+        const moteStarSvg = `<svg width="9" height="9" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 Q12 12 22 12 Q12 12 12 22 Q12 12 2 12 Q12 12 12 2 Z"/></svg>`;
+        const perfectedLayers = isPerfected ? `
+          <div class="album-flow-border" aria-hidden="true"></div>
+          <div class="album-silk-sweep" aria-hidden="true"></div>
+          <div class="album-motes" aria-hidden="true">
+            <span class="album-mote" style="left:16%;top:32%;animation-delay:0s;">${moteStarSvg}</span>
+            <span class="album-mote warm" style="right:18%;top:28%;animation-delay:1.4s;">${moteStarSvg}</span>
+            <span class="album-mote warm" style="left:22%;bottom:24%;animation-delay:2.6s;">${moteStarSvg}</span>
+            <span class="album-mote" style="right:21%;bottom:26%;animation-delay:3.5s;">${moteStarSvg}</span>
+          </div>` : "";
+        const goldLayer = (isAllGold && !isPerfected) ? `<div class="album-gold-wash" aria-hidden="true"></div>` : "";
 
         const album = document.getElementById("chapAlbumCard");
-        album.className = "chap-album-card" + (isPerfected ? " perfected" : "");
-        album.style.background = isDark ? meta.bgNight : meta.bgDay;
-        album.style.setProperty("--album-aura", isDark ? (meta.auraNight || "rgba(104,186,242,0.24)") : (meta.auraDay || "rgba(255,224,154,0.45)"));
+        album.className = "chap-album-card" + (isPerfected ? " perfected" : (isAllGold ? " gold-complete" : ""));
+        album.style.background = isDark ? (pal.bgNight || meta.bgNight) : (pal.bgDay || meta.bgDay);
+        album.style.setProperty("--album-aura", isDark ? (pal.auraNight || meta.auraNight || "rgba(104,186,242,0.24)") : (pal.auraDay || meta.auraDay || "rgba(255,224,154,0.45)"));
         album.innerHTML = `
+          <div class="album-bg-art" aria-hidden="true">${buildVolumeBgSVG(cNum, isDark)}</div>
+          <div class="album-grain" aria-hidden="true"></div>
+          ${goldLayer}
+          ${perfectedLayers}
+
           <div class="chap-nav-row">
             <button class="chap-arrow" id="btnPrevChap" ${cIdx <= 0 ? "disabled" : ""}>‹</button>
             <div class="chap-center-title">
-              <span class="chap-idx-num">${meta.numStr}</span>
-              <span class="chap-name-big">${meta.shortName}</span>
+              <span class="chap-idx-num">${formatVolumeNum(cNum)}</span>
+              <span class="chap-name-big">${getVolumeShortName(cNum, meta)}</span>
             </div>
             <button class="chap-arrow" id="btnNextChap" ${cIdx >= chapNums.length - 1 ? "disabled" : ""}>›</button>
           </div>
 
           <div class="dial-stage-center">
-            <div class="dial-svg-wrap ${chapterUI.filterGaps ? "gap-active" : ""}" id="dialFocusTrigger" title="${gapCnt > 0 ? "轻触星环聚焦未极简关卡" : "十二时辰星环"}">
+            <div class="dial-svg-wrap" id="dialFocusTrigger" title="${isPerfected ? "轻触星环触发流光回响" : ""}">
               ${buildSundialSVG(slots, isDark)}
             </div>
-            ${gapCnt > 0 ? `<div class="dial-gap-hint">${chapterUI.filterGaps ? `已聚焦 ${gapCnt} 处待极简 · 再点取消` : `轻触星环 · 定位 ${gapCnt} 处待极简`}</div>` : ""}
           </div>
 
           <div class="chap-meta-bar">
             <div class="chap-counts">
               <span class="chap-count-chip">${UI_SVGS.goldMini}<b>${clrCnt}</b>/${slots.length}</span>
-              <span class="chap-count-chip">${UI_SVGS.platMini}<b>${platCnt}</b>/${slots.length}</span>
-            </div>
-            <div class="chap-reward-mini ${isPerfected ? "unlocked" : ""}">
-              <span class="reward-mini-label">${isPerfected ? "本卷星环圆满 ✦" : `距星环圆满还差 ${slots.length - platCnt} ✦`}</span>
+              <span class="chap-count-sep" aria-hidden="true"></span>
+              <button type="button" class="chap-count-chip${gapCnt > 0 ? " interactive" : ""}${chapterUI.filterGaps ? " filter-active" : ""}" id="btnPlatFilterChip" title="${gapCnt > 0 ? "轻触高亮待冲蓝星关卡" : ""}">
+                ${UI_SVGS.platMini}<b>${platCnt}</b>/${slots.length}
+              </button>
             </div>
           </div>
         `;
@@ -5491,14 +6789,21 @@
           if (cIdx < chapNums.length - 1) { chapterUI.activeChap = chapNums[cIdx + 1]; chapterUI.filterGaps = false; renderChaptersModal(false); }
         });
 
+        // 轻点星环：纯视觉无声同心光波回响（全金星暖金单波 / 全蓝星冰蓝+暖金双波）
         const dialTrigger = document.getElementById("dialFocusTrigger");
         if (dialTrigger) dialTrigger.addEventListener("click", () => {
-          if (gapCnt > 0) {
+          if (isPerfected) spawnSilentDialRipple(dialTrigger, false);
+          else if (isAllGold || clrCnt > 0) spawnSilentDialRipple(dialTrigger, true);
+        });
+
+        // 底部蓝星计数芯片：轻点静默切换待冲蓝星高亮（零说明文案打扰）
+        const platChip = document.getElementById("btnPlatFilterChip");
+        if (platChip && gapCnt > 0) {
+          platChip.addEventListener("click", () => {
             chapterUI.filterGaps = !chapterUI.filterGaps;
             renderChaptersModal(false);
-            if (chapterUI.filterGaps) showToast(`已高亮 ${gapCnt} 处未极简关卡`, 1500);
-          }
-        });
+          });
+        }
 
         const grid = document.getElementById("chapBrickGrid");
         grid.className = "brick-grid cols-4" + (chapterUI.filterGaps ? " filter-gaps" : "");
@@ -5544,7 +6849,7 @@
         });
       }
 
-      const previewCanvasRegistry = { heroes: [], beams: [] };
+      const previewCanvasRegistry = { heroes: [] };
 
       function renderLiveSkinPreviews(t) {
         for (let i = 0; i < previewCanvasRegistry.heroes.length; i++) {
@@ -5553,34 +6858,17 @@
           pCtx.clearRect(0, 0, 120, 120);
           Assets2D.drawHero(pCtx, 16, 16, 88, "right", 0, item.id, 0, 0, t, 0, 0, 0);
         }
-
-        for (let i = 0; i < previewCanvasRegistry.beams.length; i++) {
-          const item = previewCanvasRegistry.beams[i];
-          const bCtx = item.ctx;
-          const w = 220, h = 88, tsPrev = 56;
-          bCtx.clearRect(0, 0, w, h);
-          bCtx.fillStyle = Assets2D.CFG.isDark ? "#1B2335" : "#ECE6DC";
-          bCtx.fillRect(0, 0, w, h);
-          // 精确垂直居中 y = h/2 = 44，水平对称居中 x = 16 .. 204（左右双端柔羽）
-          const rCenter = (h * 0.5) / tsPrev - 0.5;
-          const cStart = 16 / tsPrev - 0.5;
-          const cEnd = (w - 16) / tsPrev - 0.5;
-          const spanT = cEnd - cStart;
-          const demoBeams = [
-            {
-              r1: rCenter, c1: cStart,
-              r2: rCenter, c2: cEnd,
-              endType: "edge",
-              stops: [[0, 0], [0.42, 1], [spanT - 0.42, 1], [spanT, 0]]
-            }
-          ];
-          Assets2D.drawBeams(bCtx, 0, 0, tsPrev, demoBeams, t, item.id);
-        }
       }
 
       function renderThemesModal() {
         const { clearedMain, plat } = getProgressTotals();
         const forceUnlockSkins = DEV_FLAGS.unlockAllSkins || URL_TEST_UNLOCK;
+
+        const formatLockedProgress = item => {
+          if (item.reqPlat > 0) return `${UI_SVGS.lock} ${Math.min(plat, item.reqPlat)}/${item.reqPlat} 蓝星`;
+          if (item.reqCleared > 0) return `${UI_SVGS.lock} ${Math.min(clearedMain, item.reqCleared)}/${item.reqCleared} 金星`;
+          return `${UI_SVGS.lock} 未解锁`;
+        };
 
         const envGrid = document.getElementById("envSkinGrid");
         envGrid.innerHTML = "";
@@ -5591,11 +6879,11 @@
           card.innerHTML = `
             <div class="theme-swatch" style="background:${th.swatch};"></div>
             <div class="skin-name">${th.name}</div>
-            <div class="skin-desc">${th.desc || ""}</div>
-            <div class="skin-req">${unlocked ? (progress.themeId === th.id ? "使用中" : "点击启用") : UI_SVGS.lock + " " + th.reqText}</div>
+            <div class="skin-desc">${th.reqText}</div>
+            <div class="skin-req">${unlocked ? (progress.themeId === th.id ? "使用中" : "点击启用") : formatLockedProgress(th)}</div>
           `;
           card.addEventListener("click", () => {
-            if (!unlocked) { showToast(`需 ${th.reqText} 解锁`); return; }
+            if (!unlocked) { showToast(`需${th.reqText}`); return; }
             progress.themeId = th.id;
             saveProgress();
             Assets2D.applyTheme(th.id);
@@ -5613,43 +6901,19 @@
           card.className = "skin-card" + (progress.heroId === hs.id ? " active" : "") + (!unlocked ? " locked" : "");
           card.innerHTML = `
             <canvas class="hero-preview-cvs" width="120" height="120"></canvas>
-            <div class="skin-name">${hs.name}${hs.isDynamic ? '<span class="dyn-tag">动效</span>' : ""}</div>
-            <div class="skin-desc">${hs.desc || ""}</div>
-            <div class="skin-req">${unlocked ? (progress.heroId === hs.id ? "使用中" : "点击启用") : UI_SVGS.lock + " " + hs.reqText}</div>
+            <div class="skin-name">${hs.name}</div>
+            <div class="skin-desc">${hs.reqText}</div>
+            <div class="skin-req">${unlocked ? (progress.heroId === hs.id ? "使用中" : "点击启用") : formatLockedProgress(hs)}</div>
           `;
           const pCtx = card.querySelector("canvas").getContext("2d");
           previewCanvasRegistry.heroes.push({ id: hs.id, ctx: pCtx });
           card.addEventListener("click", () => {
-            if (!unlocked) { showToast(`需 ${hs.reqText} 解锁`); return; }
+            if (!unlocked) { showToast(`需${hs.reqText}`); return; }
             progress.heroId = hs.id;
             saveProgress();
             renderThemesModal();
           });
           heroGrid.appendChild(card);
-        });
-
-        previewCanvasRegistry.beams = [];
-        const beamGrid = document.getElementById("beamSkinGrid");
-        beamGrid.innerHTML = "";
-        BEAM_SKINS.forEach(bs => {
-          const unlocked = forceUnlockSkins || (clearedMain >= bs.reqCleared && plat >= bs.reqPlat);
-          const card = document.createElement("div");
-          card.className = "skin-card" + (progress.beamId === bs.id ? " active" : "") + (!unlocked ? " locked" : "");
-          card.innerHTML = `
-            <canvas class="beam-preview-cvs" width="220" height="88"></canvas>
-            <div class="skin-name">${bs.name}${bs.isDynamic ? '<span class="dyn-tag">动效</span>' : ""}</div>
-            <div class="skin-desc">${bs.desc || ""}</div>
-            <div class="skin-req">${unlocked ? (progress.beamId === bs.id ? "使用中" : "点击启用") : UI_SVGS.lock + " " + bs.reqText}</div>
-          `;
-          const bCtx = card.querySelector("canvas").getContext("2d");
-          previewCanvasRegistry.beams.push({ id: bs.id, ctx: bCtx });
-          card.addEventListener("click", () => {
-            if (!unlocked) { showToast(`需 ${bs.reqText} 解锁`); return; }
-            progress.beamId = bs.id;
-            saveProgress();
-            renderThemesModal();
-          });
-          beamGrid.appendChild(card);
         });
 
         renderLiveSkinPreviews(elapsed);
@@ -5694,7 +6958,7 @@
       });
 
       function switchSkinTab(which) {
-        const tabs = { env: ["skinTabEnv", "envSkinGrid"], hero: ["skinTabHero", "heroSkinGrid"], beam: ["skinTabBeam", "beamSkinGrid"] };
+        const tabs = { env: ["skinTabEnv", "envSkinGrid"], hero: ["skinTabHero", "heroSkinGrid"] };
         Object.keys(tabs).forEach(k => {
           document.getElementById(tabs[k][0]).classList.toggle("active", k === which);
           document.getElementById(tabs[k][1]).style.display = k === which ? "grid" : "none";
@@ -5702,12 +6966,16 @@
       }
       document.getElementById("skinTabEnv").addEventListener("click", () => switchSkinTab("env"));
       document.getElementById("skinTabHero").addEventListener("click", () => switchSkinTab("hero"));
-      document.getElementById("skinTabBeam").addEventListener("click", () => switchSkinTab("beam"));
 
       document.getElementById("btnClearReplay").addEventListener("click", () => {
         loadLevel(game.levelIdx);
       });
       document.getElementById("btnNextLevel").addEventListener("click", () => {
+        const { clearedMain } = getProgressTotals();
+        if (AdBridge.tryShowInterstitial(clearedMain, progress.clearCountSinceAd || 0)) {
+          progress.clearCountSinceAd = 0;
+          saveProgress();
+        }
         const nextIdx = getNextLevelIdx(game.levelIdx);
         if (nextIdx >= 0) {
           loadLevel(nextIdx);
@@ -5753,183 +7021,253 @@
         resizeCanvas();
       });
 
-      let cachedHintDiagnosis = null;
+      function renderStarlightConstellation(previewCost = 0) {
+        const cur = progress.hintsLeft;
+        const max = STARLIGHT_CFG.max;
+        const balNum = document.getElementById("starlightBalNum");
+        const rowEl = document.getElementById("starlightConstellation");
+        if (balNum) balNum.textContent = `${cur}/${max}`;
+        if (!rowEl) return;
+        const glyphOn = `<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4 Q12 12 21.6 12 Q12 12 12 21.6 Q12 12 2.4 12 Q12 12 12 2.4 Z"/></svg>`;
+        const glyphOff = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3.8 Q12 12 20.2 12 Q12 12 12 20.2 Q12 12 3.8 12 Q12 12 12 3.8 Z" opacity="0.45"/></svg>`;
+        let html = "";
+        for (let i = 0; i < max; i++) {
+          const on = i < cur;
+          const willSpend = on && previewCost > 0 && cur >= previewCost && i >= (cur - previewCost);
+          html += `<span class="starlight-glyph${on ? " on" : ""}${willSpend ? " spend" : ""}">${on ? glyphOn : glyphOff}</span>`;
+        }
+        rowEl.innerHTML = html;
+      }
+
+      function computeOpticalGuideSafe(lvl, curDyn) {
+        if (typeof GameEngine.computeOpticalGuide === "function") {
+          return GameEngine.computeOpticalGuide(game.staticMap, game.initDyn, curDyn, lvl.optimalPath || "", 25000, 180);
+        }
+        return { status: "error" };
+      }
 
       function refreshHintPopover() {
         const lvl = LEVELS[game.levelIdx];
-        const rec = progress.records[lvl.id];
-        const opt = GameEngine.getOptimalSteps(lvl);
-        const statusBox = document.getElementById("hintStatusBox");
-        const statusText = document.getElementById("hintStatusText");
-        const rewindBtn = document.getElementById("btnRewindSafe");
+        const offtrackBar = document.getElementById("hintOfftrackBar");
         const popText = document.getElementById("hintPopText");
-        const deepLabel = document.getElementById("btnDeepHintLabel");
+        const guideBtn = document.getElementById("btnGuideHint");
+        const guideBadge = document.getElementById("guideCostBadge");
+        const guideDesc = document.getElementById("guideSkillDesc");
+        const endgameBtn = document.getElementById("btnEndgameHint");
+        const endgameBadge = document.getElementById("endgameCostBadge");
+        const endgameDesc = document.getElementById("endgameSkillDesc");
+        const adBtn = document.getElementById("btnAdStarlight");
 
+        renderStarlightConstellation(0);
+        offtrackBar.classList.remove("show");
+
+        // 仅在存在手写思路时显示（隐藏自动生成的流水账）
         const rawHint = (lvl.hint || "").trim();
         const isAutoFlow = rawHint.startsWith("参考思路：");
-        popText.textContent = (!rawHint || isAutoFlow)
-          ? "观察光路遮挡与冷暖相变时机，或使用下方智能提示定位关键一推。"
-          : rawHint;
-
-        const chasingPlat = Boolean(rec && !rec.platinum);
-        deepLabel.textContent = chasingPlat ? "极简开局" : "推演两步";
-
-        // 第一层免费局势体检（优先 0ms 匹配预存路径，否则轻量 BFS）
-        const diag = GameEngine.findSmartHint(game.staticMap, game.initDyn, game.dyn, lvl.optimalPath || "", 26000, 140);
-        cachedHintDiagnosis = diag;
-        rewindBtn.style.display = "none";
-
-        if (diag.status === "deadlock") {
-          game.deadlock = true;
-          updateHUD();
-          statusBox.className = "hint-status-box deadlock";
-          statusText.textContent = "当前局面已无解（误入死角），可一键退回最近可解局面。";
-          if (game.history.length > 0) rewindBtn.style.display = "inline-flex";
-        } else if (diag.status === "ok") {
-          game.deadlock = false;
-          updateHUD();
-          if (opt && rec && !rec.platinum) {
-            const minTotal = game.steps + diag.remainingSteps;
-            if (minTotal <= opt) {
-              statusBox.className = "hint-status-box ok";
-              statusText.textContent = `状态良好 · 当前路线仍可达成 ${opt} 步极简蓝星！`;
-            } else {
-              statusBox.className = "hint-status-box over";
-              statusText.textContent = `当前路线最少需 ${minTotal} 步（超最优 ${minTotal - opt} 步），冲蓝星建议先重置。`;
-            }
-          } else {
-            statusBox.className = "hint-status-box ok";
-            statusText.textContent = `局势可解 · 距通关还剩约 ${diag.remainingSteps} 步。`;
-          }
+        if (rawHint && !isAutoFlow) {
+          popText.textContent = rawHint;
+          popText.style.display = "block";
         } else {
-          statusBox.className = "hint-status-box";
-          statusText.textContent = "当前局势分支较多，可点下方「关键一推」或重置后获取开局指引。";
+          popText.style.display = "none";
+        }
+
+        // 1) 光路指引行
+        const guideActive = Boolean(game.opticalGuide);
+        const guideShortage = progress.hintsLeft < STARLIGHT_CFG.costGuide;
+        guideBtn.classList.toggle("is-active", guideActive);
+        if (guideActive) {
+          guideBadge.className = "hint-row-cost active";
+          guideBadge.textContent = "收起";
+          guideDesc.textContent = "正在棋盘标示当前关键一步";
+        } else {
+          guideBadge.className = "hint-row-cost" + (guideShortage ? " shortage" : "");
+          guideBadge.textContent = `✦ ${STARLIGHT_CFG.costGuide}`;
+          guideDesc.textContent = "标出当前关键一步 · 仅金星";
+        }
+
+        // 2) 终局透视行
+        const endgameUnlocked = Boolean(game.endgameView.unlockedLevelId === lvl.id && game.endgameView.snapDyn);
+        const endgameShortage = progress.hintsLeft < STARLIGHT_CFG.costEndgame;
+        endgameBtn.classList.toggle("is-unlocked", endgameUnlocked);
+        endgameBtn.classList.toggle("is-active", endgameUnlocked && game.endgameView.active);
+        if (endgameUnlocked) {
+          endgameBadge.className = "hint-row-cost free";
+          endgameBadge.textContent = game.endgameView.active ? "返回" : "查看";
+          endgameDesc.textContent = "本关已解锁 · 随时对照 · 保蓝星";
+        } else {
+          endgameBadge.className = "hint-row-cost" + (endgameShortage ? " shortage" : "");
+          endgameBadge.textContent = `✦ ${STARLIGHT_CFG.costEndgame}`;
+          endgameDesc.textContent = "查看最优终局全貌 · 保蓝星";
+        }
+
+        // 3) 底部补给入口（未满 6 颗时才显）
+        if (progress.hintsLeft < STARLIGHT_CFG.max) {
+          const canGain = Math.min(STARLIGHT_CFG.adReward, STARLIGHT_CFG.max - progress.hintsLeft);
+          document.getElementById("btnAdStarlightLabel").textContent = `▶ 补给 +${canGain}`;
+          adBtn.classList.toggle("emphasis", (!guideActive && guideShortage) || (!endgameUnlocked && endgameShortage));
+          adBtn.style.display = "inline-flex";
+        } else {
+          adBtn.style.display = "none";
         }
       }
 
-      document.getElementById("ghostPreviewPill").addEventListener("click", () => {
-        stopGhostPreview(true);
-        showToast("已退出推演预览", 1200);
+      // 悬停技能行时，头部 6 颗星芒柔和预告即将消耗的星芒
+      document.getElementById("btnGuideHint").addEventListener("pointerenter", () => {
+        if (!game.opticalGuide) renderStarlightConstellation(STARLIGHT_CFG.costGuide);
+      });
+      document.getElementById("btnGuideHint").addEventListener("pointerleave", () => renderStarlightConstellation(0));
+
+      document.getElementById("btnEndgameHint").addEventListener("pointerenter", () => {
+        const lvl = LEVELS[game.levelIdx];
+        const unlocked = Boolean(lvl && game.endgameView.unlockedLevelId === lvl.id && game.endgameView.snapDyn);
+        if (!unlocked) renderStarlightConstellation(STARLIGHT_CFG.costEndgame);
+      });
+      document.getElementById("btnEndgameHint").addEventListener("pointerleave", () => renderStarlightConstellation(0));
+
+      document.getElementById("endgamePill").addEventListener("click", () => setEndgameActive(false));
+      document.getElementById("guidePill").addEventListener("click", () => {
+        clearOpticalGuide();
+      });
+
+      document.getElementById("btnEndgameToggle").addEventListener("click", e => {
+        e.currentTarget.blur();
+        if (game.inCover || game.won) return;
+        closeHintPopover();
+        setEndgameActive(!game.endgameView.active);
       });
 
       document.getElementById("btnHint").addEventListener("click", () => {
-        if (game.ghost.active) stopGhostPreview(true);
+        if (game.endgameView.active) setEndgameActive(false);
         const pop = document.getElementById("hintPopover");
         const willOpen = !pop.classList.contains("open");
         if (willOpen) refreshHintPopover();
         pop.classList.toggle("open", willOpen);
+        document.body.classList.toggle("hint-open", willOpen);
       });
-      document.getElementById("btnCloseHint").addEventListener("click", () => document.getElementById("hintPopover").classList.remove("open"));
+      document.getElementById("btnCloseHint").addEventListener("click", () => closeHintPopover());
 
-      // 第一层免费操作：一键退回最近可解局面
-      document.getElementById("btnRewindSafe").addEventListener("click", () => {
+      // 光路指引（消耗 1 星芒 · 标出当前完整关键节点 · 完成后自动结束 · 本局仅金星，重开独立复现可拿蓝星）
+      document.getElementById("btnGuideHint").addEventListener("click", () => {
         const lvl = LEVELS[game.levelIdx];
-        const safeIdx = GameEngine.findLastSolvableHistoryIndex(game.staticMap, game.initDyn, game.history, lvl.optimalPath || "");
-        if (safeIdx < 0 || !game.history[safeIdx]) {
-          restartLevelWithUndo();
-          return;
-        }
-        const snap = game.history[safeIdx];
-        const rewoundSteps = Math.max(1, game.history.length - safeIdx);
-        game.history = game.history.slice(0, safeIdx);
-        game.dyn = GameEngine.cloneDyn(snap.dyn);
-        game.steps = snap.steps;
-        game.light = GameEngine.computeLighting(game.staticMap, game.dyn, true);
-        game.deadlock = false;
-        game.macroHint = null;
-        game.hintArrow = null;
-        audio.ensure();
-        audio.undo();
-        updateHUD();
-        closeHintPopover();
-        showToast(`已退回 ${rewoundSteps} 步至最近可解状态`, 2000);
-      });
-
-      // 第二层（-1 智囊）：关键一推（自动跳过纯步行，高亮下一战术推箱/遮影动作）
-      document.getElementById("btnMacroHint").addEventListener("click", () => {
-        if (progress.hintsLeft < 1) { showToast("提示次数不足 · 通关或摘蓝星均可自动补给"); return; }
-        const lvl = LEVELS[game.levelIdx];
-        const res = (cachedHintDiagnosis && cachedHintDiagnosis.status === "ok")
-          ? cachedHintDiagnosis
-          : GameEngine.findSmartHint(game.staticMap, game.initDyn, game.dyn, lvl.optimalPath || "", 45000, 320);
-
-        if (res.status === "deadlock") {
-          refreshHintPopover();
-          showToast("当前已无解，请先点上方免费退回可解步");
-          return;
-        }
-        if (res.status !== "ok") {
+        if (!lvl) return;
+        if (game.opticalGuide) {
+          clearOpticalGuide();
           closeHintPopover();
-          showToast("当前偏离主线较远，点「重置」后可秒出极简指引（本次不扣次数）", 2600);
           return;
         }
-        progress.hintsLeft = Math.max(0, progress.hintsLeft - 1);
+        if (progress.hintsLeft < STARLIGHT_CFG.costGuide) {
+          showToast("星芒不足 · 可点右下角「补给」获取星芒", 2200);
+          return;
+        }
+        const node = computeOpticalGuideSafe(lvl, game.dyn);
+        if (node.status === "deadlock") {
+          closeHintPopover();
+          nudgeResetButton();
+          showToast("当前局势已无解，建议重来或悔棋（本次不扣星芒）", 2400);
+          return;
+        }
+        if (node.status === "timeout") {
+          document.getElementById("hintOfftrackBar").classList.add("show");
+          return;
+        }
+        if (node.status !== "ok") {
+          showToast("暂无法生成指引（本次不扣星芒）", 2000);
+          return;
+        }
+        progress.hintsLeft = Math.max(0, progress.hintsLeft - STARLIGHT_CFG.costGuide);
         saveProgress();
         updateHUD();
-        game.macroHint = {
-          walkCoords: res.walkCoords,
-          walkSteps: res.walkSteps,
-          actionType: res.actionType,
-          actionMove: res.actionMove,
-          targetCell: res.targetCell,
-          targetName: res.targetName,
-          expireAt: performance.now() + 7500
-        };
         closeHintPopover();
-        if (res.actionType === "push") {
-          showToast(`关键一推：推「${res.targetName}」向 ${res.actionMove.sym}（点高亮格可自动走过去）`, 2800);
-        } else if (res.actionType === "shadow") {
-          showToast(`关键一步：走入高亮格以身遮影（${res.actionMove.sym}）`, 2600);
-        } else {
-          showToast(`关键一步：走向高亮格即可空手通关（${res.actionMove.sym}）`, 2600);
-        }
+        activateOpticalGuide(node);
+        audio.ensure();
+        audio.lockNote(1);
       });
 
-      // 第三层（-2 智囊）：未通关时「推演两步」幽灵预览 / 已通关追蓝星时「极简开局点拨」
-      document.getElementById("btnDeepHint").addEventListener("click", () => {
-        if (progress.hintsLeft < 2) { showToast("需 2 点提示次数 · 通关或摘蓝星均可补给"); return; }
+      // 偏离主线过远时：一键回起点并 0ms 开启最优线光路指引
+      document.getElementById("btnResetAndGuide").addEventListener("click", () => {
         const lvl = LEVELS[game.levelIdx];
-        const rec = progress.records[lvl.id];
-        const chasingPlat = Boolean(rec && !rec.platinum);
+        if (!lvl) return;
+        if (progress.hintsLeft < STARLIGHT_CFG.costGuide) {
+          showToast("星芒不足 · 可点右下角「补给」获取星芒", 2200);
+          return;
+        }
+        if (game.steps > 0) {
+          game.history.push({ dyn: GameEngine.cloneDyn(game.dyn), steps: game.steps });
+        }
+        const parsed = GameEngine.parseMap(lvl.map);
+        game.dyn = parsed.dynState;
+        game.light = GameEngine.computeLighting(game.staticMap, game.dyn, true);
+        game.steps = 0;
+        game.deadlock = false;
+        game.pVis = { vr: game.dyn.player.r, vc: game.dyn.player.c, hop: 0, bumpDr: 0, bumpDc: 0, bumpT: 0, pushSquash: 0, pushDr: 0, pushDc: 0 };
+        game.eVis.clear();
+        game.dyn.entities.forEach(e => game.eVis.set(e.id, {
+          vr: e.r, vc: e.c, hover: 0,
+          phase: GameEngine.isEntitySolid(game.dyn, game.light.lit, e) ? 1 : 0
+        }));
 
-        if (chasingPlat) {
-          const openInfo = GameEngine.getOptimalOpeningInfo(game.staticMap, game.initDyn, lvl.optimalPath || "");
-          if (!openInfo) {
-            showToast("暂未获取到开局信息（本次不扣次数）");
-            return;
-          }
-          progress.hintsLeft = Math.max(0, progress.hintsLeft - 2);
-          saveProgress();
+        const node = computeOpticalGuideSafe(lvl, game.dyn);
+        if (node.status !== "ok") {
           updateHUD();
           closeHintPopover();
-          if (game.steps === 0 && lvl.optimalPath) {
-            const firstH = GameEngine.findSmartHint(game.staticMap, game.initDyn, game.dyn, lvl.optimalPath, 10000, 80);
-            if (firstH.status === "ok") {
-              game.macroHint = Object.assign({}, firstH, { expireAt: performance.now() + 8500 });
-            }
-          }
-          showToast(openInfo.summary, 4200);
+          showToast("暂无法生成指引（本次不扣星芒）", 2000);
           return;
         }
-
-        const res = (cachedHintDiagnosis && cachedHintDiagnosis.status === "ok")
-          ? cachedHintDiagnosis
-          : GameEngine.findSmartHint(game.staticMap, game.initDyn, game.dyn, lvl.optimalPath || "", 45000, 320);
-
-        if (res.status === "deadlock") {
-          refreshHintPopover();
-          showToast("当前已无解，请先点上方免费退回可解步");
-          return;
-        }
-        if (res.status !== "ok" || !res.demoSteps || !res.demoSteps.length) {
-          closeHintPopover();
-          showToast("当前偏离主线较远，点「重置」后再使用推演（本次不扣次数）", 2600);
-          return;
-        }
-        progress.hintsLeft = Math.max(0, progress.hintsLeft - 2);
+        progress.hintsLeft = Math.max(0, progress.hintsLeft - STARLIGHT_CFG.costGuide);
         saveProgress();
         updateHUD();
-        startGhostPreview(res.demoSteps);
+        closeHintPopover();
+        activateOpticalGuide(node);
+        audio.ensure();
+        audio.lockNote(1);
+      });
+
+      // 终局透视（消耗 2 星芒 · 驻留本关内存有效 · 0ms 直出最优解终局状态 · 保留蓝星）
+      document.getElementById("btnEndgameHint").addEventListener("click", () => {
+        const lvl = LEVELS[game.levelIdx];
+        if (!lvl) return;
+        const alreadyUnlocked = Boolean(game.endgameView.unlockedLevelId === lvl.id && game.endgameView.snapDyn);
+        if (alreadyUnlocked) {
+          closeHintPopover();
+          setEndgameActive(!game.endgameView.active);
+          return;
+        }
+        if (progress.hintsLeft < STARLIGHT_CFG.costEndgame) {
+          showToast(`星芒不足（需 ${STARLIGHT_CFG.costEndgame} 颗）· 可点右下角补给`, 2200);
+          return;
+        }
+        const ok = prepareEndgameSnapshotForCurrentLevel();
+        if (!ok) {
+          showToast("暂未获取到本关终局快照（本次不扣星芒）", 2200);
+          return;
+        }
+        progress.hintsLeft = Math.max(0, progress.hintsLeft - STARLIGHT_CFG.costEndgame);
+        saveProgress();
+        updateHUD();
+        closeHintPopover();
+        setEndgameActive(true);
+        audio.ensure();
+        audio.lockNote(2);
+      });
+
+      // 激励视频补给星芒（走 AdBridge 统一解耦接口）
+      document.getElementById("btnAdStarlight").addEventListener("click", async () => {
+        if (progress.hintsLeft >= STARLIGHT_CFG.max) {
+          showToast("星芒已满（6/6）");
+          return;
+        }
+        const res = await AdBridge.showRewarded("starlight_pack");
+        if (res && res.rewarded) {
+          const gained = addStarlight(STARLIGHT_CFG.adReward);
+          saveProgress();
+          updateHUD();
+          refreshHintPopover();
+          audio.ensure();
+          audio.starPop(false);
+          showToast(res.mock ? `✦ 模拟视频完成 · 星芒 +${gained}` : `✦ 补给成功 · 星芒 +${gained}`, 2000);
+        } else {
+          showToast("广告暂未就绪，请稍后再试", 1800);
+        }
       });
 
       document.getElementById("btnShareScore").addEventListener("click", () => {
@@ -5961,6 +7299,7 @@
         btn.addEventListener("contextmenu", e => e.preventDefault());
         btn.addEventListener("pointerdown", e => {
           if (e.pointerType === "mouse" && e.button !== 0) return;
+          if (game.endgameView.active) { setEndgameActive(false); return; }
           if (game.inCover || game.won || hasOpenModal()) return;
           e.preventDefault();
           stopUndoHold();
@@ -5988,7 +7327,7 @@
       // 画布触控与鼠标指针接入 TouchInputController
       canvas.addEventListener("pointerdown", e => {
         if (e.pointerType === "mouse" && e.button !== 0) return;
-        if (game.ghost.active) { stopGhostPreview(true); return; }
+        if (game.endgameView.active) { setEndgameActive(false); return; }
         closeHintPopover();
         const rect = canvas.getBoundingClientRect();
         try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
@@ -6007,7 +7346,7 @@
       window.addEventListener("keydown", e => {
         if (document.activeElement && ["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
         if (e.key === "Escape") {
-          if (game.ghost.active) stopGhostPreview(true);
+          if (game.endgameView.active) { setEndgameActive(false); return; }
           ["chaptersOverlay", "themesOverlay"].forEach(id => document.getElementById(id).classList.remove("open"));
           closeHintPopover();
           return;
@@ -6031,8 +7370,12 @@
       window.onload = function () {
         detectMobile();
         loadProgress();
+        const dailyGain = claimDailyStarlight();
         Assets2D.applyTheme(progress.themeId);
         enterCover();
+        if (dailyGain > 0) {
+          setTimeout(() => showToast(`✦ 每日微光：获赠星芒 +${dailyGain}`, 2400), 450);
+        }
         requestAnimationFrame(animate);
       };
     })();

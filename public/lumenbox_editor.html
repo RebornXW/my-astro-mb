@@ -1083,7 +1083,7 @@
       </div>
 
       <div class="topbar-right">
-        <button class="btn btn-jade" id="btnTopSaveSlot" title="保存当前画布到所选章节槽位 (Ctrl+S)">💾 存槽位</button>
+        <button class="btn btn-jade" id="btnTopSaveSlot" title="保存当前画布到所选卷目槽位 (Ctrl+S)">💾 存槽位</button>
         <button class="btn" id="btnTopExportLevelsJs" title="导出完整的 core/levels.js 文件">📦 导出 levels.js</button>
         <button class="btn" id="btnOpenPcgTab">🎲 地图生成器</button>
         <button class="btn btn-gold" id="btnRunBFS">🔍 BFS 光学纯净验关</button>
@@ -1263,7 +1263,7 @@
             <!-- 模式 A：重新生成（道具直接可见可点！） -->
             <div id="pcgScratchPanel" style="display:flex; flex-direction:column; gap:9px;">
               <div class="field">
-                <label>快捷章节预设（点击自动填好道具，仍可自由修改）</label>
+                <label>快捷卷目预设（点击自动填好道具，仍可自由修改）</label>
                 <div class="preset-chips" id="pcgPresetChips"></div>
               </div>
 
@@ -1287,9 +1287,9 @@
                 <label for="pcgRoomArch">房间骨架（规整分区 · 告别全空房间或杂乱碎墙）</label>
                 <select class="input" id="pcgRoomArch">
                   <option value="auto" selected>🎲 智能光学骨架（自动混合 · 推荐）</option>
-                  <option value="pinhole">🪟 采光孔隔墙（控光区+作业区分离 · 卷五/六强推）</option>
-                  <option value="cross_track">➕ 十字轨道锁（窄轨锁死灯/镜轴向 · 极稳卷五/六）</option>
-                  <option value="blind_alcove">🔭 L型潜望暗室（死角盲区逼出必用折光 · 卷六）</option>
+                  <option value="pinhole">🪟 采光孔隔墙（控光区+作业区分离 · 第五/六卷强推）</option>
+                  <option value="cross_track">➕ 十字轨道锁（窄轨锁死灯/镜轴向 · 极稳第五/六卷）</option>
+                  <option value="blind_alcove">🔭 L型潜望暗室（死角盲区逼出必用折光 · 第六卷）</option>
                   <option value="courtyard">🏛️ 回字中庭（中心石柱环廊 · 顺推/逆推切换）</option>
                   <option value="twin_bay">⚖️ 阶梯冷暖槽（斜对角双湾 · 镜子断旧开新）</option>
                   <option value="partition">🚪 双室隔断门（隔墙+门洞，适合冰/珀墙与挡光）</option>
@@ -1410,70 +1410,70 @@
         const PRESETS = [
           {
             id: "ch1_ice",
-            label: "❄️ 卷一·初雪",
+            label: "❄️ 第一卷·初雪",
             rows: 6, cols: 7, minSteps: 7, maxSteps: 18, arch: "auto",
             counts: { S: 1, L: 0, M: 0, SP: 0, B: 1, C: 1, F: 0, I: 1, V: 0, X: 2 },
             rules: { suppression: "ban" }
           },
           {
             id: "ch2_cross_amber",
-            label: "🟧 卷二·琥珀",
+            label: "🟧 第二卷·琥珀",
             rows: 6, cols: 7, minSteps: 8, maxSteps: 20, arch: "auto",
             counts: { S: 2, L: 0, M: 0, SP: 0, B: 0, C: 0, F: 2, I: 0, V: 0, X: 2 },
             rules: { suppression: "ban", ghost_pass: "require" }
           },
           {
             id: "ch2_amber_gate",
-            label: "🚪 卷二·珀门",
+            label: "🚪 第二卷·珀门",
             rows: 6, cols: 7, minSteps: 7, maxSteps: 19, arch: "partition",
             counts: { S: 1, L: 0, M: 0, SP: 0, B: 1, C: 0, F: 1, I: 0, V: 1, X: 2 },
             rules: { suppression: "ban", amber_gate: "require" }
           },
           {
             id: "ch3_fusion",
-            label: "☀️ 卷三·霜晴",
+            label: "☀️ 第三卷·霜晴",
             rows: 6, cols: 7, minSteps: 8, maxSteps: 20, arch: "auto",
             counts: { S: 2, L: 0, M: 0, SP: 0, B: 0, C: 1, F: 1, I: 0, V: 0, X: 2 },
             rules: { suppression: "ban" }
           },
           {
             id: "ch4_must_sup",
-            label: "🔒 卷四·叠影",
+            label: "🔒 第四卷·叠影",
             rows: 6, cols: 7, minSteps: 8, maxSteps: 22, arch: "auto",
             counts: { S: 1, L: 0, M: 0, SP: 0, B: 1, C: 1, F: 0, I: 1, V: 0, X: 2 },
             rules: { must_sup: "require" }
           },
           {
             id: "ch5_guzhao",
-            label: "🎯 卷五·孤照",
+            label: "🎯 第五卷·孤照",
             rows: 6, cols: 7, minSteps: 8, maxSteps: 22, arch: "courtyard",
             counts: { S: 1, L: 0, M: 0, SP: 1, B: 0, C: 1, F: 1, I: 0, V: 0, X: 2 },
             rules: { true_spot: "require" }
           },
           {
             id: "ch5_reverse",
-            label: "⚡ 卷五·逆推",
+            label: "⚡ 第五卷·逆推",
             rows: 6, cols: 7, minSteps: 9, maxSteps: 24, arch: "cross_track",
             counts: { S: 0, L: 0, M: 0, SP: 1, B: 0, C: 1, F: 1, I: 0, V: 1, X: 2 },
             rules: { true_spot: "require", spot_reverse: "require" }
           },
           {
             id: "ch6_seesaw",
-            label: "⚖️ 卷六·跷跷板",
+            label: "⚖️ 第六卷·跷跷板",
             rows: 6, cols: 7, minSteps: 9, maxSteps: 24, arch: "twin_bay",
             counts: { S: 1, L: 0, M: 1, SP: 0, B: 0, C: 1, F: 1, I: 1, V: 0, X: 2 },
             rules: { mirror_seesaw: "require" }
           },
           {
             id: "ch6_periscope",
-            label: "🔭 卷六·潜望",
+            label: "🔭 第六卷·潜望",
             rows: 6, cols: 8, minSteps: 10, maxSteps: 26, arch: "blind_alcove",
             counts: { S: 1, L: 0, M: 2, SP: 0, B: 0, C: 1, F: 1, I: 1, V: 0, X: 2 },
             rules: { mirror_chain: "require" }
           },
           {
             id: "ch6_chengming",
-            label: "✨ 卷六·澄明",
+            label: "✨ 第六卷·澄明",
             rows: 6, cols: 8, minSteps: 10, maxSteps: 28, arch: "pinhole",
             counts: { S: 1, L: 0, M: 1, SP: 1, B: 0, C: 1, F: 1, I: 1, V: 0, X: 2 },
             rules: { true_spot: "require" }
@@ -3347,8 +3347,8 @@
           ]
         },
         {
-          label: "❄️ 卷一·纯冰范本",
-          title: "卷一·一物两用",
+          label: "❄️ 第一卷·纯冰范本",
+          title: "第一卷·一物两用",
           hint: "唯一木箱先去光束站岗挡光送雪箱，再撤下来进右上终点。",
           map: [
             "####S###",
@@ -3360,8 +3360,8 @@
           ]
         },
         {
-          label: "🟧 卷二·纯珀范本",
-          title: "卷二·暖珀归虚",
+          label: "🟧 第二卷·纯珀范本",
+          title: "第二卷·暖珀归虚",
           hint: "走入太阳光束用身体挡光，让暖珀箱虚化并穿身绕后推出终点。",
           map: [
             "########",
@@ -3372,8 +3372,8 @@
           ]
         },
         {
-          label: "✨ 卷三·冰珀互换",
-          title: "卷三·冰珀换魂（C+F）",
+          label: "✨ 第三卷·冰珀互换",
+          title: "第三卷·冰珀换魂（C+F）",
           hint: "先把提灯左推一格让雪箱凝结、暖珀归虚，把雪箱推过暖珀送入右槽，再用提灯护送暖珀入左槽。",
           map: [
             "########",
@@ -3409,8 +3409,8 @@
           ]
         },
         {
-          label: "🎯 卷五·射灯双面",
-          title: "卷五·射灯双面",
+          label: "🎯 第五卷·射灯双面",
+          title: "第五卷·射灯双面",
           hint: "先推暖珀箱入终点，再右推射灯：背影挡日冻雪、前光照亮暖珀。",
           map: [
             "#########",
@@ -3726,7 +3726,7 @@
           let supAuditHtml = "";
           if (m.suppressionCount > 0) {
             if (m.suppressionRequired) {
-              supAuditHtml = `<div class="sup-audit-bar required">🔒 真·必用压制：禁掉占格压制后彻底无解（纯正卷四叠影关！）</div>`;
+              supAuditHtml = `<div class="sup-audit-bar required">🔒 真·必用压制：禁掉占格压制后彻底无解（纯正第四卷叠影关！）</div>`;
             } else if (m.noSupSteps !== null) {
               const saved = Math.max(0, m.noSupSteps - m.steps);
               supAuditHtml = `<div class="sup-audit-bar optional">⚠️ 非必用压制：不用压制 ${m.noSupSteps} 步也能过关（压制仅省 ${saved} 步）</div>`;
