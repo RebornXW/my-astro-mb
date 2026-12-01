@@ -2247,6 +2247,11 @@
           <button class="hint-pop-close" id="btnCloseHint" aria-label="关闭">✕</button>
         </div>
 
+        <div class="hint-alert-bar" id="hintDeadlockBar">
+          <span>当前局势已无解</span>
+          <button class="hint-inline-link" id="btnDeadlockReset">重来</button>
+        </div>
+
         <div class="hint-alert-bar warn" id="hintOfftrackBar">
           <span>偏离主线较远</span>
           <button class="hint-inline-link" id="btnResetAndGuide">回起点指引 · ✦1</button>
@@ -7046,8 +7051,22 @@
         return { status: "error" };
       }
 
-      function refreshHintPopover() {
+      function checkDeadlockOnDemand(lvl) {
+        if (!lvl || !game.staticMap || !game.dyn || game.won || game.steps === 0) return false;
+        if (typeof GameEngine.matchPrecomputedSuffix === "function" && lvl.optimalPath) {
+          if (GameEngine.matchPrecomputedSuffix(game.staticMap, game.initDyn, game.dyn, lvl.optimalPath)) {
+            return false;
+          }
+        }
+        if (typeof GameEngine.checkDeadlock === "function") {
+          return GameEngine.checkDeadlock(game.staticMap, game.dyn, 35, 8000);
+        }
+        return false;
+      }
+
+      function refreshHintPopover(runDeadlockCheck = false) {
         const lvl = LEVELS[game.levelIdx];
+        const deadlockBar = document.getElementById("hintDeadlockBar");
         const offtrackBar = document.getElementById("hintOfftrackBar");
         const popText = document.getElementById("hintPopText");
         const guideBtn = document.getElementById("btnGuideHint");
@@ -7060,6 +7079,15 @@
 
         renderStarlightConstellation(0);
         offtrackBar.classList.remove("show");
+        if (runDeadlockCheck) {
+          clearTimeout(game.deadlockTimer);
+          const isDeadlock = checkDeadlockOnDemand(lvl);
+          if (game.deadlock !== isDeadlock) {
+            game.deadlock = isDeadlock;
+            updateHUD();
+          }
+        }
+        if (deadlockBar) deadlockBar.classList.toggle("show", Boolean(game.deadlock && game.steps > 0 && !game.won));
 
         // 仅在存在手写思路时显示（隐藏自动生成的流水账）
         const rawHint = (lvl.hint || "").trim();
@@ -7140,11 +7168,12 @@
         if (game.endgameView.active) setEndgameActive(false);
         const pop = document.getElementById("hintPopover");
         const willOpen = !pop.classList.contains("open");
-        if (willOpen) refreshHintPopover();
+        if (willOpen) refreshHintPopover(true);
         pop.classList.toggle("open", willOpen);
         document.body.classList.toggle("hint-open", willOpen);
       });
       document.getElementById("btnCloseHint").addEventListener("click", () => closeHintPopover());
+      document.getElementById("btnDeadlockReset").addEventListener("click", () => restartLevelWithUndo());
 
       // 光路指引（消耗 1 星芒 · 标出当前完整关键节点 · 完成后自动结束 · 本局仅金星，重开独立复现可拿蓝星）
       document.getElementById("btnGuideHint").addEventListener("click", () => {

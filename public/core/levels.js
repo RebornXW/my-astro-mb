@@ -93,7 +93,7 @@
   const LEVELS = [
     {
       id: 1, code: "1-1", chapter: 1, slot: 1,
-      hint: "先把太阳灯向右推一格融化寒冰墙，再把木箱推进终点凹槽。",
+      hint: "推动提灯可融化沿途冰墙，为木箱清出通路。",
       optimalSteps: 9, optimalPath: "RRLDLDRRR",
       map: [
         "#######",
@@ -105,7 +105,7 @@
     },
     {
       id: 2, code: "1-2", chapter: 1, slot: 2,
-      hint: "走入太阳光束，用你自己的背影把水洼冻成雪箱，再一路护送入槽。",
+      hint: "自身也能挡光——走入光束，让水洼在背影里凝成雪箱。",
       optimalSteps: 4, optimalPath: "DRRR",
       map: [
         "#######",
@@ -117,7 +117,7 @@
     },
     {
       id: 3, code: "1-3", chapter: 1, slot: 3,
-      hint: "太阳在头顶，人走开影子就没了——先把木箱推到太阳正下方当遮阳伞。",
+      hint: "雪箱入暗才会凝实——谁来替它挡住头顶那束光？",
       optimalSteps: 6, optimalPath: "DRRRRU",
       map: [
         "#####S##",
@@ -129,7 +129,7 @@
     },
     {
       id: 4, code: "1-4", chapter: 1, slot: 4,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 雪箱凝结 → 自身成荫 → … → 镜子双位折光。",
+      hint: "挪动折光镜可同时改写两处明暗，不妨先让雪箱就位。",
       optimalSteps: 17, optimalPath: "DDRRUUURDLLLDRRRR",
       map: [
         "########",
@@ -142,7 +142,7 @@
     },
     {
       id: 5, code: "1-5", chapter: 1, slot: 5,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 推木箱 → 雪箱凝结 → … → 远程唤醒。",
+      hint: "木箱既能入槽，也能替雪箱挡住来自右侧的阳光。",
       optimalSteps: 24, optimalPath: "DDRRRUULDDLLURDRRLLURURD",
       map: [
         "######",
@@ -154,7 +154,7 @@
     },
     {
       id: 6, code: "1-6", chapter: 1, slot: 6,
-      hint: "参考思路：冰墙结冰 → 自身成荫 → 冰墙融水 → 自身成荫 → … → 推雪箱。",
+      hint: "木箱与雪箱各归其位，最后不妨用自己的背影替雪箱遮光。",
       optimalSteps: 16, optimalPath: "DLLUURDRRULDDLLR",
       map: [
         "######",
@@ -166,7 +166,7 @@
     },
     {
       id: 13, code: "1-7", chapter: 1, slot: 7,
-      hint: "参考思路：雪箱凝结 → 自身成荫 → 推雪箱 → 雪箱化水 → … → 推木箱。",
+      hint: "雪箱起初化水在光中——绕到它左侧挡光凝结，再推入暗处。",
       optimalSteps: 19, optimalPath: "LLRRLDDRURULULDLDRR",
       map: [
         "######",
@@ -179,7 +179,7 @@
     },
     {
       id: 14, code: "1-8", chapter: 1, slot: 8,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 推木箱 → 冰墙融水 → … → 远程唤醒。",
+      hint: "两处凹槽都在光下——让木箱占住上方，正好替下方雪箱遮阳。",
       optimalSteps: 17, optimalPath: "ULURRRDLRDLLUULUR",
       map: [
         "###S##",
@@ -192,7 +192,7 @@
     },
     {
       id: 15, code: "1-9", chapter: 1, slot: 9,
-      hint: "参考思路：冰墙融水 → 雪箱化水 → 连锁相变 → 自身成荫 → … → 镜子双位折光。",
+      hint: "先让开光路融化下方冰墙以绕行，再移开折光镜让雪箱凝结。",
       optimalSteps: 22, optimalPath: "DDRRUURULDDLLURRLLDRRU",
       map: [
         "######",
@@ -205,7 +205,7 @@
     },
     {
       id: 16, code: "1-10", chapter: 1, slot: 10,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 雪箱凝结 → 自身成荫 → … → 推木箱。",
+      hint: "窄道难错身——先让雪箱入光化水腾位，待木箱就位后再冻回。",
       optimalSteps: 35, optimalPath: "RRDDRRULDLDLUUURDRDDLLUDRRULULRDDLU",
       map: [
         "#######",
@@ -218,7 +218,7 @@
     },
     {
       id: 17, code: "1-11", chapter: 1, slot: 11,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 推提灯 → 冰墙融水 → … → 空手点睛。",
+      hint: "先让雪箱入光化水以挪动提灯，融冰后记得避光护送雪箱。",
       optimalSteps: 35, optimalPath: "LLLUURDLDRRRDRULULULLDDRRULRRDLDRUR",
       map: [
         "#######",
@@ -231,7 +231,7 @@
     },
     {
       id: 18, code: "1-12", chapter: 1, slot: 12,
-      hint: "参考思路：推提灯 → 冰墙融水 → 雪箱化水 → 连锁相变 → … → 空手点睛。",
+      hint: "将提灯下推可一并融化冰墙与雪箱以开路，归位前再把光移开。",
       optimalSteps: 37, optimalPath: "LLDURRRDLDDLLUDRRUURULLLDRURRDLULDDUL",
       map: [
         "#######",
@@ -244,7 +244,7 @@
     },
     {
       id: 8, code: "2-1", chapter: 2, slot: 1,
-      hint: "暖珀箱见光凝实、入影归虚：走入光束让它虚化，穿身绕到背后推出终点。",
+      hint: "暖珀见光凝实、入影归虚——遮住光，便可穿影绕到背后。",
       optimalSteps: 6, optimalPath: "DRRRRL",
       map: [
         "#######",
@@ -256,7 +256,7 @@
     },
     {
       id: 7, code: "2-2", chapter: 2, slot: 2,
-      hint: "参考思路：虚化穿身 → 推折光镜 → 琥珀归虚 → 影开珀门 → … → 镜子双位折光。",
+      hint: "暖珀离光便会虚化，挪动提灯一路接力照亮它的去路。",
       optimalSteps: 19, optimalPath: "RULURDDRULURDDRULUR",
       map: [
         "#######",
@@ -268,7 +268,7 @@
     },
     {
       id: 9, code: "2-3", chapter: 2, slot: 3,
-      hint: "参考思路：推折光镜 → 琥珀归虚 → 虚化穿身 → 暖珀凝实 → … → 断旧开新。",
+      hint: "珀墙同样畏影——挪开折光镜既可熄墙开路，也能让暖珀虚化穿身。",
       optimalSteps: 14, optimalPath: "RDLRRRLULDULLD",
       map: [
         "#######",
@@ -280,7 +280,7 @@
     },
     {
       id: 10, code: "2-4", chapter: 2, slot: 4,
-      hint: "参考思路：推折光镜 → 推木箱 → 虚化穿身 → 暖珀凝实 → … → 镜子双位折光。",
+      hint: "先借折光镜照实暖珀，再让木箱与折光镜接力护送两箱入槽。",
       optimalSteps: 26, optimalPath: "ULDLDRLURULDDLLURDRLRRULUL",
       map: [
         "#######",
@@ -292,7 +292,7 @@
     },
     {
       id: 11, code: "2-5", chapter: 2, slot: 5,
-      hint: "参考思路：推木箱 → 暖珀归虚 → 自身成荫 → 虚化穿身 → … → 跨光接力。",
+      hint: "两束阳光纵横交错——利用木箱与自身遮光，助暖珀跨光转向。",
       optimalSteps: 19, optimalPath: "URRRDULDLRRRDLLUURD",
       map: [
         "###S###",
@@ -304,7 +304,7 @@
     },
     {
       id: 12, code: "2-6", chapter: 2, slot: 6,
-      hint: "参考思路：推木箱 → 虚化穿身 → 推折光镜 → 虚化穿身 → … → 镜子双位折光。",
+      hint: "折光镜要兼顾两处位置，留意借自身遮光穿身绕到暖珀背后。",
       optimalSteps: 24, optimalPath: "RDRDLUULLDRRLLLRRURDURDL",
       map: [
         "#####S#",
@@ -316,7 +316,7 @@
     },
     {
       id: 19, code: "2-7", chapter: 2, slot: 7,
-      hint: "参考思路：影开珀门 → 虚化穿身 → 推折光镜 → 虚化穿身 → … → 远程唤醒。",
+      hint: "先借折光镜护送暖珀就位，最后挪动提灯点亮两箱终局。",
       optimalSteps: 18, optimalPath: "RRRDULRLDRDRDLLLUU",
       map: [
         "#######",
@@ -329,7 +329,7 @@
     },
     {
       id: 20, code: "2-8", chapter: 2, slot: 8,
-      hint: "参考思路：推提灯 → 暖珀凝实 → 暖珀归虚 → 自身成荫 → … → 远程唤醒。",
+      hint: "隔墙挡路时，让提灯与折光镜合力将光线拐进另一侧照亮凹槽。",
       optimalSteps: 19, optimalPath: "DDDRUDRRUURDUULLLDD",
       map: [
         "#######",
@@ -342,7 +342,7 @@
     },
     {
       id: 21, code: "2-9", chapter: 2, slot: 9,
-      hint: "参考思路：推提灯 → 推折光镜 → 推暖珀 → 暖珀归虚 → … → 跨光接力。",
+      hint: "提灯与折光镜需先后错位配合，先保暖珀过道，再腾位送木箱。",
       optimalSteps: 33, optimalPath: "DRDDLULLDRULLUURRRDLDLLRDRUURRDDL",
       map: [
         "#######",
@@ -355,7 +355,7 @@
     },
     {
       id: 22, code: "2-10", chapter: 2, slot: 10,
-      hint: "参考思路：推木箱 → 推提灯 → 推折光镜 → 推暖珀 → … → 镜子双位折光。",
+      hint: "窄廊空间紧俏——先把木箱移开腾出转圜，再用提灯与折光镜引光。",
       optimalSteps: 37, optimalPath: "LLULLDRRLDDRUUDRRULLDLULUURDURDDULDDR",
       map: [
         "#######",
@@ -369,7 +369,7 @@
     },
     {
       id: 23, code: "2-11", chapter: 2, slot: 11,
-      hint: "参考思路：推木箱 → 虚化穿身 → 影开珀门 → 推木箱 → … → 镜子双位折光。",
+      hint: "移开光源可令珀墙归虚通行，折光镜需在两处切换光路。",
       optimalSteps: 35, optimalPath: "LLULLDRDRLUURDRRDDLURULDLULLUURDURD",
       map: [
         "#######",
@@ -383,7 +383,7 @@
     },
     {
       id: 24, code: "2-12", chapter: 2, slot: 12,
-      hint: "参考思路：推提灯 → 琥珀归虚 → 虚化穿身 → 推折光镜 → … → 远程唤醒。",
+      hint: "先挪提灯令珀墙归虚腾出空间，终局前再把光引回暖珀所在凹槽。",
       optimalSteps: 40, optimalPath: "LRUULDRDDLLURDRULURLURUDLDDRRURULDDLLURU",
       map: [
         "#######",
@@ -397,7 +397,7 @@
     },
     {
       id: 25, code: "3-1", chapter: 3, slot: 1,
-      hint: "参考思路：暖珀归虚 → 自身成荫 → 暖珀凝实 → 自身成荫 → … → 空手点睛。",
+      hint: "雪箱喜暗、暖珀喜光——各自顺着明暗归位，最后用背影定格雪箱。",
       optimalSteps: 8, optimalPath: "RRUULLRR",
       map: [
         "######",
@@ -409,7 +409,7 @@
     },
     {
       id: 26, code: "3-2", chapter: 3, slot: 2,
-      hint: "参考思路：推暖珀 → 暖珀归虚 → 推雪箱 → 暖珀凝实 → … → 空手点睛。",
+      hint: "暖珀挡光能替雪箱撑起一片阴凉，试试让两箱互相借影前行。",
       optimalSteps: 17, optimalPath: "RUULDULLRDDRURULD",
       map: [
         "###S##",
@@ -421,7 +421,7 @@
     },
     {
       id: 27, code: "3-3", chapter: 3, slot: 3,
-      hint: "参考思路：暖珀归虚 → 自身成荫 → 虚化穿身 → 暖珀凝实 → … → 空手点睛。",
+      hint: "善用自身遮光切换暖珀虚实，穿身绕后方能将它送入光下凹槽。",
       optimalSteps: 18, optimalPath: "DDLLLRLURURRDDLUUR",
       map: [
         "######",
@@ -433,7 +433,7 @@
     },
     {
       id: 28, code: "3-4", chapter: 3, slot: 4,
-      hint: "参考思路：推提灯 → 暖珀凝实 → 雪箱凝结 → 连锁相变 → … → 跨光接力。",
+      hint: "提灯一动，明暗同变——先借光送暖珀就位，再避光收拢雪箱。",
       optimalSteps: 23, optimalPath: "RRRULLULLRLDDRUURDRUDRU",
       map: [
         "#######",
@@ -446,7 +446,7 @@
     },
     {
       id: 29, code: "3-5", chapter: 3, slot: 5,
-      hint: "参考思路：虚化穿身 → 推雪箱 → 雪箱化水 → 推折光镜 → … → 空手点睛。",
+      hint: "折光镜与提灯交替控光，既要替雪箱留影，也要替暖珀保光。",
       optimalSteps: 23, optimalPath: "LLDDRUUDDLUDRRULLUURDDR",
       map: [
         "#######",
@@ -459,7 +459,7 @@
     },
     {
       id: 30, code: "3-6", chapter: 3, slot: 6,
-      hint: "参考思路：虚化穿身 → 推提灯 → 雪箱凝结 → 暖珀凝实 → … → 跨光接力。",
+      hint: "冰墙需光融、雪箱需暗凝，先挪提灯破冰再分头安顿冷暖两箱。",
       optimalSteps: 24, optimalPath: "RRRULLULDRURDDRRLULDULLD",
       map: [
         "#######",
@@ -472,7 +472,7 @@
     },
     {
       id: 31, code: "3-7", chapter: 3, slot: 7,
-      hint: "参考思路：暖珀归虚 → 自身成荫 → 暖珀凝实 → 自身成荫 → … → 推雪箱。",
+      hint: "融冰与化珀彼此牵制——先让暖珀入位，再借提灯移位定格雪箱。",
       optimalSteps: 21, optimalPath: "RRRDDLUULLDDRRDRURULL",
       map: [
         "#######",
@@ -485,7 +485,7 @@
     },
     {
       id: 32, code: "3-8", chapter: 3, slot: 8,
-      hint: "参考思路：推折光镜 → 琥珀归虚 → 影开珀门 → 推折光镜 → … → 镜子双位折光。",
+      hint: "挪动折光镜即可兼顾化珀门与融冰墙，切记冷暖两箱须分明暗归槽。",
       optimalSteps: 27, optimalPath: "DDRRRDRULLUDRRULULLRDRDDLUU",
       map: [
         "#####S#",
@@ -498,7 +498,7 @@
     },
     {
       id: 33, code: "3-9", chapter: 3, slot: 9,
-      hint: "参考思路：推提灯 → 冰墙融水 → 暖珀归虚 → 连锁相变 → … → 一镜双面。",
+      hint: "折光镜两面皆可引光，提灯移位时留心同步切换冰墙与暖珀状态。",
       optimalSteps: 31, optimalPath: "LLLULUDRRUULDRDLRRRLLDLUDLURUDL",
       map: [
         "#######",
@@ -511,7 +511,7 @@
     },
     {
       id: 34, code: "3-10", chapter: 3, slot: 10,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 推提灯 → 暖珀归虚 → … → 跨光接力。",
+      hint: "两盏提灯互为补充——先收拢雪箱，再以双灯交错接力护送暖珀。",
       optimalSteps: 31, optimalPath: "UURRRRRDLDDRULLLLUURRRDURDDLLRR",
       map: [
         "########",
@@ -524,7 +524,7 @@
     },
     {
       id: 35, code: "3-11", chapter: 3, slot: 11,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 推提灯 → 冰墙融水 → … → 一镜双面。",
+      hint: "冰墙与珀墙同在场上，借提灯与折光镜错位切光，逐一打开通路。",
       optimalSteps: 32, optimalPath: "RRRDDLLLUURRRDLULDLDDLLURDRRUULD",
       map: [
         "########",
@@ -537,7 +537,7 @@
     },
     {
       id: 36, code: "3-12", chapter: 3, slot: 12,
-      hint: "参考思路：虚化穿身 → 推提灯 → 雪箱凝结 → 暖珀凝实 → … → 跨光接力。",
+      hint: "双提灯控光余地大——先清出中路安顿雪箱，再聚光照亮暖珀入槽。",
       optimalSteps: 33, optimalPath: "ULUULRRDDULLLLURRLDDDRRURULRULDDD",
       map: [
         "########",
@@ -550,7 +550,7 @@
     },
     {
       id: 901, code: "4-1", chapter: 4, slot: 1,
-      hint: "参考思路：琥珀归虚 → 自身成荫 → 影开珀门 → 琥珀凝实 → … → 占格压制。",
+      hint: "格中有物占据时，珀墙会被压制暂不凝实——借此把雪箱送过去。",
       optimalSteps: 20, optimalPath: "UURRRDLLULLDDRUULRRR",
       map: [
         "#######",
@@ -562,7 +562,7 @@
     },
     {
       id: 902, code: "4-2", chapter: 4, slot: 2,
-      hint: "参考思路：推暖珀 → 影开珀门 → 推暖珀 → 暖珀归虚 → … → 跨光接力。",
+      hint: "趁珀墙归虚时将暖珀推入占格压制，再补光凝实便可越门入槽。",
       optimalSteps: 21, optimalPath: "DLDLUULLDRRURRDLULRDL",
       map: [
         "#######",
@@ -574,7 +574,7 @@
     },
     {
       id: 903, code: "4-3", chapter: 4, slot: 3,
-      hint: "参考思路：琥珀凝实 → 自身成荫 → 推雪箱 → 雪箱化水 → … → 占格压制。",
+      hint: "遮光令珀墙归虚后，用箱子占格压制即可稳稳借道通行。",
       optimalSteps: 14, optimalPath: "DRRUULLDRRURLL",
       map: [
         "#######",
@@ -586,7 +586,7 @@
     },
     {
       id: 904, code: "4-4", chapter: 4, slot: 4,
-      hint: "参考思路：暖珀归虚 → 自身成荫 → 虚化穿身 → 暖珀凝实 → … → 冰墙结冰。",
+      hint: "暖珀与雪箱可彼此压制重叠——先借遮光穿身，再错开落位。",
       optimalSteps: 18, optimalPath: "LLDLLURURDDLLRRRLL",
       map: [
         "#######",
@@ -598,7 +598,7 @@
     },
     {
       id: 41, code: "4-5", chapter: 4, slot: 5,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 琥珀归虚 → 自身成荫 → … → 推雪箱。",
+      hint: "珀墙与雪箱皆可被占格压制，借木箱遮光与压制交替腾挪。",
       optimalSteps: 17, optimalPath: "RULLDLLURDRURLDLU",
       map: [
         "###S###",
@@ -610,7 +610,7 @@
     },
     {
       id: 42, code: "4-6", chapter: 4, slot: 6,
-      hint: "参考思路：琥珀归虚 → 自身成荫 → 影开珀门 → 琥珀凝实 → … → 推雪箱。",
+      hint: "先借自身遮光踏过珀墙，再用木箱与雪箱轮番压制打通窄道。",
       optimalSteps: 23, optimalPath: "DRURRRDLLULDLRLDRURRURD",
       map: [
         "#######",
@@ -622,7 +622,7 @@
     },
     {
       id: 43, code: "4-7", chapter: 4, slot: 7,
-      hint: "参考思路：虚化穿身 → 推提灯 → 冰墙融水 → 雪箱凝结 → … → 断旧开新。",
+      hint: "提灯与折光镜交替切光，善用占格压制避开窄道死角。",
       optimalSteps: 44, optimalPath: "DDRRULRRULDRDLLLLURUDRRURDLLLURRDLDLLRURRDLL",
       map: [
         "#######",
@@ -634,7 +634,7 @@
     },
     {
       id: 44, code: "4-8", chapter: 4, slot: 8,
-      hint: "参考思路：推提灯 → 琥珀归虚 → 影开珀门 → 推提灯 → … → 以珀挡光。",
+      hint: "融冰与归虚环环相扣——先借压制稳住冰墙与暖珀，再分头入槽。",
       optimalSteps: 42, optimalPath: "DLLULURURDRDDLLUUDDRURULLRULLLDRRRDRULULLR",
       map: [
         "#######",
@@ -647,7 +647,7 @@
     },
     {
       id: 45, code: "4-9", chapter: 4, slot: 9,
-      hint: "参考思路：推雪箱 → 影开珀门 → 推暖珀 → 暖珀归虚 → … → 跨光接力。",
+      hint: "冰墙与珀墙堵住要道，借助箱子占格压制，让冷暖两箱顺次错身。",
       optimalSteps: 40, optimalPath: "RDRRULUDDLUUULLDRURDLDRLURRURLDDRDLUULUR",
       map: [
         "#######",
@@ -660,7 +660,7 @@
     },
     {
       id: 46, code: "4-10", chapter: 4, slot: 10,
-      hint: "参考思路：虚化穿身 → 影开珀门 → 暖珀凝实 → 自身成荫 → … → 跨光接力。",
+      hint: "善用自身遮光与箱体压制，先替雪箱清出暗路，再引光照实暖珀。",
       optimalSteps: 42, optimalPath: "RRDLLURUDDDLLUUULDRRDRUDDLLLURUULDDRDRRRLL",
       map: [
         "#######",
@@ -673,7 +673,7 @@
     },
     {
       id: 47, code: "4-11", chapter: 4, slot: 11,
-      hint: "参考思路：推雪箱 → 影开珀门 → 推雪箱 → 雪箱化水 → … → 推雪箱。",
+      hint: "两道冰墙与珀墙相隔——以提灯控光配合占格压制，逐段打通。",
       optimalSteps: 40, optimalPath: "UUULLDRDLLLDRURRDLULLDRRLLUURRDRLDRUULUR",
       map: [
         "#######",
@@ -686,7 +686,7 @@
     },
     {
       id: 48, code: "4-12", chapter: 4, slot: 12,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 推暖珀 → 暖珀归虚 → … → 远程唤醒。",
+      hint: "先将雪箱送入冰墙格压制借道，终局再借提灯远程唤醒入槽暖珀。",
       optimalSteps: 45, optimalPath: "DDLLUUURRDLULDDLDRRUUULDRDDLLURRRRDLLURLLLDRR",
       map: [
         "#######",
@@ -699,7 +699,7 @@
     },
     {
       id: 49, code: "5-1", chapter: 5, slot: 1,
-      hint: "参考思路：推射灯 → 占格压制 → 推射灯 → 虚化穿身 → … → 逆推遮光。",
+      hint: "单向射灯只照亮朝向一侧，绕到灯前便可遮光穿身或逆推调位。",
       optimalSteps: 13, optimalPath: "DRRRLLRURDURD",
       map: [
         "#######",
@@ -711,7 +711,7 @@
     },
     {
       id: 50, code: "5-2", chapter: 5, slot: 2,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 推射灯 → 雪箱凝结 → … → 逆推遮光。",
+      hint: "射灯背面天然成影——逆推射灯错开光束，便可让雪箱在暗处凝结。",
       optimalSteps: 11, optimalPath: "LLDRRRURDDL",
       map: [
         "#######",
@@ -723,7 +723,7 @@
     },
     {
       id: 51, code: "5-3", chapter: 5, slot: 3,
-      hint: "参考思路：推暖珀 → 暖珀归虚 → 推雪箱 → 推射灯 → … → 真·孤照。",
+      hint: "射灯正面照亮暖珀、背面护住雪箱，找准一处同时兼顾两者的站位。",
       optimalSteps: 19, optimalPath: "DDRLUURRDULLDRDRLUR",
       map: [
         "######",
@@ -736,7 +736,7 @@
     },
     {
       id: 52, code: "5-4", chapter: 5, slot: 4,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 推射灯 → 雪箱凝结 → … → 逆推遮光。",
+      hint: "逆推射灯既能移位又能瞬间遮光，借此交替唤醒雪箱与暖珀。",
       optimalSteps: 27, optimalPath: "URDLDRRDRUULLULDRDRRLULDULD",
       map: [
         "######",
@@ -749,7 +749,7 @@
     },
     {
       id: 53, code: "5-5", chapter: 5, slot: 5,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 暖珀归虚 → 自身成荫 → … → 逆推遮光。",
+      hint: "先借射灯融冰开路，再逆推错开光路，让雪箱与暖珀各得明暗。",
       optimalSteps: 25, optimalPath: "LLUURURDDLRURRDLLRULLDULD",
       map: [
         "#######",
@@ -762,7 +762,7 @@
     },
     {
       id: 54, code: "5-6", chapter: 5, slot: 6,
-      hint: "参考思路：推雪箱 → 推暖珀 → 暖珀归虚 → 虚化穿身 → … → 逆推遮光。",
+      hint: "射灯既可替暖珀引光，也能以背影护雪——善用逆推遮光切换状态。",
       optimalSteps: 28, optimalPath: "RDLDDRRUURRDLLDLULRLURRRLLRD",
       map: [
         "#######",
@@ -775,7 +775,7 @@
     },
     {
       id: 55, code: "5-7", chapter: 5, slot: 7,
-      hint: "参考思路：推雪箱 → 推射灯 → 琥珀归虚 → 暖珀凝实 → … → 逆推遮光。",
+      hint: "逆推射灯可令珀墙归虚通行，终局时让射灯正面照珀、背面护雪。",
       optimalSteps: 34, optimalPath: "RRRDDLRUULDLLDDRURRDRULULLLRRDLDLU",
       map: [
         "#######",
@@ -788,7 +788,7 @@
     },
     {
       id: 56, code: "5-8", chapter: 5, slot: 8,
-      hint: "参考思路：虚化穿身 → 推射灯 → 雪箱凝结 → 自身成荫 → … → 逆推遮光。",
+      hint: "射灯自身也能替固定太阳挡光——让它身兼光源与遮阳盾两职。",
       optimalSteps: 31, optimalPath: "DRDDUUULRRRDLULDRLULDDDRUULURRD",
       map: [
         "#######",
@@ -801,7 +801,7 @@
     },
     {
       id: 57, code: "5-9", chapter: 5, slot: 9,
-      hint: "参考思路：推射灯 → 暖珀归虚 → 雪箱化水 → 连锁相变 → … → 逆推遮光。",
+      hint: "结合太阳与单向射灯的光影边界，逆推调位即可同时安顿两箱。",
       optimalSteps: 33, optimalPath: "LUURDLDRRDRURULLLDRRULDLUDLUDRRDR",
       map: [
         "#######",
@@ -814,7 +814,7 @@
     },
     {
       id: 58, code: "5-10", chapter: 5, slot: 10,
-      hint: "参考思路：推雪箱 → 雪箱化水 → 雪箱凝结 → 自身成荫 → … → 逆推遮光。",
+      hint: "射灯既要融冰照珀，又要与太阳错开给雪箱留影，切忌堵死退路。",
       optimalSteps: 37, optimalPath: "DDRRDRRULLDLUULRDRUUDDRDLUDLUURULDDRU",
       map: [
         "#######",
@@ -827,7 +827,7 @@
     },
     {
       id: 59, code: "5-11", chapter: 5, slot: 11,
-      hint: "参考思路：雪箱凝结 → 暖珀归虚 → 连锁相变 → 自身成荫 → … → 逆推遮光。",
+      hint: "善用自身遮光与逆推射灯，在冰墙与两束光线之间替两箱腾出转圜。",
       optimalSteps: 42, optimalPath: "URRDRDLUURRLLUDRDLLLURDLDRLUURRDLDRUURLLLD",
       map: [
         "#######",
@@ -840,7 +840,7 @@
     },
     {
       id: 60, code: "5-12", chapter: 5, slot: 12,
-      hint: "参考思路：虚化穿身 → 冰墙融水 → 自身成荫 → 推射灯 → … → 逆推遮光。",
+      hint: "射灯与太阳交错控场——先借逆推遮光破开珀墙与冰墙，再归位收官。",
       optimalSteps: 42, optimalPath: "DDDRRULUULLDRRDDLURUULLDRURDLRDLDRURRUULDU",
       map: [
         "#######",
@@ -853,7 +853,7 @@
     },
     {
       id: 61, code: "6-1", chapter: 6, slot: 1,
-      hint: "参考思路：虚化穿身 → 影开珀门 → 推射灯 → 冰墙融水 → … → 镜子双位折光。",
+      hint: "双折光镜可将射灯光线多次拐弯，绕过隔墙融冰并照实暖珀。",
       optimalSteps: 34, optimalPath: "RRRRULDLLDDRRULDRLLULUURRDDDLURULU",
       map: [
         "#######",
@@ -866,7 +866,7 @@
     },
     {
       id: 62, code: "6-2", chapter: 6, slot: 2,
-      hint: "参考思路：推射灯 → 雪箱凝结 → 推雪箱 → 雪箱化水 → … → 逆推遮光。",
+      hint: "借双折光镜与逆推射灯交替控光，在冰墙与珀墙之间为雪箱开路。",
       optimalSteps: 42, optimalPath: "DDDLUDLUURDLULLDRRDRRULDLULURUDURDDLLRULLD",
       map: [
         "#######",
@@ -879,7 +879,7 @@
     },
     {
       id: 63, code: "6-3", chapter: 6, slot: 3,
-      hint: "参考思路：推折光镜 → 暖珀归虚 → 自身成荫 → 虚化穿身 → … → 镜子双位折光。",
+      hint: "双折光镜分工引导阳光，先融冰通达全域，再错位安顿冷暖两箱。",
       optimalSteps: 34, optimalPath: "RULULLDRLURURRDLDUULLLDRRRRDULLLLD",
       map: [
         "#####S#",
@@ -892,7 +892,7 @@
     },
     {
       id: 64, code: "6-4", chapter: 6, slot: 4,
-      hint: "参考思路：推提灯 → 冰墙融水 → 琥珀归虚 → 雪箱凝结 → … → 一镜双面。",
+      hint: "提灯与折光镜协同切换冰珀两墙，留意折光镜两面皆可借光。",
       optimalSteps: 41, optimalPath: "DLDLDLUDRRUUULLDLDRRDRUURULRDLLLURDRDLLUU",
       map: [
         "#######",
@@ -905,7 +905,7 @@
     },
     {
       id: 65, code: "6-5", chapter: 6, slot: 5,
-      hint: "参考思路：影开珀门 → 推折光镜 → 虚化穿身 → 推提灯 → … → 断旧开新。",
+      hint: "挪动折光镜既能断旧光开珀门，也能引新光融冰墙并照亮暖珀。",
       optimalSteps: 37, optimalPath: "LDLLLURRDRRULDLLURDRRDLLDLULURRLDULUR",
       map: [
         "#######",
@@ -918,7 +918,7 @@
     },
     {
       id: 66, code: "6-6", chapter: 6, slot: 6,
-      hint: "参考思路：虚化穿身 → 推提灯 → 冰墙融水 → 琥珀归虚 → … → 一镜双面。",
+      hint: "借提灯与折光镜同时照应冰墙与珀墙，冷暖两箱需顺次入槽。",
       optimalSteps: 31, optimalPath: "DLLLULURDRDRLRRULLULURLDRDDLUUR",
       map: [
         "#######",
@@ -931,7 +931,7 @@
     },
     {
       id: 67, code: "6-7", chapter: 6, slot: 7,
-      hint: "参考思路：虚化穿身 → 推折光镜 → 冰墙融水 → 暖珀凝实 → … → 断旧开新。",
+      hint: "两面折光镜接力引来右侧阳光，先护送暖珀，再撤光定格雪箱。",
       optimalSteps: 33, optimalPath: "DDDRULURDRULURRRLLDDLDRRRLLULLDRR",
       map: [
         "########",
@@ -944,7 +944,7 @@
     },
     {
       id: 68, code: "6-8", chapter: 6, slot: 8,
-      hint: "参考思路：虚化穿身 → 推雪箱 → 雪箱化水 → 雪箱凝结 → … → 潜望连折。",
+      hint: "双镜串联潜望折光可探入暗室融冰，之后再拆分光路各顾两箱。",
       optimalSteps: 42, optimalPath: "ULLLLLUDRRRUULLDLDRRDRUURDRDLUULDLRLLUURRD",
       map: [
         "########",
@@ -957,7 +957,7 @@
     },
     {
       id: 69, code: "6-9", chapter: 6, slot: 9,
-      hint: "参考思路：推折光镜 → 冰墙融水 → 暖珀归虚 → 连锁相变 → … → 断旧开新。",
+      hint: "折光镜横亘光路中央——移位即可断旧开新，兼顾融冰与暖珀。",
       optimalSteps: 36, optimalPath: "UULDLLUURDLDRDULUURDRLRRDLDLURLLUDRU",
       map: [
         "###S###",
@@ -970,7 +970,7 @@
     },
     {
       id: 70, code: "6-10", chapter: 6, slot: 10,
-      hint: "参考思路：琥珀归虚 → 自身成荫 → 琥珀凝实 → 自身成荫 → … → 跨光接力。",
+      hint: "空间紧凑、冰珀交错，先借提灯与压制清出中庭，再分明暗收官。",
       optimalSteps: 49, optimalPath: "URUULDLDRDRULULLRLDRRUURDRDLDLUDRRULLLURURDLDDRUU",
       map: [
         "#######",
@@ -983,7 +983,7 @@
     },
     {
       id: 71, code: "6-11", chapter: 6, slot: 11,
-      hint: "参考思路：推折光镜 → 冰墙融水 → 自身成荫 → 推射灯 → … → 真·孤照。",
+      hint: "两盏单向射灯配折光镜控光，善用背影护雪与正面照珀的互补。",
       optimalSteps: 41, optimalPath: "RDRRRDRUULDLLDDLURUULLDRRDDLUUURRRDLLULDL",
       map: [
         "########",
@@ -996,7 +996,7 @@
     },
     {
       id: 72, code: "6-12", chapter: 6, slot: 12,
-      hint: "参考思路：琥珀归虚 → 自身成荫 → 影开珀门 → 虚化穿身 → … → 镜子双位折光。",
+      hint: "终局迷阵需提灯与折光镜长线调度，先破珀墙腾位，再分头归槽。",
       optimalSteps: 59, optimalPath: "ULLLUURRRDDDRRULDLULLLUURRRDDLLRDRRULLLLDRRULDLUUDRRRRDLLLU",
       map: [
         "########",
